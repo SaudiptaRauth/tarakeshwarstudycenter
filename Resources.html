@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Resources — Tarakeshwar Study Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --white:     #ffffff;
+  --paper:     #f8f7f4;
+  --cream:     #f0ede6;
+  --rule:      #e5e2d9;
+  --muted:     #9a9890;
+  --soft:      #6b6960;
+  --ink:       #1e1d1a;
+  --green:     #1a5c3e;
+  --green-2:   #2d7a52;
+  --green-lt:  #eaf3ed;
+  --gold:      #c9a84c;
+  --gold-lt:   #fdf6e3;
+  --font-h:    'Playfair Display', Georgia, serif;
+  --font-b:    'Plus Jakarta Sans', system-ui, sans-serif;
+  --r:  6px;
+  --rl: 12px;
+  --sh: 0 2px 8px rgba(0,0,0,.06), 0 6px 20px rgba(0,0,0,.04);
+  --sh2:0 6px 28px rgba(0,0,0,.10);
+  --ease: cubic-bezier(.4,0,.2,1);
+}
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font-family: var(--font-b); background: var(--paper); color: var(--ink); line-height: 1.6; font-size: 16px; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);} }
+@keyframes pulse  { 0%,100%{opacity:1;}50%{opacity:.45;} }
+@keyframes flashHL{ 0%,100%{box-shadow:0 0 0 3px rgba(26,92,62,.12);}50%{box-shadow:0 0 0 6px rgba(26,92,62,.22);} }
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 300;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--rule);
+  padding: 0 clamp(16px,4vw,40px);
+  display: flex; align-items: center; gap: 24px;
+  height: 64px;
+}
+.nav-logo {
+  font-family: var(--font-h); font-size: clamp(14px,2vw,19px);
+  font-weight: 900; color: var(--ink); white-space: nowrap; flex-shrink: 0;
+}
+.nav-logo span { color: var(--green); }
+.nav-links { display: flex; gap: 4px; align-items: center; flex: 1; }
+.nav-links a { font-size: 13px; font-weight: 500; color: var(--soft); padding: 6px 10px; border-radius: var(--r); transition: color .18s, background .18s; white-space: nowrap; }
+.nav-links a:hover { color: var(--ink); background: var(--paper); }
+.nav-links a.active { color: var(--green); background: var(--green-lt); }
+.nav-cta { margin-left: auto; flex-shrink: 0; background: var(--green); color: #fff; font-size: 13px; font-weight: 600; padding: 9px 20px; border-radius: var(--r); transition: background .2s, transform .15s; white-space: nowrap; }
+.nav-cta:hover { background: var(--green-2); transform: translateY(-1px); }
+.nav-hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px; cursor: pointer; margin-left: auto; background: none; border: none; padding: 6px; flex-shrink: 0; border-radius: var(--r); }
+.nav-hamburger:hover { background: var(--paper); }
+.nav-hamburger span { display: block; width: 22px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .3s, opacity .3s; }
+.nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.mobile-menu { display: none; position: fixed; top: 64px; left: 0; right: 0; bottom: 0; background: var(--white); z-index: 299; padding: 20px 20px 40px; flex-direction: column; overflow-y: auto; border-top: 1px solid var(--rule); gap: 4px; }
+.mobile-menu.open { display: flex; }
+.mobile-menu a { font-size: 17px; font-weight: 500; color: var(--ink); padding: 14px 16px; border-radius: var(--r); display: flex; align-items: center; gap: 10px; transition: background .15s; }
+.mobile-menu a:hover { background: var(--paper); }
+.mobile-menu a.active { color: var(--green); background: var(--green-lt); }
+.mob-icon { font-size: 20px; width: 32px; text-align: center; }
+.mobile-cta { margin-top: 12px; background: var(--green) !important; color: #fff !important; justify-content: center; font-weight: 700 !important; border-radius: var(--r); }
+.mobile-cta:hover { background: var(--green-2) !important; }
+
+/* ── PAGE HEADER ── */
+.page-header {
+  background: var(--ink); padding: clamp(48px,7vw,72px) clamp(16px,4vw,40px) clamp(40px,6vw,60px);
+  position: relative; overflow: hidden; text-align: center;
+  animation: fadeUp .5s var(--ease) both;
+}
+.page-header::before { content:''; position:absolute; inset:0; background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0,rgba(255,255,255,.025) 1px,transparent 0,transparent 50%); background-size:22px 22px; }
+.page-header::after  { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 0%,rgba(26,92,62,.45) 0%,transparent 68%); }
+.page-header-inner { position:relative; z-index:1; max-width:640px; margin:0 auto; }
+.page-tag { display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,.08); color:rgba(255,255,255,.75); font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; padding:5px 14px; border-radius:99px; margin-bottom:18px; border:1px solid rgba(255,255,255,.12); }
+.page-header h1 { font-family:var(--font-h); font-size:clamp(28px,5vw,48px); color:#fff; line-height:1.2; margin-bottom:14px; font-weight:900; }
+.page-header h1 em { font-style:italic; color:var(--gold); }
+.page-header p { font-size:clamp(14px,1.8vw,16px); color:rgba(255,255,255,.55); line-height:1.7; }
+
+/* ── BREADCRUMB ── */
+.breadcrumb { max-width:1100px; margin:0 auto; padding:14px clamp(16px,4vw,32px) 0; display:flex; gap:6px; align-items:center; font-size:13px; color:var(--muted); flex-wrap:wrap; }
+.breadcrumb a { color:var(--soft); transition:color .15s; }
+.breadcrumb a:hover { color:var(--green); }
+
+/* ── SEARCH ── */
+.search-section { max-width:1100px; margin:0 auto; padding:20px clamp(16px,4vw,32px) 0; }
+.search-wrap { display:flex; align-items:center; gap:12px; background:var(--white); border:1.5px solid var(--rule); border-radius:var(--rl); padding:12px 16px; box-shadow:var(--sh); transition:border-color .2s, box-shadow .2s; }
+.search-wrap:focus-within { border-color:var(--green); box-shadow:0 0 0 3px rgba(26,92,62,.1); }
+.search-icon { font-size:18px; color:var(--muted); flex-shrink:0; }
+.search-wrap input { border:none; background:transparent; font-family:var(--font-b); font-size:15px; color:var(--ink); flex:1; outline:none; min-width:0; }
+.search-wrap input::placeholder { color:var(--muted); }
+.search-clear { font-size:12px; color:var(--muted); background:var(--paper); border:none; border-radius:99px; padding:4px 12px; cursor:pointer; display:none; font-family:var(--font-b); transition:all .15s; white-space:nowrap; flex-shrink:0; }
+.search-clear:hover { background:var(--rule); color:var(--ink); }
+.search-clear.visible { display:block; }
+.search-results-info { font-size:13px; color:var(--soft); margin-top:8px; min-height:18px; }
+
+/* ── CATEGORY TABS ── */
+.category-tabs-wrap { background:var(--white); border-bottom:1px solid var(--rule); position:sticky; top:64px; z-index:200; }
+.category-tabs { max-width:1100px; margin:0 auto; padding:0 clamp(16px,4vw,32px); display:flex; gap:4px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+.category-tabs::-webkit-scrollbar { display:none; }
+.cat-tab { font-size:13px; font-weight:600; padding:16px 16px; border:none; background:none; color:var(--muted); cursor:pointer; transition:color .2s, border-color .2s; white-space:nowrap; flex-shrink:0; border-bottom:2.5px solid transparent; letter-spacing:.01em; font-family:var(--font-b); }
+.cat-tab:hover { color:var(--ink); }
+.cat-tab.active { color:var(--green); border-bottom-color:var(--green); }
+
+/* ── MAIN LAYOUT ── */
+.main-layout { max-width:1100px; margin:0 auto; padding:clamp(24px,4vw,36px) clamp(16px,4vw,32px) 80px; display:grid; grid-template-columns:1fr 280px; gap:32px; align-items:start; }
+
+/* ── NO RESULTS ── */
+.no-results { display:none; text-align:center; padding:60px 20px; }
+.no-results.visible { display:block; }
+.no-results-emoji { font-size:48px; margin-bottom:14px; }
+.no-results h3 { font-family:var(--font-h); font-size:22px; margin-bottom:8px; }
+.no-results p { font-size:14px; color:var(--soft); }
+
+/* ── SECTION GROUP ── */
+.section-group { margin-bottom:40px; animation:fadeUp .5s var(--ease) both; }
+.section-group:nth-child(2){animation-delay:.06s;}
+.section-group:nth-child(3){animation-delay:.11s;}
+.section-group:nth-child(4){animation-delay:.16s;}
+.section-group:nth-child(5){animation-delay:.20s;}
+.section-group-header { display:flex; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap; }
+.section-group-icon { width:34px; height:34px; border-radius:var(--r); display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0; }
+.section-group-title { font-family:var(--font-h); font-size:20px; color:var(--ink); font-weight:700; }
+.section-group-count { font-size:12px; color:var(--muted); background:var(--cream); border:1px solid var(--rule); padding:2px 10px; border-radius:99px; }
+
+/* ── QA BOX ── */
+.qa-box { background:var(--white); border:1px solid var(--rule); border-radius:var(--rl); margin-bottom:10px; overflow:hidden; transition:box-shadow .2s; box-shadow:0 1px 4px rgba(0,0,0,.05); }
+.qa-box:hover { box-shadow:var(--sh); }
+.qa-box.hidden { display:none; }
+.qa-box.highlight { border-color:var(--green); box-shadow:0 0 0 3px rgba(26,92,62,.1); }
+.qa-box.flash { animation:flashHL .6s ease 2; }
+
+/* QUESTION */
+.q-box { display:flex; align-items:center; gap:12px; padding:16px 18px; cursor:pointer; user-select:none; border-left:3px solid transparent; transition:background .15s, border-color .15s; }
+.q-box:hover { background:var(--paper); }
+.qa-box.open .q-box { background:var(--green-lt); border-left-color:var(--green); }
+.q-icon { width:30px; height:30px; border-radius:50%; background:var(--green-lt); color:var(--green); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; flex-shrink:0; transition:background .15s, color .15s; }
+.qa-box.open .q-icon { background:var(--green); color:#fff; }
+.q-text { flex:1; font-size:15px; font-weight:600; color:var(--ink); line-height:1.4; min-width:0; }
+.q-text mark { background:#ffe066; color:var(--ink); border-radius:2px; padding:0 2px; }
+.q-chevron { font-size:11px; color:var(--muted); transition:transform .25s; flex-shrink:0; }
+.qa-box.open .q-chevron { transform:rotate(180deg); color:var(--green); }
+
+/* ANSWER */
+.a-box { max-height:0; overflow:hidden; transition:max-height .35s var(--ease), padding .35s; padding:0 18px 0 60px; border-top:1px solid transparent; }
+.qa-box.open .a-box { max-height:700px; padding:14px 18px 18px 60px; border-top-color:var(--rule); }
+.a-label { display:inline-flex; align-items:center; gap:5px; font-size:10px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--green); margin-bottom:8px; }
+.a-label::before { content:''; width:14px; height:1px; background:var(--green); }
+.a-content { font-size:14px; color:var(--soft); line-height:1.8; }
+.a-content strong { font-weight:700; color:var(--ink); }
+.a-content ul { margin:10px 0 10px 0; list-style:none; display:flex; flex-direction:column; gap:6px; }
+.a-content ul li { padding:8px 12px; background:var(--paper); border-radius:var(--r); border-left:3px solid var(--green-lt); font-size:13px; }
+.a-content a { color:var(--green); text-decoration:underline; }
+.a-tags { display:flex; gap:6px; flex-wrap:wrap; margin-top:12px; }
+.a-tag { font-size:11px; padding:3px 10px; border-radius:99px; background:var(--paper); border:1px solid var(--rule); color:var(--muted); }
+.a-footer { display:flex; align-items:center; justify-content:space-between; margin-top:12px; padding-top:12px; border-top:1px solid var(--cream); flex-wrap:wrap; gap:8px; }
+.helpful-row { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--muted); flex-wrap:wrap; }
+.helpful-btn { font-size:12px; padding:4px 10px; border-radius:var(--r); border:1px solid var(--rule); background:var(--white); cursor:pointer; transition:all .15s; font-family:var(--font-b); }
+.helpful-btn:hover { background:var(--green-lt); border-color:var(--green); color:var(--green); }
+.helpful-btn.voted { background:var(--green-lt); color:var(--green); border-color:var(--green); pointer-events:none; }
+.share-link { font-size:12px; color:var(--green); cursor:pointer; white-space:nowrap; }
+.share-link:hover { text-decoration:underline; }
+
+/* ── SIDEBAR ── */
+.sidebar { display:flex; flex-direction:column; gap:18px; }
+.s-sticky { position:sticky; top:calc(64px + 52px + 20px); display:flex; flex-direction:column; gap:18px; }
+.s-card { background:var(--white); border:1.5px solid var(--rule); border-radius:var(--rl); padding:18px; box-shadow:0 1px 4px rgba(0,0,0,.05); position:relative; overflow:hidden; }
+.s-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--green),var(--gold)); }
+.s-card h3 { font-family:var(--font-h); font-size:16px; margin-bottom:12px; font-weight:700; }
+
+/* quick nav */
+.qnav-item { display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:var(--r); font-size:13px; color:var(--soft); cursor:pointer; transition:all .15s; }
+.qnav-item:hover { background:var(--green-lt); color:var(--green); }
+.qnav-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.qnav-count { margin-left:auto; font-size:11px; color:var(--muted); }
+
+/* stats mini */
+.stats-mini { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.stat-mini { text-align:center; padding:12px 8px; background:var(--paper); border-radius:var(--r); }
+.stat-mini-num { font-family:var(--font-h); font-size:22px; color:var(--green); font-weight:900; }
+.stat-mini-label { font-size:11px; color:var(--muted); margin-top:1px; }
+
+/* resource links */
+.res-link { display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--cream); font-size:13px; font-weight:500; color:var(--soft); cursor:pointer; transition:color .15s; }
+.res-link:last-child { border-bottom:none; }
+.res-link:hover { color:var(--green); }
+.res-link-icon { font-size:16px; flex-shrink:0; }
+.res-link-badge { margin-left:auto; font-size:10px; font-weight:700; padding:2px 8px; border-radius:99px; white-space:nowrap; }
+.badge-free { background:var(--green-lt); color:var(--green); }
+.badge-new  { background:var(--gold-lt);  color:#7a5e1a; }
+
+/* newsletter card */
+.nl-card { background:var(--ink) !important; border-color:var(--ink) !important; }
+.nl-card::before { background:linear-gradient(90deg,var(--gold),var(--green)) !important; }
+.nl-card h3 { color:#fff; }
+.nl-card p { font-size:13px; color:rgba(255,255,255,.5); margin-bottom:12px; line-height:1.55; }
+.nl-input { width:100%; padding:10px 13px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); border-radius:var(--r); font-family:var(--font-b); font-size:13px; color:#fff; margin-bottom:8px; outline:none; transition:border-color .2s; }
+.nl-input::placeholder { color:rgba(255,255,255,.3); }
+.nl-input:focus { border-color:var(--gold); }
+.nl-btn { width:100%; padding:10px; background:var(--gold); color:var(--ink); border:none; border-radius:var(--r); font-family:var(--font-b); font-size:12px; font-weight:800; cursor:pointer; transition:opacity .2s; text-transform:uppercase; letter-spacing:.05em; }
+.nl-btn:hover { opacity:.88; }
+
+/* ── FOOTER ── */
+footer { background:var(--ink); color:rgba(255,255,255,.45); padding:clamp(36px,5vw,56px) clamp(16px,4vw,40px) 24px; }
+.footer-top { max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; padding-bottom:28px; border-bottom:1px solid rgba(255,255,255,.07); margin-bottom:20px; }
+.footer-logo { font-family:var(--font-h); font-size:20px; color:#fff; font-weight:900; }
+.footer-logo span { color:var(--gold); }
+.footer-links { display:flex; gap:16px; flex-wrap:wrap; font-size:13px; }
+.footer-links a:hover { color:#fff; }
+.footer-copy { font-size:12px; color:var(--muted); text-align:center; display:block; }
+
+/* ── REVEAL ── */
+.reveal { opacity:0; transform:translateY(20px); transition:opacity .55s var(--ease), transform .55s var(--ease); }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ════════════════════════════════════════
+   RESPONSIVE — TABLET (max: 1024px)
+════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .main-layout { grid-template-columns: 1fr; }
+  .s-sticky { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .sidebar { display: contents; }
+}
+
+/* ════════════════════════════════════════
+   RESPONSIVE — MOBILE (max: 768px)
+   Android 16 (1272×2772) · iPhone · iPad
+════════════════════════════════════════ */
+@media (max-width: 768px) {
+  /* Nav */
+  nav { height: 60px; padding: 0 16px; gap: 0; }
+  .nav-links, .nav-cta { display: none; }
+  .nav-hamburger { display: flex; }
+  .nav-logo { font-size: 14px; }
+  .mobile-menu { top: 60px; }
+
+  /* Sticky offsets */
+  .category-tabs-wrap { top: 60px; }
+  .s-sticky { top: auto; }
+
+  /* Header */
+  .page-header { padding: 44px 16px 38px; }
+  .page-header h1 { font-size: clamp(26px,8vw,36px); }
+
+  /* Breadcrumb & search */
+  .breadcrumb { padding: 12px 16px 0; font-size: 12px; }
+  .search-section { padding: 16px 16px 0; }
+  .search-wrap input { font-size: 14px; }
+
+  /* Category tabs */
+  .category-tabs { padding: 0 12px; }
+  .cat-tab { padding: 13px 12px; font-size: 12px; }
+
+  /* Main layout */
+  .main-layout { padding: 20px 16px 60px; gap: 28px; }
+
+  /* Section headers */
+  .section-group-title { font-size: 18px; }
+
+  /* QA cards */
+  .q-box { padding: 14px 14px; gap: 10px; }
+  .q-text { font-size: 14px; }
+  .q-icon { width: 28px; height: 28px; font-size: 12px; }
+  .qa-box.open .a-box { padding: 12px 14px 16px 14px; }
+  .a-box { padding: 0 14px; }
+  .a-content { font-size: 13px; }
+  .a-footer { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .helpful-row { gap: 6px; }
+
+  /* Sidebar stacking */
+  .sidebar { display: flex; flex-direction: column; gap: 16px; }
+  .s-sticky { position: static; display: flex; flex-direction: column; gap: 16px; }
+
+  /* Footer */
+  .footer-top { flex-direction: column; align-items: flex-start; gap: 16px; padding-bottom: 24px; }
+  .footer-links { gap: 12px; }
+}
+
+/* ════════════════════════════════════════
+   RESPONSIVE — SMALL PHONE (max: 400px)
+════════════════════════════════════════ */
+@media (max-width: 400px) {
+  .nav-logo { font-size: 12px; }
+  .page-header h1 { font-size: 24px; }
+  .q-text { font-size: 13px; }
+  .section-group-title { font-size: 17px; }
+  .stats-mini { grid-template-columns: 1fr 1fr; }
+}
+
+/* ════════════════════════════════════════
+   RESPONSIVE — IPAD (768px–1024px)
+════════════════════════════════════════ */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .main-layout { padding: 28px 32px 72px; }
+  .page-header h1 { font-size: clamp(32px,5vw,44px); }
+  .s-sticky { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">TARAKESHWAR <span>STUDY CENTER</span></div>
+  <div class="nav-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="blog.html">Blog</a>
+    <a href="Product.html">Products</a>
+    <a href="Resources.html">Resources</a>
+     <a href="error.html">Scholarships</a>
+    <a href="aboutus.html">About Us</a>
+  </div>
+  <a href="#" class="nav-cta">Post a Job — Free</a>
+  <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html"><span class="mob-icon">🏠</span>Home</a>
+  <a href="blog.html"><span class="mob-icon">📝</span>Blog</a>
+  <a href="Product.html"><span class="mob-icon">📦</span>Products</a>
+  <a href="Resources.html" class="active"><span class="mob-icon">📚</span>Resources</a>
+  <a href="scholarships.html"><span class="mob-icon">🎓</span>Scholarships</a>
+  <a href="aboutus.html"><span class="mob-icon">ℹ️</span>About Us</a>
+  <a href="#" class="mobile-cta">📢 Post a Job — Free</a>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="page-tag">✦ Resource Hub</div>
+    <h1>Your <em>Free</em> Resource Centre</h1>
+    <p>Everything you need to find study jobs, apply for scholarships, build your CV, and grow your career — answered and organised in one place.</p>
+  </div>
+</div>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="index.html">Home</a>
+  <span>›</span>
+  <span style="color:var(--ink)">Resources</span>
+</div>
+
+<!-- SEARCH -->
+<div class="search-section">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Search by topic… e.g. 'CV', 'scholarship', 'remote'">
+    <button class="search-clear" id="searchClear">✕ Clear</button>
+  </div>
+  <div class="search-results-info" id="searchInfo"></div>
+</div>
+
+<!-- CATEGORY TABS -->
+<div class="category-tabs-wrap">
+  <div class="category-tabs">
+    <button class="cat-tab active" data-cat="all">All Topics</button>
+    <button class="cat-tab" data-cat="jobs">Study Jobs</button>
+    <button class="cat-tab" data-cat="cv">CV &amp; Applications</button>
+    <button class="cat-tab" data-cat="scholarship">Scholarships</button>
+    <button class="cat-tab" data-cat="remote">Remote Work</button>
+    <button class="cat-tab" data-cat="platform">Platform Help</button>
+    <button class="cat-tab" data-cat="career">Career Growth</button>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="main-layout">
+  <main id="mainContent">
+
+    <!-- NO RESULTS -->
+    <div class="no-results" id="noResults">
+      <div class="no-results-emoji">🔍</div>
+      <h3>No results found</h3>
+      <p>Try a different keyword — or browse by category above.</p>
+    </div>
+
+    <!-- ── SECTION 1: Study Jobs ── -->
+    <div class="section-group reveal" data-section="jobs" id="section-jobs">
+      <div class="section-group-header">
+        <div class="section-group-icon" style="background:#eaf3ed;">💼</div>
+        <span class="section-group-title">Study Jobs</span>
+        <span class="section-group-count">6 questions</span>
+      </div>
+
+      <div class="qa-box" data-cat="jobs">
+        <div class="q-box" onclick="toggleQA(this)">
+          <div class="q-icon">Q</div>
+          <div class="q-text">What are study-related jobs and who can apply for them?</div>
+          <span class="q-chevron">▼</span>
+        </div>
+        <div class="a-box">
+          <div class="a-label">Answer</div>
+          <div class="a-content">
+            Study-related jobs are part-time, flexible, or remote positions designed to fit around an academic schedule. They include tutoring, research assistantships, campus work, content writing, virtual assisting, and more. <strong>Any enrolled student</strong> — undergraduate or postgraduate — can apply. No prior work experience is required for most entry-level listings on our platform.
+          </div>
+          <div class="a-tags"><span class="a-tag">jobs</span><span class="a-tag">eligibility</span><span class="a-tag">students</span></div>
+          <div class="a-footer">
+            <div class="helpful-row">Was this helpful? <button class="helpful-btn" onclick="vote(this,'👍 Yes')">👍 Yes</button><button class="helpful-btn" onclick="vote(this,'👎 No')">👎 No</button></div>
+            <span class="share-link" onclick="copyLink(this)">🔗 Share</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-box" data-cat="jobs">
+        <div class="q-box" onclick="toggleQA(this)">
+          <div class="q-icon">Q</div>
+          <div class="q-text">Is BCA a good course and how do I get a job after it?</div>
+          <span class="q-chevron">▼</span>
+        </div>
+        <div class="a-box">
+          <div class="a-label">Answer</div>
+          <div class="a-content">
+            BCA (Bachelor of Computer Applications) is an excellent foundation for a career in IT. After BCA, focus on building practical skills in programming (Python, Java, or Web Development), work on personal projects, and pursue internships. Companies actively hire BCA graduates for roles in software development, testing, data entry, and tech support. Complement your degree with free certifications from Google, Coursera, or Microsoft to stand out.
+          </div>
+          <div class="a-tags"><span class="a-tag">BCA</span><span class="a-tag">IT jobs</span><span class="a-tag">career</span></div>
+          <div class="a-footer">
+            <div class="helpful-row">Was this helpful? <button class="helpful-btn" onclick="vote(this,'👍 Yes')">👍 Yes</button><button class="helpful-btn" onclick="vote(this,'👎 No')">👎 No</button></div>
+            <span class="share-link" onclick="copyLink(this)">🔗 Share</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-box" data-cat="jobs">
+        <div class="q-box" onclick="toggleQA(this)">
+          <div class="q-icon">Q</div>
+          <div class="q-text">After BCA, what are the best career paths and how to get hired?</div>
+          <span class="q-chevron">▼</span>
+        </div>
+        <div class="a-box">
+          <div class="a-label">Answer</div>
+          <div class="a-content">
+            After BCA, top career options include:
+            <ul>
+              <li><strong>Software Developer</strong> — Learn one programming language deeply (Python or JavaScript recommended)</li>
+              <li><strong>MCA (Master of Computer Applications)</strong> — Enhances your profile significantly for senior roles</li>
+              <li><strong>Data Analyst</strong> — High demand; learn Excel, SQL, and Power BI</li>
+              <li><strong>Web Developer</strong> — HTML, CSS, React — build a portfolio of 3–5 real projects</li>
+              <li><strong>Government IT Jobs</strong> — SSC, IBPS, and state government tech recruitment</li>
+            </ul>
+            Start applying for internships in your final year. Even a 2-month internship on your CV dramatically improves your chances of getting hired.
+          </div>
+          <div class="a-tags"><span class="a-tag">BCA</span><span class="a-tag">career paths</span><span class="a-tag">IT</span></div>
+          <div class="a-footer">
+            <div class="helpful-row">Was this helpful? <button class="helpful-btn" onclick="vote(this,'👍 Yes')">👍 Yes</button><button class="helpful-btn" onclick="vote(this,'👎 No')">👎 No</button></div>
+            <span class="share-link" onclick="copyLink(this)">🔗 Share</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-box" data-cat="jobs">
+        <div class="q-box" onclick="toggleQA(this)">
+          <div class="q-icon">Q</div>
+          <div class="q-text">How many hours per week should a student work without affecting grades?</div>
+          <span class="q-chevron">▼</span>
+        </div>
+        <div class="a-box">
+          <div class="a-label">Answer</div>
+          <div class="a-content">
+            Research consistently shows that students working <strong>up to 15 hours per week</strong> maintain academic performance. Beyond 20 hours, grades tend to decline. We recommend:
+            <ul>
+              <li>Start with 8–10 hours/week and adjust after your first exam period</li>
+              <li>Avoid scheduling work during exam weeks or major deadline periods</li>
+              <li>Prioritise asynchronous roles where you set your own hours</li>
+            </ul>
+            Most listings on our platform are tagged with estimated weekly hours so you can filter accordingly.
+          </div>
+          <div class="a-tags"><span class="a-tag">hours</span><span class="a-tag">balance</span><span class="a-tag">grades</span></div>
+          <div class="a-footer">
+            <div class="helpful-row">Was this helpful? <button class="helpful-btn" onclick="vote(this,'👍 Yes')">👍 Yes</button><button class="helpful-btn" onclick="vote(this,'👎 No')">👎 No</button></div>
+            <span class="share-link" onclick="copyLink(this)">🔗 Share</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-box" data-cat="jobs">
+        <div class="q-box" onclick="toggleQA(this)">
+          <div class="q-icon">Q</div>
+          <div class="q-text">Are all the jobs on this platform really free to apply for?</div>
+          <span class="q-chevron">▼</span>
+        </div>
+        <div class="a-box">
+          <div class="a-label">Answer</div>
+          <div class="a-content">
+            <strong>Yes — 100% free.</strong> We never charge students to view or apply for any listing. We also vet every employer before publishing to ensure no listing requires payment from applicants. If you ever see a listing asking for money, report it using the flag button and we'll remove it immediately.
+          </div>
+          <div class="a-tags"><span class="a-tag">free</span><span class="a-tag">policy</span><span class="a-tag">safety</span></div>
+          <div class="a-footer">
+            <div class="helpful-row">Was this helpful? <button class="helpful-btn" onclick="vote(this,'👍 Yes')">👍 Yes</button><button class="helpful-btn" onclick="vote(this,'👎 No')">👎 No</button></div>
+            <span class="share-link" onclick="copyLink(this)">🔗 Share</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-box" data-cat="jobs">
+        <div class="q-box" onclick="toggleQA(this)">
+          <div class="q-icon">Q</div>
+          <div class="q-text">How do I spot a fake or scam job listing?</div>
+          <span class="q-chevron">▼</span>
+        </div>
+        <div class="a-box">
+          <div class="a-label">Answer</div>
+          <div class="a-content">
+            Red flags that signal a scam job:
+            <ul>
+              <li>❌ Asked to pay a "registration" or "training" fee before starting</li>
+              <li>❌ Unusually high salary for simple tasks (e.g. "Earn ₹50k/month typing")</li>
+              <li>❌ No verifiable company website, LinkedIn, or address</li>
+              <li>❌ Communication only via WhatsApp with no formal email</li>
+              <li>❌ Asked for bank details before signing any contract</li>
+            </ul>
+            <strong>Rule:</strong> Legitimate employers never ask you to pay to get a job. When in doubt, search the company name + "scam" before applying.
+          </div>
+          <div class="a-tags"><span class="a-tag">scam</span><span class="a-tag">safety</span><span class="a-tag">fraud</span></div>
+          <div class="a-footer">
+            <div class="helpful-row">Was this helpful? <button class="helpful-btn" onclick="vote(this,'👍 Yes')">👍 Yes</button><button class="helpful-btn" onclick="vote(this,'👎 No')">👎 No</button></div>
+            <span class="share-link" onclick="copyLink(this)">🔗 Share</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION 2: CV & Applications ── -->
+    <div class="section-group reveal" data-section="cv" id="section-cv">
+      <div class="section-group-header">
+        <div class="section-group-icon" style="background:#fdf6e3;">📄</div>
+        <span class="section-group-title">CV &amp; Applications</span>
+        <span class="section-group-count">5 questions</span>
+      </div>
+
+      <div class="qa-box" data-cat="cv">
+        <div class="q-box" onclick="toggleQA(this)">
+          <div class="q-icon">Q</div>
+          <div class="q-text">How long should a student CV be?</div>
+          <span class="q-chevron">▼</span>
+        </div>
+        <div class="a-box">
+          <div class="a-label">Answer</div>
+          <div class="a-content">
+            For students with less than 2 years of experience, <strong>one page is the standard</strong>. Recruiters spend 6–10 seconds on an initial scan — a longer CV doesn't give you more attention, it just risks important information being missed. Once you have 3+ years of experience or multiple publications/projects, a two-page CV is acceptable.
+          </div>
+          <div class="a-tags"><span class="a-tag">cv</span><span class="a-tag">length</span><span class="a-tag">format</span></div>
+          <div class="a-footer">
+            <div class="helpful-row">Was this helpful? <button class="helpful-btn" onclick="vote(this,'👍 Yes')">👍 Yes</button><button class="helpful-btn" onclick="vote(this,'👎 No')">👎 No</button></div>
+            <span class="share-link" onclick="copyLink(this)">🔗 Share</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-box" data-cat="cv">
+        <div class="q-box" onclick="toggleQA(this)">
+          <div class="q-icon">Q</div>
+          <div class="q-text">What should I put in my CV if I have no work experience?</div>
+          <span class="q-chevron">▼</span>
+        </div>
+        <div class="a-box">
+          <div class="a-label">Answer</div>
+          <div class="a-content">
+            No experience is not a dead end. Fill your CV with:
+            <ul>
+              <li><strong>University/school projects</strong> — group assignments, dissertations, presentations</li>
+              <li><strong>Volunteer work</strong> — community service, charity events, student union roles</li>
+              <li><strong>Online certifications</strong> — Google, HubSpot, Coursera (free options available)</li>
+              <li><strong>Relevant hobbies</strong> — blogging, coding side projects, photography</li>
+              <li><strong>Soft skills with evidence</strong> — "Led a team of 5 for a semester-long group project"</li>
+            </ul>
+            Download our free <strong>Student CV Template</strong> from the sidebar to get started quickly.
+          </div>
+          <div class="a-tags"><span class="a-tag">cv</span><span class="a-tag">no experience</span><span class="a-tag">template</span></div>
+          <div class="a-footer">
+            <div class="helpful-row">Was this helpful? <button class="helpful-btn" onclick="vote(this,'👍 Yes')">👍 Yes</button><button class="helpful-btn" onclick="vote(this,'👎 No')">👎 No</button></div>
+            <span class="share-link" onclick="copyLink(this)">🔗 Share</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-box" data-cat="cv">
+        <div class="q-box" onclick="toggleQA(this)">
+          <div class="q-icon">Q</div>
+          <div class="q-text">Should I tailor my CV for each job application?</div>
+          <span class="q-chevron">▼</span>
+        </div>
+        <div class="a-box">
+          <div class="a-label">Answer</div>
+          <div class="a-content">
+            <strong>Yes — always.</strong> Many employers use Applicant Tracking Systems (ATS) that scan CVs for keywords from the job description. A generic CV often fails the automated scan before a human even sees it. Tailoring means: (1) mirroring key phrases from the job description, (2) reordering your skills to match what the employer prioritises, and (3) adjusting your personal statement to speak directly to the role.
+          </div>
+          <div class="a-tags"><span class="a-tag">tailoring</span><span class="a-tag">ATS</span><span class="a-tag">application</span></div>
+          <div class="a-footer">
+            <div class="helpful-row">Was this helpful? <button class="helpful-btn" onclick="vote(this,'👍 Yes')">👍 Yes</button><button class="helpful-btn" onclick="vote(this,'👎 No')">👎 No</button></div>
+            <span class="share-link" onclick="copyLink(this)">🔗 Share</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-box" data-cat="cv">
+        <div class="q-box" onclick="toggleQA(this)">
+          <div class="q-icon">Q</div>
+          <div class="q-text">What are the best free tools for writing and formatting a CV?</div>
+          <span class="q-chevron">▼</span>
+        </div>
+        <div class="a-box">
+          <div class="a-label">Answer</div>
+          <div class="a-content">
+            Our top picks for free CV tools:
+            <ul>
+              <li><strong>Canva</strong> — Beautiful templates, free tier, easy to use</li>
+              <li><strong>Google Docs</strong> — Simple, shareable, ATS-safe formatting</li>
+              <li><strong>Novoresume</strong> — Built-in ATS checker on free plan</li>
+              <li><strong>Zety</strong> — Guided CV builder, some free templates</li>
+              <li><strong>Our CV Template</strong> — Download from sidebar, pre-formatted for students</li>
+            </ul>
+            Avoid complex Word templates with tables and text boxes — these break ATS scans.
+          </div>
+          <div class="a-tags"><span class="a-tag">tools</span><span class="a-tag">free</span><span class="a-tag">formatting</span></div>
+          <div class="a-footer">
+            <div class="helpful-row">Was this helpful? <button class="helpful-btn" onclick="vote(this,'👍 Yes')">👍 Yes</button><button class="helpful-btn" onclick="vote(this,'👎 No')">👎 No</button></div>
+            <span class="share-link" onclick="copyLink(this)">🔗 Share</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-box" data-cat="cv">
+        <div class="q-box" onclick="toggleQA(this)">
+          <div class="q-icon">Q</div>
+          <div class="q-text">How do I write a strong cover letter as a student?</div>
+          <span class="q-chevron">▼</span>
+        </div>
+        <div class="a-box">
+          <div class="a-label">Answer</div>
+          <div class="a-content">
+            A great student cover letter has 3 short paragraphs:
+            <ul>
+              <li><strong>Paragraph 1 — The hook:</strong> Who you are, the role you're applying for, and one specific reason this company/role excites you</li>
+              <li><strong>Paragraph 2 — The value:</strong> 2–3 concrete examples of skills or achievements relevant to the role</li>
+              <li><strong>Paragraph 3 — The close:</strong> Reiterate enthusiasm, mention your availability, and invite them to discuss further</li>
+            </ul>
+            Keep it to one page. Never start with "I am writing to apply…" — it's the most common opening and immediately signals a generic letter.
+          </div>
+          <div class="a-tags"><span class="a-tag">cover letter</span><span class="a-tag">application</span><span class="a-tag">writing</span></div>
+          <div class="a-footer">
+            <div class="helpful-row">Was this helpful? <button class="helpful-btn" onclick="vote(this,'👍 Yes')">👍 Yes</button><button class="helpful-btn" onclick="vote(this,'👎 No')">👎 No</button></div>
+            <span class="share-link" onclick="copyLink(this)">🔗 Share</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION 3: Scholarships ── -->
+    <div class="section-group reveal" data-section="scholarship" id="section-scholarship">
+      <div class="section-group-header">
+        <div class="section-group-icon" style="background:#fdf6e3;">🎓</div>
+        <span class="section-group-title">Scholarships</span>
+        <span class="section-group-count">4 questions</span>
+      </div>
+
+      <div class="qa-box" data-cat="scholarship">
+        <div class="q-box" onclick="toggleQA(this)">
+          <div class="q-icon">Q</div>
+          <div class="q-text">What is a fully-funded scholarship and what does it cover?</div>
+          <span class="q-chevron">▼</span>
+        </div>
+        <div class="a-box">
+          <div class="a-label">Answer</div>
+          <div class="a-content">
+            A <strong>fully-funded scholarship</strong> covers all costs associated with your studies, typically including: full tuition fees, return flights to your study destination, monthly living stipend, accommodation allowance, and health insurance. Some also include book grants, travel grants for conferences, and laptop allowances. Well-known examples include Chevening (UK), DAAD (Germany), Mastercard Foundation, and Commonwealth Scholarships.
+          </div>
+          <div class="a-tags"><span class="a-tag">scholarship</span><span class="a-tag">funding</span><span class="a-tag">fully funded</span></div>
+          <div class="a-footer">
+            <div class="helpful-row">Was this helpful? <button class="helpful-btn" onclick="vote(this,'👍 Yes')">👍 Yes</button><button class="helpful-btn" onclick="vote(this,'👎 No')">👎 No</button></div>
+            <span class="share-link" onclick="copyLink(this)">🔗 Share</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-box" data-cat="scholarship">
+        <div class="q-box" onclick="toggleQA(this)">
+          <div class="q-icon">Q</div>
+          <div class="q-text">When is the best time to start applying for scholarships?</div>
+          <span class="q-chevron">▼</span>
+        </div>
+        <div class="a-box">
+          <div class="a-label">Answer</div>
+          <div class="a-content">
+            <strong>At least 6 months before the deadline.</strong> Most major scholarships require 2–3 detailed essays, 2–3 reference letters, official transcripts, and sometimes an interview. Rushing this process is the number one reason students don't succeed. Begin building your reference relationships and essay drafts early so you're ready when opportunities open.
+          </div>
+          <div class="a-tags"><span class="a-tag">scholarship</span><span class="a-tag">deadline</span><span class="a-tag">timing</span></div>
+          <div class="a-footer">
+            <div class="helpful-row">Was this helpful? <button class="helpful-btn" onclick="vote(this,'👍 Yes')">👍 Yes</button><button class="helpful-btn" onclick="vote(this,'👎 No')">👎 No</button></div>
+            <span class="share-link" onclick="copyLink(this)">🔗 Share</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-box" data-cat="scholarship">
+        <div class="q-box" onclick="toggleQA(this)">
+          <div class="q-icon">Q</div>
+          <div class="q-text">Do I need work experience to apply for a scholarship?</div>
+          <span class="q-chevron">▼</span>
+        </div>
+        <div class="a-box">
+          <div class="a-label">Answer</div>
+          <div class="a-content">
+            It depends on the scholarship. <strong>Undergraduate scholarships</strong> (like Mastercard Foundation) require no work experience — academic merit and leadership potential are the key criteria. <strong>Postgraduate scholarships</strong> like Chevening typically require 2 years of work experience. Research each scholarship's eligibility criteria carefully. Many undergrad scholarships prioritise community impact and financial need over work history.
+          </div>
+          <div class="a-tags"><span class="a-tag">scholarship</span><span class="a-tag">eligibility</span><span class="a-tag">experience</span></div>
+          <div class="a-footer">
+            <div class="helpful-row">Was this helpful? <button class="helpful-btn" onclick="vote(this,'👍 Yes')">👍 Yes</button><button class="helpful-btn" onclick="vote(this,'👎 No')">👎 No</button></div>
+            <span class="share-link" onclick="copyLink(this)">🔗 Share</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-box" data-cat="scholarship">
+        <div class="q-box" onclick="toggleQA(this)">
+          <div class="q-icon">Q</div>
+          <div class="q-text">How do I write a winning scholarship personal statement?</div>
+          <span class="q-chevron">▼</span>
+        </div>
+        <div class="a-box">
+          <div class="a-label">Answer</div>
+          <div class="a-content">
+            The most successful personal statements do three things: tell a <strong>specific story</strong>, connect your past to a clear future, and align with the scholarship's values. Avoid vague openings like "I have always been passionate about…" Instead, open with a concrete moment: "In 2023, I started a reading club for 12 children in my neighbourhood. Within six months, their school grades improved by 40%." That one sentence tells the committee who you are, what you do, and that you get results.
+          </div>
+          <div class="a-tags"><span class="a-tag">scholarship</span><span class="a-tag">personal statement</span><span class="a-tag">essay</span></div>
+          <div class="a-footer">
+            <div class="helpful-row">Was this helpful? <button class="helpful-btn" onclick="vote(this,'👍 Yes')">👍 Yes</button><button class="helpful-btn" onclick="vote(this,'👎 No')">👎 No</button></div>
+            <span class="share-link" onclick="copyLink(this)">🔗 Share</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION 4: Remote Work ── -->
+    <div class="section-group reveal" data-section="remote" id="section-remote">
+      <div class="section-group-header">
+        <div class="section-group-icon" style="background:#eef2ff;">🌐</div>
+        <span class="section-group-title">Remote Work</span>
+        <span class="section-group-count">3 questions</span>
+      </div>
+
+      <div class="qa-box" data-cat="remote">
+        <div class="q-box" onclick="toggleQA(this)">
+          <div class="q-icon">Q</div>
+          <div class="q-text">What equipment do I need to start working remotely as a student?</div>
+          <span class="q-chevron">▼</span>
+        </div>
+        <div class="a-box">
+          <div class="a-label">Answer</div>
+          <div class="a-content">
+            The minimum setup for most remote student jobs:
+            <ul>
+              <li><strong>Laptop or desktop</strong> with at least 4GB RAM (8GB recommended)</li>
+              <li><strong>Stable internet connection</strong> — minimum 5 Mbps for video calls</li>
+              <li><strong>Professional email address</strong> (yourname@gmail.com)</li>
+              <li><strong>Free tools:</strong> Google Workspace (Docs, Sheets, Meet), Zoom free tier, Slack</li>
+            </ul>
+            For tutoring roles, a webcam and headset help but aren't always required. For design roles, a mouse and potentially a drawing tablet are useful but not mandatory to start.
+          </div>
+          <div class="a-tags"><span class="a-tag">remote</span><span class="a-tag">setup</span><span class="a-tag">equipment</span></div>
+          <div class="a-footer">
+            <div class="helpful-row">Was this helpful? <button class="helpful-btn" onclick="vote(this,'👍 Yes')">👍 Yes</button><button class="helpful-btn" onclick="vote(this,'👎 No')">👎 No</button></div>
+            <span class="share-link" onclick="copyLink(this)">🔗 Share</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-box" data-cat="remote">
+        <div class="q-box" onclick="toggleQA(this)">
+          <div class="q-icon">Q</div>
+          <div class="q-text">Which remote platforms are best for student freelancers?</div>
+          <span class="q-chevron">▼</span>
+        </div>
+        <div class="a-box">
+          <div class="a-label">Answer</div>
+          <div class="a-content">
+            <ul>
+              <li><strong>Upwork</strong> — Best for writing, VA, data entry, and web development. Large client pool.</li>
+              <li><strong>Fiverr</strong> — Better for creative students (design, video, copywriting). You set up a "gig" and clients come to you.</li>
+              <li><strong>LinkedIn Jobs</strong> — Filter by remote + part-time for more formal roles</li>
+              <li><strong>Internshala</strong> — India-specific, great for internships and part-time remote work</li>
+              <li><strong>Our Platform</strong> — Curated specifically for students, all free to apply</li>
+            </ul>
+          </div>
+          <div class="a-tags"><span class="a-tag">remote</span><span class="a-tag">freelance</span><span class="a-tag">platforms</span></div>
+          <div class="a-footer">
+            <div class="helpful-row">Was this helpful? <button class="helpful-btn" onclick="vote(this,'👍 Yes')">👍 Yes</button><button class="helpful-btn" onclick="vote(this,'👎 No')">👎 No</button></div>
+            <span class="share-link" onclick="copyLink(this)">🔗 Share</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-box" data-cat="remote">
+        <div class="q-box" onclick="toggleQA(this)">
+          <div class="q-icon">Q</div>
+          <div class="q-text">How do I get my first remote client with no portfolio?</div>
+          <span class="q-chevron">▼</span>
+        </div>
+        <div class="a-box">
+          <div class="a-label">Answer</div>
+          <div class="a-content">
+            Everyone starts with no portfolio. Here's what works:
+            <ul>
+              <li><strong>Create 2–3 spec samples</strong> — write a mock blog post, design a fake brand, build a sample spreadsheet dashboard</li>
+              <li><strong>Offer your first job at a discount</strong> — not for free, but at a reduced rate in exchange for a testimonial</li>
+              <li><strong>Start local</strong> — small businesses in your area often need help and prefer working with someone they can meet</li>
+              <li><strong>Use your university network</strong> — offer to help student society pages, campus publications, or departmental websites</li>
+            </ul>
+          </div>
+          <div class="a-tags"><span class="a-tag">remote</span><span class="a-tag">portfolio</span><span class="a-tag">first client</span></div>
+          <div class="a-footer">
+            <div class="helpful-row">Was this helpful? <button class="helpful-btn" onclick="vote(this,'👍 Yes')">👍 Yes</button><button class="helpful-btn" onclick="vote(this,'👎 No')">👎 No</button></div>
+            <span class="share-link" onclick="copyLink(this)">🔗 Share</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION 5: Platform Help ── -->
+    <div class="section-group reveal" data-section="platform" id="section-platform">
+      <div class="section-group-header">
+        <div class="section-group-icon" style="background:#eaf3ed;">⚙️</div>
+        <span class="section-group-title">Platform Help</span>
+        <span class="section-group-count">3 questions</span>
+      </div>
+
+      <div class="qa-box" data-cat="platform">
+        <div class="q-box" onclick="toggleQA(this)">
+          <div class="q-icon">Q</div>
+          <div class="q-text">How do I create a free account on the platform?</div>
+          <span class="q-chevron">▼</span>
+        </div>
+        <div class="a-box">
+          <div class="a-label">Answer</div>
+          <div class="a-content">
+            Creating an account takes under 2 minutes. Click <strong>"Sign Up"</strong> in the top-right corner, enter your email address, set a password, and confirm your email. You'll immediately have access to all job listings, scholarship alerts, and downloadable resources. No credit card required — ever.
+          </div>
+          <div class="a-tags"><span class="a-tag">account</span><span class="a-tag">signup</span><span class="a-tag">free</span></div>
+          <div class="a-footer">
+            <div class="helpful-row">Was this helpful? <button class="helpful-btn" onclick="vote(this,'👍 Yes')">👍 Yes</button><button class="helpful-btn" onclick="vote(this,'👎 No')">👎 No</button></div>
+            <span class="share-link" onclick="copyLink(this)">🔗 Share</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-box" data-cat="platform">
+        <div class="q-box" onclick="toggleQA(this)">
+          <div class="q-icon">Q</div>
+          <div class="q-text">How do I set up job alerts so I never miss a new listing?</div>
+          <span class="q-chevron">▼</span>
+        </div>
+        <div class="a-box">
+          <div class="a-label">Answer</div>
+          <div class="a-content">
+            Once logged in, go to <strong>Jobs → Save Search</strong>. Set your preferred filters (category, hours, location, remote/on-site) and click "Create Alert." You'll receive an email digest — daily or weekly (your choice) — whenever a new listing matches your criteria. You can also subscribe via our newsletter to get a curated weekly roundup.
+          </div>
+          <div class="a-tags"><span class="a-tag">alerts</span><span class="a-tag">notifications</span><span class="a-tag">jobs</span></div>
+          <div class="a-footer">
+            <div class="helpful-row">Was this helpful? <button class="helpful-btn" onclick="vote(this,'👍 Yes')">👍 Yes</button><button class="helpful-btn" onclick="vote(this,'👎 No')">👎 No</button></div>
+            <span class="share-link" onclick="copyLink(this)">🔗 Share</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-box" data-cat="platform">
+        <div class="q-box" onclick="toggleQA(this)">
+          <div class="q-icon">Q</div>
+          <div class="q-text">How can employers post a job on this platform for free?</div>
+          <span class="q-chevron">▼</span>
+        </div>
+        <div class="a-box">
+          <div class="a-label">Answer</div>
+          <div class="a-content">
+            Employers and organisations can post a job listing completely free by clicking <strong>"Post a Job"</strong> in the navigation bar. Fill in the job details (title, description, pay, hours, location, application method) and submit for review. Our team reviews all submissions within 24–48 hours to ensure listings are legitimate and student-appropriate before publishing.
+          </div>
+          <div class="a-tags"><span class="a-tag">employers</span><span class="a-tag">post job</span><span class="a-tag">free</span></div>
+          <div class="a-footer">
+            <div class="helpful-row">Was this helpful? <button class="helpful-btn" onclick="vote(this,'👍 Yes')">👍 Yes</button><button class="helpful-btn" onclick="vote(this,'👎 No')">👎 No</button></div>
+            <span class="share-link" onclick="copyLink(this)">🔗 Share</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION 6: Career Growth ── -->
+    <div class="section-group reveal" data-section="career" id="section-career">
+      <div class="section-group-header">
+        <div class="section-group-icon" style="background:#f3f0ff;">🚀</div>
+        <span class="section-group-title">Career Growth</span>
+        <span class="section-group-count">3 questions</span>
+      </div>
+
+      <div class="qa-box" data-cat="career">
+        <div class="q-box" onclick="toggleQA(this)">
+          <div class="q-icon">Q</div>
+          <div class="q-text">How do I build a professional LinkedIn profile as a student?</div>
+          <span class="q-chevron">▼</span>
+        </div>
+        <div class="a-box">
+          <div class="a-label">Answer</div>
+          <div class="a-content">
+            A student LinkedIn profile that gets noticed:
+            <ul>
+              <li><strong>Profile photo</strong> — clear, professional, smiling, plain background. This alone increases profile views by 21x.</li>
+              <li><strong>Headline</strong> — don't just say "Student at X University." Say "3rd Year BCA Student | Aspiring Developer | Open to Internships"</li>
+              <li><strong>About section</strong> — 3–5 sentences: who you are, what you're studying, what excites you, and what opportunities you're seeking</li>
+              <li><strong>Connect strategically</strong> — connect with lecturers, classmates, alumni, and speakers from events you've attended</li>
+              <li><strong>Post or share content</strong> — even sharing one relevant article per week signals to the algorithm that you're active</li>
+            </ul>
+          </div>
+          <div class="a-tags"><span class="a-tag">linkedin</span><span class="a-tag">networking</span><span class="a-tag">profile</span></div>
+          <div class="a-footer">
+            <div class="helpful-row">Was this helpful? <button class="helpful-btn" onclick="vote(this,'👍 Yes')">👍 Yes</button><button class="helpful-btn" onclick="vote(this,'👎 No')">👎 No</button></div>
+            <span class="share-link" onclick="copyLink(this)">🔗 Share</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-box" data-cat="career">
+        <div class="q-box" onclick="toggleQA(this)">
+          <div class="q-icon">Q</div>
+          <div class="q-text">What free certifications genuinely help students get hired?</div>
+          <span class="q-chevron">▼</span>
+        </div>
+        <div class="a-box">
+          <div class="a-label">Answer</div>
+          <div class="a-content">
+            Certifications that employers actually look for (all free or free with aid):
+            <ul>
+              <li><strong>Google Digital Marketing &amp; E-commerce</strong> — via Google Skillshop</li>
+              <li><strong>Google Data Analytics</strong> — via Coursera (apply for financial aid)</li>
+              <li><strong>HubSpot Inbound Marketing</strong> — free on HubSpot Academy</li>
+              <li><strong>Meta Blueprint</strong> — free courses, optional paid exam</li>
+              <li><strong>Microsoft Office Specialist</strong> — check if your university offers free access</li>
+            </ul>
+            Choose certifications relevant to the jobs you're applying for. Three targeted certificates beat ten unrelated ones.
+          </div>
+          <div class="a-tags"><span class="a-tag">certifications</span><span class="a-tag">free</span><span class="a-tag">career</span></div>
+          <div class="a-footer">
+            <div class="helpful-row">Was this helpful? <button class="helpful-btn" onclick="vote(this,'👍 Yes')">👍 Yes</button><button class="helpful-btn" onclick="vote(this,'👎 No')">👎 No</button></div>
+            <span class="share-link" onclick="copyLink(this)">🔗 Share</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-box" data-cat="career">
+        <div class="q-box" onclick="toggleQA(this)">
+          <div class="q-icon">Q</div>
+          <div class="q-text">How do I network effectively as a student with no connections?</div>
+          <span class="q-chevron">▼</span>
+        </div>
+        <div class="a-box">
+          <div class="a-label">Answer</div>
+          <div class="a-content">
+            Networking isn't about who you know — it's about who you meet. Start here:
+            <ul>
+              <li><strong>Attend university career events</strong> — talk to at least one new person per event and follow up on LinkedIn within 24 hours</li>
+              <li><strong>Join student societies</strong> — especially industry-focused ones (tech club, marketing society, finance club)</li>
+              <li><strong>Cold email with specificity</strong> — "I read your article on X and had a question about Y" gets a reply. "I'd love to connect" doesn't.</li>
+              <li><strong>Alumni network</strong> — your university's alumni are the most accessible senior professionals you'll ever have access to. Use it.</li>
+              <li><strong>Offer value first</strong> — share a relevant resource, make an introduction, or offer to help before asking for anything</li>
+            </ul>
+          </div>
+          <div class="a-tags"><span class="a-tag">networking</span><span class="a-tag">career</span><span class="a-tag">connections</span></div>
+          <div class="a-footer">
+            <div class="helpful-row">Was this helpful? <button class="helpful-btn" onclick="vote(this,'👍 Yes')">👍 Yes</button><button class="helpful-btn" onclick="vote(this,'👎 No')">👎 No</button></div>
+            <span class="share-link" onclick="copyLink(this)">🔗 Share</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="s-sticky">
+
+      <!-- Quick Nav -->
+      <div class="s-card">
+        <h3>Jump to Section</h3>
+        <div class="qnav-item" onclick="scrollToSection('section-jobs')"><span class="qnav-dot" style="background:#1a5c3e"></span>Study Jobs<span class="qnav-count">6</span></div>
+        <div class="qnav-item" onclick="scrollToSection('section-cv')"><span class="qnav-dot" style="background:#c9a84c"></span>CV &amp; Applications<span class="qnav-count">5</span></div>
+        <div class="qnav-item" onclick="scrollToSection('section-scholarship')"><span class="qnav-dot" style="background:#7a5e1a"></span>Scholarships<span class="qnav-count">4</span></div>
+        <div class="qnav-item" onclick="scrollToSection('section-remote')"><span class="qnav-dot" style="background:#3b4ab8"></span>Remote Work<span class="qnav-count">3</span></div>
+        <div class="qnav-item" onclick="scrollToSection('section-platform')"><span class="qnav-dot" style="background:#1a5c3e"></span>Platform Help<span class="qnav-count">3</span></div>
+        <div class="qnav-item" onclick="scrollToSection('section-career')"><span class="qnav-dot" style="background:#5b3db8"></span>Career Growth<span class="qnav-count">3</span></div>
+      </div>
+
+      <!-- Stats -->
+      <div class="s-card">
+        <h3>Resource Stats</h3>
+        <div class="stats-mini">
+          <div class="stat-mini"><div class="stat-mini-num">24</div><div class="stat-mini-label">Q&amp;A Answers</div></div>
+          <div class="stat-mini"><div class="stat-mini-num">6</div><div class="stat-mini-label">Categories</div></div>
+          <div class="stat-mini"><div class="stat-mini-num">100%</div><div class="stat-mini-label">Free Content</div></div>
+          <div class="stat-mini"><div class="stat-mini-num">Weekly</div><div class="stat-mini-label">New Additions</div></div>
+        </div>
+      </div>
+
+      <!-- Downloads -->
+      <div class="s-card">
+        <h3>Free Downloads</h3>
+        <div class="res-link"><span class="res-link-icon">📄</span>Student CV Template<span class="res-link-badge badge-free">Free</span></div>
+        <div class="res-link"><span class="res-link-icon">📊</span>Scholarship Tracker Sheet<span class="res-link-badge badge-free">Free</span></div>
+        <div class="res-link"><span class="res-link-icon">📧</span>Cold Email Templates<span class="res-link-badge badge-new">New</span></div>
+        <div class="res-link"><span class="res-link-icon">🗓️</span>Study Job Calendar 2025<span class="res-link-badge badge-free">Free</span></div>
+        <div class="res-link"><span class="res-link-icon">📝</span>Cover Letter Template<span class="res-link-badge badge-new">New</span></div>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="s-card nl-card">
+        <h3>Get Weekly Updates</h3>
+        <p>New Q&amp;As, job listings and scholarships in your inbox every week.</p>
+        <input class="nl-input" type="email" placeholder="Your email address" id="nlEmail">
+        <button class="nl-btn" id="nlBtn">Subscribe Free ✦</button>
+      </div>
+
+    </div>
+  </aside>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-logo">TARAKESHWAR <span>STUDY CENTER</span></div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="blog.html">Blog</a>
+      <a href="scholarships.html">Scholarships</a>
+      <a href="Resources.html">Resources</a>
+      <a href="aboutus.html">About Us</a>
+    </div>
+  </div>
+  <p class="footer-copy">© 2025 Tarakeshwar Study Center · Free to use · Free to post · Always free · Made with ❤️ for students</p>
+</footer>
+
+<script>
+/* ── HAMBURGER ── */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
+  hamburger.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+mobileMenu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => {
+  mobileMenu.classList.remove('open');
+  hamburger.classList.remove('open');
+  document.body.style.overflow = '';
+}));
+
+/* ── TOGGLE QA ── */
+function toggleQA(qBox) {
+  const qaBox = qBox.closest('.qa-box');
+  const isOpen = qaBox.classList.contains('open');
+  qaBox.closest('.section-group').querySelectorAll('.qa-box.open').forEach(b => {
+    if (b !== qaBox) b.classList.remove('open');
+  });
+  qaBox.classList.toggle('open', !isOpen);
+}
+
+/* ── SEARCH ── */
+const searchInput = document.getElementById('searchInput');
+const searchClear = document.getElementById('searchClear');
+const searchInfo  = document.getElementById('searchInfo');
+const noResults   = document.getElementById('noResults');
+
+searchInput.addEventListener('input', function() {
+  const q = this.value.trim().toLowerCase();
+  searchClear.classList.toggle('visible', q.length > 0);
+  filterAll(q, document.querySelector('.cat-tab.active').dataset.cat);
+});
+searchClear.addEventListener('click', () => {
+  searchInput.value = '';
+  searchClear.classList.remove('visible');
+  searchInfo.textContent = '';
+  filterAll('', document.querySelector('.cat-tab.active').dataset.cat);
+  searchInput.focus();
+});
+
+function highlightText(text, query) {
+  if (!query) return text;
+  const re = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi');
+  return text.replace(re, '<mark>$1</mark>');
+}
+
+function filterAll(query, cat) {
+  let visible = 0;
+  document.querySelectorAll('.qa-box').forEach(box => {
+    const qTextEl = box.querySelector('.q-text');
+    const qRaw = qTextEl.getAttribute('data-raw') || qTextEl.textContent;
+    qTextEl.setAttribute('data-raw', qRaw);
+    const catMatch = cat === 'all' || box.dataset.cat === cat;
+    const qMatch   = !query || qRaw.toLowerCase().includes(query);
+    const show     = catMatch && qMatch;
+    box.classList.toggle('hidden', !show);
+    if (show) {
+      visible++;
+      qTextEl.innerHTML = highlightText(qRaw, query);
+      if (query) { box.classList.add('highlight','open'); }
+      else { box.classList.remove('highlight','open'); }
+    } else {
+      qTextEl.innerHTML = qRaw;
+      box.classList.remove('highlight','open');
+    }
+  });
+  document.querySelectorAll('.section-group').forEach(sg => {
+    const any = [...sg.querySelectorAll('.qa-box')].some(b => !b.classList.contains('hidden'));
+    sg.style.display = any ? '' : 'none';
+  });
+  noResults.classList.toggle('visible', visible === 0);
+  if (query) searchInfo.textContent = `Found ${visible} result${visible !== 1 ? 's' : ''} matching "${query}"`;
+  else searchInfo.textContent = cat !== 'all' ? `Showing ${visible} questions in this category` : '';
+}
+
+/* ── CATEGORY TABS ── */
+document.querySelectorAll('.cat-tab').forEach(tab => {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+    filterAll(searchInput.value.trim().toLowerCase(), this.dataset.cat);
+  });
+});
+
+/* ── SCROLL TO SECTION ── */
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ── VOTE ── */
+function vote(btn, label) {
+  const row = btn.closest('.helpful-row');
+  row.querySelectorAll('.helpful-btn').forEach(b => b.classList.remove('voted'));
+  btn.classList.add('voted');
+  btn.textContent = label + ' Thanks!';
+}
+
+/* ── COPY LINK ── */
+function copyLink(el) {
+  navigator.clipboard.writeText(window.location.href).then(() => {
+    const orig = el.textContent;
+    el.textContent = '✓ Copied!';
+    setTimeout(() => el.textContent = orig, 2000);
+  }).catch(() => {
+    el.textContent = '✓ Copied!';
+    setTimeout(() => el.textContent = '🔗 Share', 2000);
+  });
+}
+
+/* ── NEWSLETTER ── */
+document.getElementById('nlBtn').addEventListener('click', () => {
+  const el  = document.getElementById('nlEmail');
+  const btn = document.getElementById('nlBtn');
+  if (el.value.includes('@')) {
+    btn.textContent = '✓ Subscribed!';
+    btn.style.background = '#2d7a52';
+    btn.style.color = '#fff';
+    el.value = '';
+    setTimeout(() => {
+      btn.textContent = 'Subscribe Free ✦';
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 3000);
+  } else {
+    el.style.borderColor = '#e8624a';
+    el.placeholder = 'Please enter a valid email';
+    setTimeout(() => {
+      el.style.borderColor = '';
+      el.placeholder = 'Your email address';
+    }, 2000);
+  }
+});
+
+/* ── SCROLL REVEAL ── */
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.07 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+</script>
+</body>
+</html>

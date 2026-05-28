@@ -1,0 +1,175 @@
+/* ================= GLOBAL RESET ================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 🔥 GLOBAL FIX */
+html, body {
+  overflow-x: hidden;
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ================= ROOT ================= */
+:root {
+  --white: #ffffff;
+  --off-white: #f7f6f3;
+  --gray-50: #f0efe9;
+  --gray-100: #e4e3db;
+  --gray-300: #b8b6ac;
+  --gray-500: #7a7870;
+  --gray-700: #3d3c37;
+  --gray-900: #1a1916;
+  --accent: #1a5c3e;
+  --accent-light: #eaf3ed;
+  --accent-mid: #2d7a52;
+  --gold: #c9a84c;
+  --gold-light: #fdf6e3;
+  --red: #c0392b;
+  --font-display: 'DM Serif Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --radius: 4px;
+  --radius-lg: 10px;
+}
+
+/* ================= BODY ================= */
+body {
+  font-family: var(--font-body);
+  background: var(--white);
+  color: var(--gray-900);
+}
+
+/* ================= NAV ================= */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.96);
+  border-bottom: 1px solid var(--gray-100);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 60px;
+  flex-wrap: wrap;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  overflow-x: auto;
+}
+
+.nav-links a {
+  font-size: 14px;
+  color: var(--gray-500);
+}
+
+/* ================= HERO ================= */
+.hero {
+  background: var(--off-white);
+  padding: 60px 16px;
+  display: grid;
+  grid-template-columns: 1fr minmax(280px, 420px); /* FIX */
+  gap: 40px;
+  max-width: 1180px;
+  margin: auto;
+}
+
+.hero > div {
+  min-width: 0;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 5vw, 52px);
+}
+
+.hero p {
+  color: var(--gray-500);
+}
+
+/* ================= MAIN ================= */
+.main-wrapper {
+  max-width: 1180px;
+  margin: auto;
+  padding: 20px 16px;
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 320px); /* FIX */
+  gap: 40px;
+}
+
+.main-wrapper > * {
+  min-width: 0;
+}
+
+/* ================= POSTS ================= */
+.posts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* ================= JOB ================= */
+.job-card {
+  display: flex;
+  flex-wrap: wrap; /* FIX */
+  gap: 12px;
+}
+
+/* ================= BUTTON ================= */
+.hero-btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ================= MEDIA QUERIES ================= */
+
+/* TABLET */
+@media (max-width: 1024px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .main-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .hero-btns {
+    flex-direction: column;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    text-align: center;
+  }
+
+  .posts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 26px;
+  }
+}
+
+/* EXTRA SMALL */
+@media (max-width: 360px) {
+  .hero h1 {
+    font-size: 22px;
+  }
+}

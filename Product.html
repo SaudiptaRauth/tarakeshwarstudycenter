@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SD STORE — Official Channel Shop </title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:ital,wght@1,300;1,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --w:#ffffff;--off:#f4f2ee;--sand:#e8e4dc;
+  --ink:#111111;--gray:#888;--lgray:#d4d0c8;
+  --orange:#ff5500;--orange2:#ff7733;--ol:#fff3ed;
+  --green:#00a878;--gl:#e6f7f3;
+  --blue:#1a6cf0;--bl:#ebf2ff;
+  --pink:#e8185c;--pl:#fde9ef;
+  --gold:#f0b400;--goldl:#fef8e1;
+  --font-h:'Bebas Neue',sans-serif;
+  --font-f:'Fraunces',serif;
+  --font-b:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-b);background:var(--off);color:var(--ink);overflow-x:hidden;}
+a{color:inherit;text-decoration:none;}
+
+/* TOP RIBBON */
+.ribbon{background:var(--ink);color:#fff;font-size:12px;font-weight:500;letter-spacing:.05em;padding:9px 20px;display:flex;align-items:center;justify-content:center;gap:24px;}
+.rib-item{opacity:.7;display:flex;align-items:center;gap:5px;}
+.rib-item.hot{opacity:1;color:var(--orange2);}
+.rib-sep{opacity:.2;}
+
+/* NAV */
+nav{background:var(--w);border-bottom:2px solid var(--ink);padding:0 48px;height:66px;display:flex;align-items:center;gap:28px;position:sticky;top:0;z-index:300;}
+.logo{font-family:var(--font-h);font-size:24px;letter-spacing:.05em;display:flex;align-items:center;gap:9px;}
+.logo-dot{width:9px;height:9px;border-radius:50%;background:var(--orange);flex-shrink:0;}
+.nav-links{display:flex;gap:22px;flex:1;}
+.nav-links a{font-size:13px;font-weight:500;color:var(--gray);transition:color .18s;}
+.nav-links a:hover,.nav-links a.active{color:var(--ink);}
+.nav-r{margin-left:auto;display:flex;align-items:center;gap:10px;}
+.search-mini{display:flex;align-items:center;gap:8px;background:var(--off);border:1.5px solid var(--lgray);border-radius:7px;padding:7px 14px;transition:border-color .2s;}
+.search-mini:focus-within{border-color:var(--orange);}
+.search-mini input{border:none;background:transparent;outline:none;font-family:var(--font-b);font-size:13px;color:var(--ink);width:170px;}
+.search-mini input::placeholder{color:var(--lgray);}
+.cart-btn{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font-family:var(--font-b);font-size:13px;font-weight:600;padding:9px 20px;border-radius:99px;border:none;transition:all .2s;position:relative;white-space:nowrap;}
+.cart-btn:hover{background:var(--orange);}
+.cn{background:var(--orange);color:#fff;font-size:10px;font-weight:800;min-width:17px;height:17px;border-radius:99px;display:none;align-items:center;justify-content:center;padding:0 4px;}
+.cn.on{display:flex;}
+
+/* HERO — split layout */
+.hero{background:var(--w);border-bottom:2px solid var(--ink);overflow:hidden;}
+.hero-in{max-width:1300px;margin:0 auto;padding:0 48px;display:grid;grid-template-columns:1fr 420px;min-height:500px;align-items:stretch;}
+.hero-l{padding:72px 64px 72px 0;border-right:2px solid var(--ink);display:flex;flex-direction:column;justify-content:center;}
+.hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.hero-eyebrow::before{content:'';width:30px;height:2px;background:var(--orange);}
+.hero h1{font-family:var(--font-h);font-size:clamp(50px,6vw,84px);line-height:.95;letter-spacing:-.01em;margin-bottom:22px;}
+.hero h1 em{font-family:var(--font-f);font-style:italic;font-weight:300;color:var(--orange);}
+.hero-desc{font-size:16px;color:var(--gray);line-height:1.7;max-width:460px;margin-bottom:32px;}
+.hero-actions{display:flex;gap:12px;}
+.ha-primary{background:var(--ink);color:#fff;font-family:var(--font-b);font-size:14px;font-weight:600;padding:13px 28px;border-radius:6px;border:2px solid var(--ink);transition:all .2s;}
+.ha-primary:hover{background:var(--orange);border-color:var(--orange);}
+.ha-outline{background:transparent;color:var(--ink);font-family:var(--font-b);font-size:14px;font-weight:600;padding:13px 28px;border-radius:6px;border:2px solid var(--ink);transition:all .2s;}
+.ha-outline:hover{background:var(--ink);color:#fff;}
+/* hero right */
+.hero-r{background:var(--sand);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.hero-r::before{content:'SHOP';font-family:var(--font-h);font-size:160px;color:rgba(255,85,0,.06);position:absolute;letter-spacing:.04em;white-space:nowrap;transform:rotate(-15deg);pointer-events:none;}
+.hero-showcase{text-align:center;position:relative;z-index:1;}
+.hero-em{font-size:108px;display:block;animation:bobble 4s ease-in-out infinite;filter:drop-shadow(0 20px 36px rgba(0,0,0,.1));}
+@keyframes bobble{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+.hero-pill{background:var(--orange);color:#fff;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:5px 14px;border-radius:99px;display:inline-block;margin-top:14px;}
+.hero-prc{font-family:var(--font-h);font-size:30px;color:var(--ink);margin-top:6px;letter-spacing:.03em;}
+
+/* MARQUEE */
+.marquee{background:var(--orange);overflow:hidden;padding:10px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);}
+.mq-track{display:flex;width:max-content;animation:mq 20s linear infinite;}
+.mq-item{font-family:var(--font-h);font-size:14px;color:#fff;letter-spacing:.1em;padding:0 28px;white-space:nowrap;text-transform:uppercase;}
+.mq-dot{color:rgba(255,255,255,.4);}
+@keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SEARCH BAR */
+.search-bar{background:var(--w);border-bottom:2px solid var(--ink);padding:18px 48px;}
+.sb-in{max-width:1300px;margin:0 auto;display:flex;align-items:center;gap:14px;}
+.sb-box{flex:1;display:flex;align-items:center;gap:12px;background:var(--off);border:2px solid var(--ink);border-radius:8px;padding:12px 18px;transition:border-color .2s;}
+.sb-box:focus-within{border-color:var(--orange);}
+.sb-box input{flex:1;border:none;background:transparent;outline:none;font-family:var(--font-b);font-size:15px;color:var(--ink);}
+.sb-box input::placeholder{color:var(--lgray);}
+.sb-clr{background:none;border:none;color:var(--gray);font-size:14px;display:none;}
+.sb-clr.show{display:block;}
+.sb-clr:hover{color:var(--ink);}
+.sb-msg{font-size:13px;color:var(--gray);min-width:180px;text-align:right;}
+
+/* FILTER BAR */
+.filter-bar{max-width:1300px;margin:0 auto;padding:24px 48px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.ft{font-family:var(--font-b);font-size:12px;font-weight:500;padding:7px 16px;border-radius:5px;border:1.5px solid var(--lgray);background:var(--w);color:var(--ink);transition:all .18s;display:flex;align-items:center;gap:5px;}
+.ft:hover{border-color:var(--ink);}
+.ft.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+.ft-cnt{font-size:10px;background:rgba(255,255,255,.18);padding:1px 5px;border-radius:99px;}
+.filter-r{margin-left:auto;display:flex;align-items:center;gap:12px;}
+.ic{font-size:13px;color:var(--gray);}
+.ss{font-family:var(--font-b);font-size:12px;background:var(--w);border:1.5px solid var(--lgray);color:var(--gray);padding:6px 12px;border-radius:5px;outline:none;}
+
+/* SHOP */
+.shop{max-width:1300px;margin:0 auto;padding:24px 48px 100px;}
+
+/* 2-col grid with editorial borders */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink);}
+.no-r{display:none;grid-column:1/-1;text-align:center;padding:80px 20px;background:var(--w);}
+.no-r.show{display:block;}
+.no-r-icon{font-size:52px;margin-bottom:14px;}
+.no-r-title{font-family:var(--font-h);font-size:30px;margin-bottom:8px;}
+.no-r-sub{font-size:15px;color:var(--gray);}
+
+/* BASE CARD */
+.pcard{background:var(--w);display:flex;flex-direction:column;overflow:hidden;position:relative;opacity:0;transform:translateY(28px);border-bottom:2px solid var(--ink);}
+.pcard:nth-child(odd){border-right:2px solid var(--ink);}
+.pcard.vis{animation:rise .55s cubic-bezier(.16,1,.3,1) forwards;}
+@keyframes rise{to{opacity:1;transform:translateY(0)}}
+.pcard:nth-child(odd).vis{animation-delay:.04s;}
+.pcard:nth-child(even).vis{animation-delay:.13s;}
+
+/* top row */
+.cm{position:absolute;top:14px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:flex-start;z-index:10;}
+.cbg{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:5px 11px;border-radius:4px;}
+.bg-hot{background:var(--orange);color:#fff;}
+.bg-new{background:var(--ink);color:#fff;}
+.bg-sale{background:var(--gold);color:var(--ink);}
+.bg-ltd{background:var(--pink);color:#fff;}
+.bg-ex{background:var(--blue);color:#fff;}
+.bg-eco{background:var(--green);color:#fff;}
+.wbtn{width:34px;height:34px;border-radius:50%;background:var(--w);border:1.5px solid var(--lgray);display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .2s;}
+.wbtn:hover{border-color:var(--pink);background:var(--pl);}
+.wbtn.on{background:var(--pl);border-color:var(--pink);}
+
+/* image */
+.pimg{height:300px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;transition:background .3s;}
+.pimg .em{font-size:96px;transition:transform .5s cubic-bezier(.16,1,.3,1);display:block;position:relative;z-index:1;filter:drop-shadow(0 16px 28px rgba(0,0,0,.1));}
+.pcard:hover .em{transform:scale(1.1) rotate(-5deg) translateY(-8px);}
+
+/* category strip */
+.pcs{padding:0 18px;height:30px;display:flex;align-items:center;gap:7px;border-bottom:1px solid var(--sand);}
+.pcs-dot{width:5px;height:5px;border-radius:50%;}
+.pcs-lbl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);}
+
+/* body */
+.pb{padding:16px 18px 20px;display:flex;flex-direction:column;gap:9px;flex:1;}
+.pb h1{font-family:var(--font-h);font-size:24px;color:var(--ink);line-height:1.05;letter-spacing:.01em;}
+.pb h1 mark{background:var(--gold);color:var(--ink);border-radius:2px;padding:0 3px;}
+.pdesc{font-size:13px;color:var(--gray);line-height:1.6;flex:1;}
+.pstars{display:flex;align-items:center;gap:3px;font-size:12px;}
+.pstars .rn{color:var(--gray);margin-left:3px;}
+
+/* specs */
+.specs{display:flex;gap:5px;flex-wrap:wrap;}
+.spec{font-size:11px;font-weight:600;background:var(--off);border:1px solid var(--lgray);color:var(--ink);padding:3px 9px;border-radius:4px;}
+
+/* sizes */
+.szrow{display:flex;gap:5px;}
+.sz{width:29px;height:29px;border:1.5px solid var(--lgray);border-radius:4px;font-size:10px;font-weight:700;color:var(--gray);display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.sz:hover,.sz.on{background:var(--ink);border-color:var(--ink);color:#fff;}
+
+/* colours */
+.clrow{display:flex;gap:6px;}
+.cl{width:22px;height:22px;border-radius:50%;border:2px solid transparent;transition:all .2s;}
+.cl:hover,.cl.on{border-color:var(--ink);transform:scale(1.2);}
+
+/* bottom */
+.pbot{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1.5px solid var(--sand);margin-top:auto;}
+.ppr{font-family:var(--font-h);font-size:28px;color:var(--ink);letter-spacing:.02em;line-height:1;}
+.pold{font-size:13px;color:var(--lgray);text-decoration:line-through;font-family:var(--font-b);margin-right:3px;}
+.pdsc{font-size:10px;font-weight:700;color:var(--orange);background:var(--ol);padding:2px 6px;border-radius:3px;margin-left:4px;}
+
+/* BUY buttons — unique per card */
+.pbuy{font-family:var(--font-b);font-size:13px;font-weight:700;padding:10px 22px;border-radius:6px;border:2px solid var(--ink);transition:all .22s;display:flex;align-items:center;gap:7px;white-space:nowrap;}
+.c1 .pbuy{background:var(--ink);color:#fff;} .c1 .pbuy:hover{background:var(--orange);border-color:var(--orange);}
+.c2 .pbuy{background:var(--blue);color:#fff;border-color:var(--blue);} .c2 .pbuy:hover{background:#145ccc;border-color:#145ccc;}
+.c3 .pbuy{background:var(--orange);color:#fff;border-color:var(--orange);} .c3 .pbuy:hover{background:var(--orange2);border-color:var(--orange2);}
+.c4 .pbuy{background:var(--green);color:#fff;border-color:var(--green);} .c4 .pbuy:hover{background:#008f67;border-color:#008f67;}
+.c5 .pbuy{background:var(--gold);color:var(--ink);border-color:var(--gold);} .c5 .pbuy:hover{background:#d49f00;border-color:#d49f00;}
+.c6 .pbuy{background:var(--ink);color:#fff;} .c6 .pbuy:hover{background:var(--pink);border-color:var(--pink);}
+.c7 .pbuy{background:var(--orange);color:#fff;border-color:var(--orange);} .c7 .pbuy:hover{background:var(--ink);border-color:var(--ink);}
+.c8 .pbuy{background:var(--pink);color:#fff;border-color:var(--pink);} .c8 .pbuy:hover{background:#be0f4e;border-color:#be0f4e;}
+
+/* image bg per card */
+.c1 .pimg{background:#fff8f4;}
+.c2 .pimg{background:#eef3ff;}
+.c3 .pimg{background:#fff6f1;}
+.c4 .pimg{background:#e6f7f3;}
+.c5 .pimg{background:#fefce6;}
+.c6 .pimg{background:#f7f7f7;}
+.c7 .pimg{background:#f0f5ff;}
+.c8 .pimg{background:#fde9ef;}
+
+/* cat strip accent */
+.c1 .pcs{background:var(--ol);} .c1 .pcs-dot{background:var(--orange);}
+.c2 .pcs{background:var(--bl);} .c2 .pcs-dot{background:var(--blue);}
+.c3 .pcs{background:var(--ol);} .c3 .pcs-dot{background:var(--orange);}
+.c4 .pcs{background:var(--gl);} .c4 .pcs-dot{background:var(--green);}
+.c5 .pcs{background:var(--goldl);} .c5 .pcs-dot{background:var(--gold);}
+.c6 .pcs{background:var(--off);} .c6 .pcs-dot{background:var(--gray);}
+.c7 .pcs{background:var(--bl);} .c7 .pcs-dot{background:var(--blue);}
+.c8 .pcs{background:var(--pl);} .c8 .pcs-dot{background:var(--pink);}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--ink);color:#fff;font-family:var(--font-b);font-size:14px;font-weight:500;padding:13px 20px;border-radius:8px;z-index:9999;box-shadow:0 8px 32px rgba(0,0,0,.18);transform:translateY(72px);opacity:0;transition:all .38s cubic-bezier(.16,1,.3,1);display:flex;align-items:center;gap:10px;pointer-events:none;border-left:4px solid var(--orange);}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* FOOTER */
+footer{background:var(--ink);color:rgba(255,255,255,.55);}
+.ft-grid{max-width:1300px;margin:0 auto;padding:52px 48px 40px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;border-bottom:1px solid rgba(255,255,255,.08);}
+.ft-logo{font-family:var(--font-h);font-size:24px;color:#fff;letter-spacing:.05em;margin-bottom:12px;display:flex;align-items:center;gap:9px;}
+.ft-dot{width:8px;height:8px;border-radius:50%;background:var(--orange);}
+.ft-desc{font-size:13px;line-height:1.7;}
+footer h4{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:14px;}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+footer li{font-size:13px;transition:color .15s;}
+footer li:hover{color:#fff;}
+.ft-bot{max-width:1300px;margin:0 auto;padding:18px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:12px;}
+
+@media(max-width:900px){
+  .hero-in{grid-template-columns:1fr;}.hero-r{min-height:260px;}
+  .pgrid{grid-template-columns:1fr;border-right:none;}
+  .pcard:nth-child(odd){border-right:none;}
+  nav{padding:0 20px;}.nav-links{display:none;}
+  .filter-bar,.shop,.search-bar{padding-left:20px;padding-right:20px;}
+  .ft-grid{grid-template-columns:1fr 1fr;}
+  .hero-in{padding:0 20px;}.hero-l{padding:48px 0;}
+}
+</style>
+</head>
+<body>
+
+<!-- RIBBON -->
+<div class="ribbon">
+  <span class="rib-item hot">🔥 New drops just landed</span>
+  <span class="rib-sep">|</span>
+  <span class="rib-item">🚚 Free delivery on orders over ₦20,000</span>
+  <span class="rib-sep">|</span>
+  <span class="rib-item">✅ Everything personally tested on-channel</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo"><span class="logo-dot"></span>SD STORE</div>
+  <div class="nav-links">
+   <a href="index.html" class="active">Home</a>
+    <a href="blog.html">Blog</a>
+    <a href="Product.html">Products</a>
+    <a href="Resources.html">Resources</a>
+     <a href="error.html">Scholarships</a>
+    <a href="aboutus.html">About Us</a>
+  </div>
+  <div class="nav-r">
+    <div class="search-mini">
+      <span>🔍</span>
+      <input type="text" id="sm2" placeholder="Quick search…">
+    </div>
+    <button class="cart-btn">🛒 Cart <span class="cn" id="cn">0</span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-in">
+    <div class="hero-l">
+      <div class="hero-eyebrow">Official Channel Store</div>
+      <h1>Gear I<br>Actually <em>Use.</em></h1>
+      <p class="hero-desc">Every product in this store has been tested, reviewed, or worn on the channel. Real picks. No paid placements. Just the gear I genuinely stand behind.</p>
+      <div class="hero-actions">
+        <a href="#shop" class="ha-primary">Shop Now →</a>
+        <a href="#" class="ha-outline">Watch Reviews</a>
+      </div>
+    </div>
+    <div class="hero-r">
+      <div class="hero-showcase">
+        <span class="hero-em">🎧</span>
+        <div class="hero-pill">Channel Pick #1</div>
+        <div class="hero-prc">₦24,500</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="mq-track">
+    <span class="mq-item">🎧 Headphones</span><span class="mq-item mq-dot">✦</span>
+    <span class="mq-item">📱 Smartphones</span><span class="mq-item mq-dot">✦</span>
+    <span class="mq-item">🧥 Merch</span><span class="mq-item mq-dot">✦</span>
+    <span class="mq-item">🎙 Studio Gear</span><span class="mq-item mq-dot">✦</span>
+    <span class="mq-item">👟 Sneakers</span><span class="mq-item mq-dot">✦</span>
+    <span class="mq-item">📸 Cameras</span><span class="mq-item mq-dot">✦</span>
+    <span class="mq-item">⌚ Accessories</span><span class="mq-item mq-dot">✦</span>
+    <span class="mq-item">🎧 Headphones</span><span class="mq-item mq-dot">✦</span>
+    <span class="mq-item">📱 Smartphones</span><span class="mq-item mq-dot">✦</span>
+    <span class="mq-item">🧥 Merch</span><span class="mq-item mq-dot">✦</span>
+    <span class="mq-item">🎙 Studio Gear</span><span class="mq-item mq-dot">✦</span>
+    <span class="mq-item">👟 Sneakers</span><span class="mq-item mq-dot">✦</span>
+    <span class="mq-item">📸 Cameras</span><span class="mq-item mq-dot">✦</span>
+    <span class="mq-item">⌚ Accessories</span><span class="mq-item mq-dot">✦</span>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-bar" id="shop">
+  <div class="sb-in">
+    <div class="sb-box">
+      <span>🔍</span>
+      <input type="text" id="sm" placeholder="Search products by name…" autocomplete="off">
+      <button class="sb-clr" id="sc">✕</button>
+    </div>
+    <div class="sb-msg" id="smsg">8 products available</div>
+  </div>
+</div>
+
+<!-- FILTERS -->
+<div class="filter-bar">
+  <button class="ft active" data-cat="all">All <span class="ft-cnt">8</span></button>
+  <button class="ft" data-cat="audio">🎧 Audio</button>
+  <button class="ft" data-cat="mobile">📱 Mobile</button>
+  <button class="ft" data-cat="fashion">👕 Fashion</button>
+  <button class="ft" data-cat="footwear">👟 Footwear</button>
+  <button class="ft" data-cat="studio">🎙 Studio</button>
+  <button class="ft" data-cat="camera">📸 Camera</button>
+  <button class="ft" data-cat="accessories">⌚ Accessories</button>
+  <div class="filter-r">
+    <span class="ic" id="ic">8 items</span>
+    <select class="ss" id="ss">
+      <option value="d">Featured</option>
+      <option value="l">Price ↑</option>
+      <option value="h">Price ↓</option>
+    </select>
+  </div>
+</div>
+
+<!-- GRID -->
+<div class="shop">
+  <div class="pgrid" id="pg">
+
+    <div class="no-r" id="nr">
+      <div class="no-r-icon">🔍</div>
+      <div class="no-r-title">Nothing Found</div>
+      <div class="no-r-sub">Try another keyword or reset the filter.</div>
+    </div>
+
+    <!-- 1: HEADPHONES -->
+    <div class="pcard c1" data-name="Pro Bass Wireless Headphones" data-cat="audio" data-price="24500">
+      <div class="cm"><span class="cbg bg-hot">🔥 Bestseller</span><button class="wbtn" onclick="dw(this)">♡</button></div>
+      <div class="pimg"><div class="em">🎧</div></div>
+      <div class="pcs"><div class="pcs-dot"></div><span class="pcs-lbl">Audio · Wireless</span></div>
+      <div class="pb">
+        <h1>Pro Bass Wireless Headphones</h1>
+        <div class="pstars">⭐⭐⭐⭐⭐ <span class="rn">(284)</span></div>
+        <p class="pdesc">Deep bass, 40hr battery, active noise cancellation. The same headphones I wear every day on the channel — reviewed in 12 videos.</p>
+        <div class="pbot">
+          <div class="ppr"><span class="pold">₦28,000</span>₦24,500<span class="pdsc">-12%</span></div>
+          <button class="pbuy" onclick="ac(this,'Pro Bass Wireless Headphones','₦24,500')">Add to Cart +</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2: MOBILE -->
+    <div class="pcard c2" data-name="Ultra Slim 5G Smartphone" data-cat="mobile" data-price="189000">
+      <div class="cm"><span class="cbg bg-new">New Drop</span><button class="wbtn" onclick="dw(this)">♡</button></div>
+      <div class="pimg"><div class="em">📱</div></div>
+      <div class="pcs"><div class="pcs-dot"></div><span class="pcs-lbl">Mobile · 5G</span></div>
+      <div class="pb">
+        <h1>Ultra Slim 5G Smartphone</h1>
+        <div class="pstars">⭐⭐⭐⭐⭐ <span class="rn">(512)</span></div>
+        <p class="pdesc">6.7" AMOLED, 200MP camera, 5000mAh. My daily phone for 6 months. Full review on the channel — this thing is a beast.</p>
+        <div class="specs"><span class="spec">200MP</span><span class="spec">5G</span><span class="spec">256GB</span><span class="spec">5000mAh</span></div>
+        <div class="pbot">
+          <div class="ppr">₦189,000</div>
+          <button class="pbuy" onclick="ac(this,'Ultra Slim 5G Smartphone','₦189,000')">Add to Cart +</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3: HOODIE -->
+    <div class="pcard c3" data-name="Channel Signature Hoodie" data-cat="fashion" data-price="12500">
+      <div class="cm"><span class="cbg bg-ltd">Limited</span><button class="wbtn" onclick="dw(this)">♡</button></div>
+      <div class="pimg">
+        <div class="em">🧥</div>
+        <div style="position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:7px;">
+          <div class="cl on" style="background:#ff5500" title="Orange"></div>
+          <div class="cl" style="background:#111" title="Black"></div>
+          <div class="cl" style="background:#fff;border:1.5px solid #ddd" title="White"></div>
+          <div class="cl" style="background:#1a6cf0" title="Blue"></div>
+        </div>
+      </div>
+      <div class="pcs"><div class="pcs-dot"></div><span class="pcs-lbl">Fashion · Official Merch</span></div>
+      <div class="pb">
+        <h1>Channel Signature Hoodie</h1>
+        <div class="pstars">⭐⭐⭐⭐⭐ <span class="rn">(196)</span></div>
+        <p class="pdesc">Heavyweight 400gsm fleece, embroidered logo, relaxed fit. I wear this on camera every winter. Limited run — 4 colourways.</p>
+        <div class="szrow"><div class="sz">XS</div><div class="sz on">S</div><div class="sz">M</div><div class="sz">L</div><div class="sz">XL</div></div>
+        <div class="pbot">
+          <div class="ppr">₦12,500</div>
+          <button class="pbuy" onclick="ac(this,'Channel Signature Hoodie','₦12,500')">Add to Cart +</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4: MIC -->
+    <div class="pcard c4" data-name="Studio Condenser Microphone" data-cat="studio" data-price="38000">
+      <div class="cm"><span class="cbg bg-ex">Exclusive</span><button class="wbtn" onclick="dw(this)">♡</button></div>
+      <div class="pimg"><div class="em">🎙️</div></div>
+      <div class="pcs"><div class="pcs-dot"></div><span class="pcs-lbl">Studio · Recording</span></div>
+      <div class="pb">
+        <h1>Studio Condenser Microphone</h1>
+        <div class="pstars">⭐⭐⭐⭐⭐ <span class="rn">(147)</span></div>
+        <p class="pdesc">Every voiceover on this channel was recorded through this mic. USB-C, plug-and-play, zero latency monitoring. No audio interface needed.</p>
+        <div class="specs"><span class="spec">USB-C</span><span class="spec">Cardioid</span><span class="spec">24-bit</span><span class="spec">48kHz</span></div>
+        <div class="pbot">
+          <div class="ppr">₦38,000</div>
+          <button class="pbuy" onclick="ac(this,'Studio Condenser Microphone','₦38,000')">Add to Cart +</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5: SNEAKERS -->
+    <div class="pcard c5" data-name="Limited Drop Sneaker Collab" data-cat="footwear" data-price="45000">
+      <div class="cm"><span class="cbg bg-sale">🏷 Sale</span><button class="wbtn" onclick="dw(this)">♡</button></div>
+      <div class="pimg"><div class="em">👟</div></div>
+      <div class="pcs"><div class="pcs-dot"></div><span class="pcs-lbl">Footwear · Collab Drop</span></div>
+      <div class="pb">
+        <h1>Limited Drop Sneaker Collab</h1>
+        <div class="pstars">⭐⭐⭐⭐⭐ <span class="rn">(89)</span></div>
+        <p class="pdesc">Official channel × brand collab. Mesh upper, responsive foam sole, embossed logo. Only 200 pairs worldwide — I'm wearing mine right now.</p>
+        <div class="pbot">
+          <div class="ppr"><span class="pold">₦52,000</span>₦45,000<span class="pdsc">-13%</span></div>
+          <button class="pbuy" onclick="ac(this,'Limited Drop Sneaker Collab','₦45,000')">Add to Cart +</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6: T-SHIRT -->
+    <div class="pcard c6" data-name="Oversized Logo Tee" data-cat="fashion" data-price="7500">
+      <div class="cm"><span class="cbg bg-eco">🌿 Organic</span><button class="wbtn" onclick="dw(this)">♡</button></div>
+      <div class="pimg">
+        <div class="em">👕</div>
+        <div style="position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:7px;">
+          <div class="cl on" style="background:#111"></div>
+          <div class="cl" style="background:#fff;border:1.5px solid #ddd"></div>
+          <div class="cl" style="background:#e8185c"></div>
+          <div class="cl" style="background:#1a6cf0"></div>
+          <div class="cl" style="background:#f0b400"></div>
+          <div class="cl" style="background:#00a878"></div>
+        </div>
+      </div>
+      <div class="pcs"><div class="pcs-dot"></div><span class="pcs-lbl">Fashion · Tee</span></div>
+      <div class="pb">
+        <h1>Oversized Logo Tee</h1>
+        <div class="pstars">⭐⭐⭐⭐⭐ <span class="rn">(321)</span></div>
+        <p class="pdesc">100% organic cotton, dropped shoulders, screen-printed logo. 6 colourways. The tee I wear most on camera — finally in the store.</p>
+        <div class="szrow"><div class="sz">XS</div><div class="sz">S</div><div class="sz on">M</div><div class="sz">L</div><div class="sz">XL</div></div>
+        <div class="pbot">
+          <div class="ppr">₦7,500</div>
+          <button class="pbuy" onclick="ac(this,'Oversized Logo Tee','₦7,500')">Add to Cart +</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7: CAMERA -->
+    <div class="pcard c7" data-name="4K Vlog Camera Kit" data-cat="camera" data-price="125000">
+      <div class="cm"><span class="cbg bg-ex">4K Kit</span><button class="wbtn" onclick="dw(this)">♡</button></div>
+      <div class="pimg"><div class="em">📸</div></div>
+      <div class="pcs"><div class="pcs-dot"></div><span class="pcs-lbl">Camera · Vlogging</span></div>
+      <div class="pb">
+        <h1>4K Vlog Camera Kit</h1>
+        <div class="pstars">⭐⭐⭐⭐⭐ <span class="rn">(203)</span></div>
+        <p class="pdesc">Shot every video on this for 2 years. 4K 60fps, flip screen, gimbal-ready. Bundle includes extra battery, 64GB card and handle grip.</p>
+        <div class="specs"><span class="spec">4K 60fps</span><span class="spec">Flip Screen</span><span class="spec">ND Filter</span><span class="spec">Gimbal Ready</span></div>
+        <div class="pbot">
+          <div class="ppr">₦125,000</div>
+          <button class="pbuy" onclick="ac(this,'4K Vlog Camera Kit','₦125,000')">Add to Cart +</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8: WATCH -->
+    <div class="pcard c8" data-name="Rose Gold Smart Watch" data-cat="accessories" data-price="62000">
+      <div class="cm"><span class="cbg bg-ltd">Luxury</span><button class="wbtn" onclick="dw(this)">♡</button></div>
+      <div class="pimg"><div class="em">⌚</div></div>
+      <div class="pcs"><div class="pcs-dot"></div><span class="pcs-lbl">Accessories · Smart Watch</span></div>
+      <div class="pb">
+        <h1>Rose Gold Smart Watch</h1>
+        <div class="pstars">⭐⭐⭐⭐⭐ <span class="rn">(158)</span></div>
+        <p class="pdesc">AMOLED dial, 5-day battery, sapphire glass, health tracking. The watch you always ask about in the comments — it's finally here.</p>
+        <div class="specs"><span class="spec">AMOLED</span><span class="spec">5-Day Battery</span><span class="spec">Sapphire Glass</span></div>
+        <div class="pbot">
+          <div class="ppr">₦62,000</div>
+          <button class="pbuy" onclick="ac(this,'Rose Gold Smart Watch','₦62,000')">Add to Cart +</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span>✓</span><span id="tmsg">Added!</span></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-grid">
+    <div>
+      <div class="ft-logo"><span class="ft-dot"></span>DROP STORE</div>
+      <p class="ft-desc">Everything in this store is personally used, tested, or designed by me. No random dropshipping. Real reviews, real picks — exactly what you see on the channel.</p>
+    </div>
+    <div><h4>Shop</h4><ul><li>Audio & Headphones</li><li>Smartphones</li><li>Channel Merch</li><li>Studio Gear</li><li>Footwear</li><li>Accessories</li></ul></div>
+    <div><h4>Channel</h4><ul><li>YouTube</li><li>Instagram</li><li>TikTok</li><li>Twitter / X</li><li>Newsletter</li></ul></div>
+    <div><h4>Help</h4><ul><li>Shipping Info</li><li>Returns Policy</li><li>Track Order</li><li>Contact Us</li><li>FAQ</li></ul></div>
+  </div>
+  <div class="ft-bot">
+    <span>© 2025 Drop Store — All rights reserved</span>
+    <span>🔒 Secure · 🚀 Fast Delivery · 🎬 Official Channel Store</span>
+  </div>
+</footer>
+
+<script>
+// REVEAL
+const cards=[...document.querySelectorAll('.pcard')];
+const ro=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');ro.unobserve(x.target);}}),{threshold:.07});
+cards.forEach(c=>ro.observe(c));
+
+// SIZES
+document.querySelectorAll('.sz').forEach(b=>{b.addEventListener('click',function(){this.closest('.szrow').querySelectorAll('.sz').forEach(x=>x.classList.remove('on'));this.classList.add('on');});});
+
+// COLOURS
+document.querySelectorAll('.cl').forEach(b=>{b.addEventListener('click',function(){this.parentElement.querySelectorAll('.cl').forEach(x=>x.classList.remove('on'));this.classList.add('on');});});
+
+// WISHLIST
+function dw(btn){btn.classList.toggle('on');btn.textContent=btn.classList.contains('on')?'♥':'♡';}
+
+// SEARCH — h1 product name only
+const sm=document.getElementById('sm'),
+      sm2=document.getElementById('sm2'),
+      sc=document.getElementById('sc'),
+      smsg=document.getElementById('smsg');
+
+function doS(){
+  const q=sm.value.trim().toLowerCase();
+  sm2.value=q;
+  sc.classList.toggle('show',q.length>0);
+  af(q,document.querySelector('.ft.active').dataset.cat);
+}
+function doS2(){
+  const q=sm2.value.trim().toLowerCase();
+  sm.value=q;
+  sc.classList.toggle('show',q.length>0);
+  af(q,document.querySelector('.ft.active').dataset.cat);
+}
+sm.addEventListener('input',doS);
+sm.addEventListener('keydown',e=>{if(e.key==='Enter')doS();});
+sm2.addEventListener('input',doS2);
+sc.addEventListener('click',()=>{sm.value='';sm2.value='';doS();sm.focus();});
+
+document.querySelectorAll('.ft').forEach(t=>{t.addEventListener('click',function(){document.querySelectorAll('.ft').forEach(x=>x.classList.remove('active'));this.classList.add('active');af(sm.value.trim().toLowerCase(),this.dataset.cat);});});
+
+function af(q,cat){
+  let v=0;
+  cards.forEach(card=>{
+    const nm=!q||card.dataset.name.toLowerCase().includes(q);
+    const cm=cat==='all'||card.dataset.cat===cat;
+    const show=nm&&cm;
+    card.style.display=show?'':'none';
+    if(show){
+      v++;
+      const h=card.querySelector('h1');
+      const raw=card.dataset.name;
+      if(q){const re=new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi');h.innerHTML=raw.replace(re,'<mark>$1</mark>');}
+      else h.textContent=raw;
+      card.classList.remove('vis');
+      setTimeout(()=>card.classList.add('vis'),20);
+    }
+  });
+  document.getElementById('nr').classList.toggle('show',v===0);
+  document.getElementById('ic').textContent=v+' item'+(v!==1?'s':'');
+  smsg.textContent=q?(v>0?`${v} result${v!==1?'s':''} for "${q}"`:`No match for "${q}"`):`${v} products available`;
+}
+
+// SORT
+document.getElementById('ss').addEventListener('change',function(){
+  const g=document.getElementById('pg');
+  const items=[...g.querySelectorAll('.pcard')];
+  const nr=document.getElementById('nr');
+  if(this.value==='l')items.sort((a,b)=>+a.dataset.price-+b.dataset.price);
+  else if(this.value==='h')items.sort((a,b)=>+b.dataset.price-+a.dataset.price);
+  items.forEach(el=>g.appendChild(el));
+  g.appendChild(nr);
+});
+
+// CART
+let tot=0,tmr;
+function ac(btn,name,price){
+  tot++;
+  const n=document.getElementById('cn');
+  n.textContent=tot;n.classList.add('on');
+  const o=btn.textContent;btn.textContent='✓ Added!';btn.style.opacity='.6';
+  setTimeout(()=>{btn.textContent=o;btn.style.opacity='';},1800);
+  document.getElementById('tmsg').textContent=`"${name}" · ${price} added!`;
+  const t=document.getElementById('toast');t.classList.add('show');
+  clearTimeout(tmr);tmr=setTimeout(()=>t.classList.remove('show'),3000);
+}
+</script>
+</body>
+</html>

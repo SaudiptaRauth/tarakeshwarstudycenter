@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF Image Checker — StudyPortal</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<!-- PDF.js for reading PDFs in browser -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --white: #ffffff;
+    --off-white: #f7f6f3;
+    --gray-50: #f0efe9;
+    --gray-100: #e4e3db;
+    --gray-300: #b8b6ac;
+    --gray-500: #7a7870;
+    --gray-700: #3d3c37;
+    --gray-900: #1a1916;
+    --accent: #1a5c3e;
+    --accent-light: #eaf3ed;
+    --accent-mid: #2d7a52;
+    --gold: #c9a84c;
+    --gold-light: #fdf6e3;
+    --red: #c0392b;
+    --red-light: #fef2f2;
+    --yellow-col: #92400e;
+    --yellow-light: #fefce8;
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'Courier New', monospace;
+    --radius: 4px;
+    --radius-lg: 12px;
+    --radius-xl: 20px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.07), 0 4px 20px rgba(0,0,0,0.05);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); background: var(--off-white); color: var(--gray-900); min-height: 100vh; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--gray-100);
+    padding: 0 32px; display: flex; align-items: center; gap: 28px; height: 62px;
+  }
+  .nav-logo { font-family: var(--font-display); font-size: 21px; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 22px; align-items: center; flex: 1; }
+  .nav-links a { font-size: 14px; font-weight: 500; color: var(--gray-500); transition: color .2s; }
+  .nav-links a:hover { color: var(--gray-900); }
+  .nav-links a.active { color: var(--accent); }
+  .nav-cta { margin-left: auto; background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; padding: 8px 18px; border-radius: var(--radius); white-space: nowrap; }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    background: var(--gray-900); padding: 52px 32px 46px;
+    position: relative; overflow: hidden; text-align: center;
+  }
+  .page-header::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.02) 0, rgba(255,255,255,.02) 1px, transparent 0, transparent 50%);
+    background-size: 22px 22px;
+  }
+  .page-header::after {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 70% at 50% -10%, rgba(26,92,62,.5) 0%, transparent 65%);
+  }
+  .header-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+  .header-tag {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(255,255,255,.08); color: rgba(255,255,255,.7);
+    font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase;
+    padding: 5px 14px; border-radius: 99px; margin-bottom: 18px;
+    border: 1px solid rgba(255,255,255,.12);
+  }
+  .page-header h1 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 42px); color: #fff; line-height: 1.2; margin-bottom: 12px; }
+  .page-header h1 em { font-style: italic; color: var(--gold); }
+  .page-header p { font-size: 15px; color: rgba(255,255,255,.55); line-height: 1.65; }
+
+  /* ── MAIN ── */
+  .main { max-width: 900px; margin: 0 auto; padding: 32px 32px 80px; }
+
+  /* breadcrumb */
+  .breadcrumb { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--gray-300); margin-bottom: 26px; }
+  .breadcrumb a { color: var(--gray-500); }
+  .breadcrumb a:hover { color: var(--accent); }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--white); border: 1px solid var(--gray-100);
+    border-radius: var(--radius-lg); padding: 24px 28px; margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card-title { font-family: var(--font-display); font-size: 18px; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+  .card-icon { font-size: 20px; }
+
+  /* ── UPLOAD ZONE ── */
+  .drop-zone {
+    border: 2px dashed var(--gray-100); border-radius: var(--radius-lg);
+    padding: 40px 24px; text-align: center; cursor: pointer;
+    transition: all .2s; position: relative; background: var(--off-white);
+  }
+  .drop-zone:hover, .drop-zone.drag-over { border-color: var(--accent); background: var(--accent-light); }
+  .drop-zone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+  .drop-icon { font-size: 44px; margin-bottom: 12px; }
+  .drop-title { font-size: 16px; font-weight: 600; color: var(--gray-900); margin-bottom: 6px; }
+  .drop-sub { font-size: 13px; color: var(--gray-500); margin-bottom: 14px; }
+  .drop-badge { display: inline-block; background: var(--accent-light); color: var(--accent); font-size: 12px; font-weight: 600; padding: 4px 14px; border-radius: 99px; }
+
+  /* file queue */
+  .file-queue { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+  .file-item {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--off-white); border: 1px solid var(--gray-100);
+    border-radius: var(--radius); padding: 10px 14px;
+  }
+  .file-item-icon { font-size: 20px; flex-shrink: 0; }
+  .file-item-name { font-size: 13px; font-weight: 500; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .file-item-size { font-size: 12px; color: var(--gray-300); white-space: nowrap; }
+  .file-item-remove { background: none; border: none; color: var(--gray-300); cursor: pointer; font-size: 16px; padding: 0 4px; transition: color .15s; }
+  .file-item-remove:hover { color: var(--red); }
+  .file-item.too-large { border-color: #fecaca; background: var(--red-light); }
+  .file-item.too-large .file-item-name { color: var(--red); }
+  .size-warn { font-size: 11px; color: var(--red); font-weight: 600; }
+
+  /* ── OPTIONS ROW ── */
+  .options-row { display: flex; gap: 24px; align-items: flex-end; flex-wrap: wrap; }
+  .opt-group { display: flex; flex-direction: column; gap: 5px; }
+  .opt-label { font-size: 12px; font-weight: 600; color: var(--gray-500); text-transform: uppercase; letter-spacing: .06em; }
+  .opt-input {
+    font-family: var(--font-body); font-size: 14px; color: var(--gray-900);
+    background: var(--off-white); border: 1px solid var(--gray-100);
+    border-radius: var(--radius); padding: 9px 14px; width: 140px; outline: none;
+    transition: border-color .2s;
+  }
+  .opt-input:focus { border-color: var(--accent); }
+  .opt-hint { font-size: 11px; color: var(--gray-300); }
+
+  /* scan button */
+  .scan-btn {
+    background: var(--accent); color: #fff; font-family: var(--font-body);
+    font-size: 15px; font-weight: 600; padding: 12px 32px; border-radius: var(--radius);
+    border: none; cursor: pointer; display: flex; align-items: center; gap: 10px;
+    transition: background .2s, transform .15s; white-space: nowrap;
+  }
+  .scan-btn:hover:not(:disabled) { background: var(--accent-mid); transform: translateY(-1px); }
+  .scan-btn:disabled { background: var(--gray-300); cursor: not-allowed; transform: none; }
+  .clear-btn {
+    background: var(--white); color: var(--red); font-family: var(--font-body);
+    font-size: 13px; font-weight: 600; padding: 10px 20px; border-radius: var(--radius);
+    border: 1px solid #fecaca; cursor: pointer; transition: all .15s;
+  }
+  .clear-btn:hover { background: var(--red-light); }
+
+  /* ── PROGRESS ── */
+  .progress-section { display: none; }
+  .progress-section.visible { display: block; }
+  .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .progress-label { font-size: 14px; font-weight: 600; }
+  .progress-pct { font-size: 14px; font-weight: 700; color: var(--accent); }
+  .progress-track { background: var(--gray-100); border-radius: 99px; height: 10px; overflow: hidden; margin-bottom: 10px; }
+  .progress-fill { background: linear-gradient(90deg, var(--accent), var(--accent-mid)); height: 100%; border-radius: 99px; width: 0%; transition: width .3s ease; }
+  .progress-status { font-size: 12px; color: var(--gray-500); font-family: var(--font-mono); }
+
+  /* live log */
+  .live-log {
+    background: var(--gray-900); border-radius: var(--radius-lg);
+    padding: 16px; height: 180px; overflow-y: auto;
+    font-family: var(--font-mono); font-size: 12px; line-height: 1.7;
+    margin-top: 14px;
+  }
+  .log-line { margin-bottom: 2px; }
+  .log-line.ok   { color: #4ade80; }
+  .log-line.err  { color: #f87171; }
+  .log-line.warn { color: #fbbf24; }
+  .log-line.info { color: #94a3b8; }
+  .log-line.head { color: #e2e8f0; font-weight: bold; }
+
+  /* ── SUMMARY CARDS ── */
+  .sum-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 18px; }
+  .sum-card { background: var(--white); border: 1px solid var(--gray-100); border-radius: var(--radius-lg); padding: 18px 14px; text-align: center; border-top: 3px solid var(--gray-100); }
+  .sum-card.s-total  { border-top-color: var(--accent); }
+  .sum-card.s-ok     { border-top-color: #16a34a; }
+  .sum-card.s-issues { border-top-color: var(--red); }
+  .sum-card.s-errors { border-top-color: var(--yellow-col); }
+  .sum-num { font-family: var(--font-display); font-size: 34px; line-height: 1; margin-bottom: 4px; }
+  .s-total  .sum-num { color: var(--accent); }
+  .s-ok     .sum-num { color: #16a34a; }
+  .s-issues .sum-num { color: var(--red); }
+  .s-errors .sum-num { color: var(--yellow-col); }
+  .sum-label { font-size: 12px; color: var(--gray-500); font-weight: 500; }
+
+  /* ── RESULTS TABLE ── */
+  .results-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+  .results-title { font-family: var(--font-display); font-size: 20px; }
+  .action-btns { display: flex; gap: 8px; }
+  .action-btn {
+    font-size: 12px; font-weight: 600; padding: 7px 16px; border-radius: 99px;
+    border: 1px solid var(--gray-100); background: var(--white); color: var(--accent);
+    cursor: pointer; font-family: var(--font-body); transition: all .15s;
+  }
+  .action-btn:hover { background: var(--accent-light); border-color: var(--accent); }
+  .action-btn.danger { color: var(--red); }
+  .action-btn.danger:hover { background: var(--red-light); border-color: #fecaca; }
+
+  /* filter pills */
+  .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .f-pill { font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 99px; border: 1px solid var(--gray-100); background: var(--white); color: var(--gray-700); cursor: pointer; font-family: var(--font-body); transition: all .15s; }
+  .f-pill:hover { border-color: var(--gray-300); }
+  .f-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .f-pill.f-issues.active { background: var(--red); border-color: var(--red); }
+  .f-pill.f-ok.active { background: #16a34a; border-color: #16a34a; }
+  .f-pill.f-errors.active { background: var(--yellow-col); border-color: var(--yellow-col); }
+
+  /* table */
+  .tbl-wrap { background: var(--white); border: 1px solid var(--gray-100); border-radius: var(--radius-lg); overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; }
+  th { background: var(--off-white); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--gray-500); padding: 11px 16px; text-align: left; border-bottom: 1px solid var(--gray-100); }
+  td { padding: 13px 16px; font-size: 13px; border-bottom: 1px solid var(--gray-50); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--off-white); }
+
+  .fname { font-weight: 600; color: var(--gray-900); max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pages-cell { font-family: var(--font-mono); font-size: 12px; color: var(--red); font-weight: 600; }
+  .badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px; }
+  .badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; }
+  .b-ok     { background: #dcfce7; color: #15803d; } .b-ok::before { background: #16a34a; }
+  .b-issue  { background: var(--red-light); color: var(--red); } .b-issue::before { background: var(--red); }
+  .b-error  { background: var(--yellow-light); color: var(--yellow-col); } .b-error::before { background: var(--yellow-col); }
+
+  /* empty */
+  .empty { text-align: center; padding: 56px 20px; }
+  .empty-icon { font-size: 52px; margin-bottom: 14px; }
+  .empty-title { font-family: var(--font-display); font-size: 22px; margin-bottom: 8px; }
+  .empty-sub { font-size: 14px; color: var(--gray-500); }
+
+  /* info note */
+  .info-note {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--accent-light); border: 1px solid rgba(26,92,62,.2);
+    border-radius: var(--radius-lg); padding: 14px 18px; margin-bottom: 18px;
+    font-size: 13px; color: var(--accent); line-height: 1.55;
+  }
+  .info-note-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes spin    { to { transform: rotate(360deg); } }
+  .spinner { display: inline-block; width: 15px; height: 15px; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; }
+  .page-header { animation: fadeUp .5s ease both; }
+  .card { animation: fadeUp .5s ease .06s both; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--gray-900); color: var(--gray-300); padding: 36px 32px 22px; }
+  .footer-in { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer-logo { font-family: var(--font-display); font-size: 20px; color: #fff; }
+  .footer-logo span { color: var(--gold); }
+  .footer-links { display: flex; gap: 18px; font-size: 13px; }
+  .footer-copy { max-width: 900px; margin: 14px auto 0; border-top: 1px solid rgba(255,255,255,.07); padding-top: 14px; font-size: 12px; color: var(--gray-500); text-align: center; }
+
+  @media (max-width: 700px) {
+    nav { padding: 0 16px; } .nav-links { display: none; }
+    .main { padding: 20px 16px 60px; }
+    .sum-grid { grid-template-columns: 1fr 1fr; }
+    .options-row { flex-direction: column; }
+    table th:nth-child(3), table td:nth-child(3) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Study<span>Portal</span></div>
+  <div class="nav-links">
+   <a href="index.html" class="active">Home</a>
+    <a href="blog.html">Blog</a>
+    <a href="Product.html">Products</a>
+    <a href="Resources.html">Resources</a>
+     <a href="error.html">Scholarships</a>
+    <a href="aboutus.html">About Us</a>
+  </div>
+  <a href="#" class="nav-cta">Post a Job — Free</a>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="header-inner">
+    <div class="header-tag">🔍 Free Tool</div>
+    <h1>PDF Image <em>Checker</em></h1>
+    <p>Scan PDF files to detect broken images, missing images, and placeholder icons on each page — just like the Python tool, right in your browser.</p>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <div class="breadcrumb">
+    <a href="studyjobs-blog.html">Home</a><span>›</span>
+    <a href="resources.html">Resources</a><span>›</span>
+    <span style="color:var(--gray-900)">PDF Image Checker</span>
+  </div>
+
+  <!-- PRIVACY NOTE -->
+  <div class="info-note">
+    <span class="info-note-icon">🔒</span>
+    <span><strong>100% private.</strong> Your PDF files are loaded into your browser's RAM only. Nothing is sent to any server. Files are cleared from memory after scanning is complete.</span>
+  </div>
+
+  <!-- UPLOAD CARD -->
+  <div class="card">
+    <div class="card-title"><span class="card-icon">📄</span> Select PDF Files</div>
+
+    <div class="drop-zone" id="dropZone">
+      <input type="file" id="fileInput" multiple accept=".pdf,application/pdf">
+      <div class="drop-icon">📂</div>
+      <div class="drop-title">Drop PDF files here or click to browse</div>
+      <div class="drop-sub">Each file must be under 50 MB · Multiple files supported</div>
+      <div class="drop-badge">PDF only · Max 50 MB per file</div>
+    </div>
+
+    <div class="file-queue" id="fileQueue"></div>
+  </div>
+
+  <!-- OPTIONS CARD -->
+  <div class="card">
+    <div class="card-title"><span class="card-icon">⚙️</span> Scan Settings</div>
+    <div class="options-row">
+      <div class="opt-group">
+        <div class="opt-label">Expected Images Per Page</div>
+        <input type="number" class="opt-input" id="expectedCount" value="3" min="0" max="100">
+        <div class="opt-hint">Pages with a different count will be flagged</div>
+      </div>
+      <div class="opt-group">
+        <div class="opt-label">Broken Icon Max Size (px)</div>
+        <input type="number" class="opt-input" id="brokenSize" value="40" min="1" max="200">
+        <div class="opt-hint">Images ≤ this size are treated as broken placeholders</div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-left:auto;">
+        <button class="clear-btn" id="clearBtn" disabled>🗑 Clear All</button>
+        <button class="scan-btn" id="scanBtn" disabled>
+          <span id="scanBtnContent">📄 Add PDFs First</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRESS CARD -->
+  <div class="card progress-section" id="progressSection">
+    <div class="card-title"><span class="card-icon">⏳</span> Scanning…</div>
+    <div class="progress-top">
+      <div class="progress-label" id="progressLabel">Initialising…</div>
+      <div class="progress-pct" id="progressPct">0%</div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-status" id="progressStatus">Starting scan…</div>
+    <div class="live-log" id="liveLog"></div>
+  </div>
+
+  <!-- RESULTS SECTION -->
+  <div id="resultsSection" style="display:none;">
+
+    <!-- Summary -->
+    <div class="sum-grid">
+      <div class="sum-card s-total"><div class="sum-num" id="sTotal">0</div><div class="sum-label">Total PDFs</div></div>
+      <div class="sum-card s-ok">   <div class="sum-num" id="sOk">0</div>   <div class="sum-label">All OK ✓</div></div>
+      <div class="sum-card s-issues"><div class="sum-num" id="sIssues">0</div><div class="sum-label">Image Issues</div></div>
+      <div class="sum-card s-errors"><div class="sum-num" id="sErrors">0</div><div class="sum-label">Scan Errors</div></div>
+    </div>
+
+    <!-- Results table -->
+    <div class="results-header">
+      <div class="results-title">Scan Report</div>
+      <div class="action-btns">
+        <button class="action-btn" id="exportLogBtn">📋 Download Log (.txt)</button>
+        <button class="action-btn" id="exportCsvBtn">📊 Export CSV</button>
+        <button class="action-btn danger" id="newScanBtn">🔄 New Scan</button>
+      </div>
+    </div>
+
+    <div class="filter-row">
+      <button class="f-pill active" data-f="all">All Files</button>
+      <button class="f-pill f-ok" data-f="ok">✓ OK</button>
+      <button class="f-pill f-issues" data-f="issues">✗ Issues</button>
+      <button class="f-pill f-errors" data-f="errors">⚠ Errors</button>
+    </div>
+
+    <div class="tbl-wrap">
+      <div id="tableContent"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-in">
+    <div class="footer-logo">Study<span>Portal</span></div>
+    <div class="footer-links">
+      <a href="studyjobs-blog.html">Home</a>
+      <a href="resources.html">Resources</a>
+      <a href="about.html">About</a>
+    </div>
+  </div>
+  <div class="footer-copy">© 2025 StudyPortal · PDF Image Checker runs 100% in your browser · No files uploaded · RAM cleared after scan</div>
+</footer>
+
+<script>
+  // Set PDF.js worker
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  // ── STATE ──────────────────────────────────────────────────
+  let fileList   = [];   // {file, name, size, valid}
+  let scanResults = [];  // [{name, status, problemPages, error}]
+  let logLines   = [];   // strings for .txt export
+  let currentFilter = 'all';
+
+  const MAX_MB = 50;
+  const MAX_BYTES = MAX_MB * 1024 * 1024;
+
+  // ── DOM REFS ───────────────────────────────────────────────
+  const dropZone       = document.getElementById('dropZone');
+  const fileInput      = document.getElementById('fileInput');
+  const fileQueue      = document.getElementById('fileQueue');
+  const scanBtn        = document.getElementById('scanBtn');
+  const scanBtnContent = document.getElementById('scanBtnContent');
+  const clearBtn       = document.getElementById('clearBtn');
+  const progressSection = document.getElementById('progressSection');
+  const progressLabel  = document.getElementById('progressLabel');
+  const progressPct    = document.getElementById('progressPct');
+  const progressFill   = document.getElementById('progressFill');
+  const progressStatus = document.getElementById('progressStatus');
+  const liveLog        = document.getElementById('liveLog');
+  const resultsSection = document.getElementById('resultsSection');
+
+  // ── DRAG & DROP ────────────────────────────────────────────
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault(); dropZone.classList.remove('drag-over');
+    const pdfs = [...e.dataTransfer.files].filter(f => f.name.toLowerCase().endsWith('.pdf'));
+    if (pdfs.length) addFiles(pdfs);
+  });
+  fileInput.addEventListener('change', () => { addFiles([...fileInput.files]); fileInput.value = ''; });
+
+  function addFiles(files) {
+    files.forEach(f => {
+      if (!fileList.find(x => x.name === f.name)) {
+        fileList.push({ file: f, name: f.name, size: f.size, valid: f.size <= MAX_BYTES });
+      }
+    });
+    renderQueue();
+  }
+
+  function renderQueue() {
+    fileQueue.innerHTML = '';
+    if (!fileList.length) return;
+
+    fileList.forEach((item, i) => {
+      const div = document.createElement('div');
+      div.className = 'file-item' + (item.valid ? '' : ' too-large');
+      div.innerHTML = `
+        <span class="file-item-icon">📄</span>
+        <span class="file-item-name" title="${item.name}">${item.name}</span>
+        <span class="file-item-size">${fmtSize(item.size)}${!item.valid ? ' <span class="size-warn">Over 50 MB — excluded</span>' : ''}</span>
+        <button class="file-item-remove" onclick="removeFile(${i})" title="Remove">✕</button>
+      `;
+      fileQueue.appendChild(div);
+    });
+
+    const validCount = fileList.filter(f => f.valid).length;
+    scanBtn.disabled  = validCount === 0;
+    clearBtn.disabled = fileList.length === 0;
+    scanBtnContent.textContent = validCount > 0 ? `🔍 Scan ${validCount} PDF${validCount !== 1 ? 's' : ''}` : '📄 No valid files';
+  }
+
+  function removeFile(i) {
+    fileList.splice(i, 1);
+    renderQueue();
+  }
+
+  clearBtn.addEventListener('click', () => {
+    fileList = [];
+    renderQueue();
+    resultsSection.style.display = 'none';
+    progressSection.classList.remove('visible');
+  });
+
+  // ── SCAN ──────────────────────────────────────────────────
+  scanBtn.addEventListener('click', startScan);
+
+  async function startScan() {
+    const validFiles = fileList.filter(f => f.valid);
+    if (!validFiles.length) return;
+
+    const expected  = parseInt(document.getElementById('expectedCount').value) || 3;
+    const brokenMax = parseInt(document.getElementById('brokenSize').value) || 40;
+
+    // reset
+    scanResults = [];
+    logLines = [];
+    liveLog.innerHTML = '';
+    resultsSection.style.display = 'none';
+    progressSection.classList.add('visible');
+    progressSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    scanBtn.disabled = true;
+    clearBtn.disabled = true;
+    scanBtnContent.innerHTML = '<span class="spinner"></span> Scanning…';
+
+    const timestamp = new Date().toISOString().replace('T', ' ').slice(0, 19);
+    addLog(`PDF Image Checker — ${timestamp}`, 'head');
+    addLog(`Expected images per page: ${expected} | Broken icon threshold: ${brokenMax}px`, 'info');
+    addLog('─'.repeat(54), 'info');
+    logLines.push(`PDF Image Checker Log — ${timestamp}`);
+    logLines.push(`Expected images per page: ${expected}`);
+    logLines.push('='.repeat(54));
+
+    for (let i = 0; i < validFiles.length; i++) {
+      const item = validFiles[i];
+      const pct  = Math.round(((i + 1) / validFiles.length) * 100);
+
+      updateProgress(i + 1, validFiles.length, pct, `Checking: ${item.name}`);
+      addLog(`Checking: ${item.name}`, 'info');
+
+      try {
+        const problemPages = await checkPDF(item.file, expected, brokenMax);
+        const hasIssues    = problemPages.length > 0;
+
+        scanResults.push({
+          name:         item.name,
+          size:         item.size,
+          status:       hasIssues ? 'issues' : 'ok',
+          problemPages: problemPages,
+          error:        null,
+        });
+
+        logLines.push(`FILE   : ${item.name}`);
+        if (hasIssues) {
+          const pageStr = compressPages(problemPages);
+          logLines.push(`ISSUE  : Image missing / Broken image`);
+          logLines.push(`PAGES  : ${pageStr}`);
+          addLog(`  ✗ Issues on pages: ${pageStr}`, 'err');
+        } else {
+          logLines.push(`STATUS : OK`);
+          addLog(`  ✓ OK — all pages pass`, 'ok');
+        }
+
+      } catch (err) {
+        scanResults.push({ name: item.name, size: item.size, status: 'error', problemPages: [], error: String(err) });
+        logLines.push(`FILE   : ${item.name}`);
+        logLines.push(`ERROR  : ${err}`);
+        addLog(`  ⚠ Error: ${err}`, 'warn');
+      }
+
+      logLines.push('-'.repeat(54));
+      await sleep(20);
+    }
+
+    updateProgress(validFiles.length, validFiles.length, 100, 'Scan complete ✓');
+    addLog('─'.repeat(54), 'info');
+    addLog('Scan complete. RAM cleared.', 'ok');
+
+    // Clear file data from memory
+    fileList.forEach(f => { f.file = null; });
+
+    renderSummary();
+    renderTable('all');
+    resultsSection.style.display = 'block';
+    resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    setTimeout(() => progressSection.classList.remove('visible'), 1200);
+    scanBtn.disabled  = false;
+    clearBtn.disabled = false;
+    scanBtnContent.textContent = '🔍 Scan Again';
+  }
+
+  // ── PDF CHECK (mirrors Python check_pages) ─────────────────
+  async function checkPDF(file, expectedCount, brokenMax) {
+    const arrayBuffer = await file.arrayBuffer();
+    const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+    const problemPages = [];
+
+    for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+      const page = await pdf.getPage(pageNum);
+
+      // Get all image objects on the page
+      const ops = await page.getOperatorList();
+      const imageNames = new Set();
+
+      // Collect image XObject names
+      for (let j = 0; j < ops.fnArray.length; j++) {
+        if (ops.fnArray[j] === pdfjsLib.OPS.paintImageXObject ||
+            ops.fnArray[j] === pdfjsLib.OPS.paintXObject) {
+          const name = ops.argsArray[j][0];
+          if (name) imageNames.add(name);
+        }
+      }
+
+      const objs = page.objs;
+      let realImages  = 0;
+      let brokenFound = false;
+
+      for (const name of imageNames) {
+        try {
+          // Resolve the image object
+          const img = await new Promise((resolve, reject) => {
+            const timeout = setTimeout(() => reject(new Error('timeout')), 3000);
+            objs.get(name, obj => { clearTimeout(timeout); resolve(obj); });
+          });
+
+          if (img && img.width !== undefined && img.height !== undefined) {
+            const w = img.width;
+            const h = img.height;
+            // Mirrors Python: if width <= brokenMax and height <= brokenMax → broken icon
+            if (w <= brokenMax && h <= brokenMax) {
+              brokenFound = true;
+            } else {
+              realImages++;
+            }
+          } else {
+            // Cannot determine size — treat as broken
+            brokenFound = true;
+          }
+        } catch {
+          brokenFound = true;
+        }
+      }
+
+      // Mirror Python logic: flag page if real images ≠ expected OR broken icon found
+      if (realImages !== expectedCount || brokenFound) {
+        problemPages.push(pageNum);
+      }
+    }
+
+    return problemPages;
+  }
+
+  // ── COMPRESS PAGES (mirrors Python compress_pages) ─────────
+  function compressPages(pages) {
+    if (!pages.length) return '';
+    const sorted = [...pages].sort((a, b) => a - b);
+    const ranges = [];
+    let start = sorted[0], prev = sorted[0];
+
+    for (let i = 1; i < sorted.length; i++) {
+      if (sorted[i] === prev + 1) {
+        prev = sorted[i];
+      } else {
+        ranges.push(start === prev ? String(start) : `${start}-${prev}`);
+        start = prev = sorted[i];
+      }
+    }
+    ranges.push(start === prev ? String(start) : `${start}-${prev}`);
+    return ranges.join(', ');
+  }
+
+  // ── SUMMARY ────────────────────────────────────────────────
+  function renderSummary() {
+    document.getElementById('sTotal').textContent  = scanResults.length;
+    document.getElementById('sOk').textContent     = scanResults.filter(r => r.status === 'ok').length;
+    document.getElementById('sIssues').textContent = scanResults.filter(r => r.status === 'issues').length;
+    document.getElementById('sErrors').textContent = scanResults.filter(r => r.status === 'error').length;
+  }
+
+  // ── TABLE ──────────────────────────────────────────────────
+  function renderTable(filter) {
+    currentFilter = filter;
+    const data = filter === 'all' ? scanResults : scanResults.filter(r => r.status === filter);
+    const el   = document.getElementById('tableContent');
+
+    if (!data.length) {
+      el.innerHTML = `<div class="empty"><div class="empty-icon">✅</div><div class="empty-title">No results in this filter</div><div class="empty-sub">Try another category.</div></div>`;
+      return;
+    }
+
+    let html = `<table><thead><tr>
+      <th>#</th><th>File Name</th><th>Size</th>
+      <th>Problem Pages</th><th>Status</th>
+    </tr></thead><tbody>`;
+
+    data.forEach((r, i) => {
+      const badge =
+        r.status === 'ok'     ? '<span class="badge b-ok">Passed</span>'   :
+        r.status === 'issues' ? '<span class="badge b-issue">Issues</span>' :
+                                '<span class="badge b-error">Error</span>';
+
+      const pageCell = r.status === 'issues'
+        ? `<span class="pages-cell">${compressPages(r.problemPages)} <span style="color:var(--gray-300);font-weight:400;">(${r.problemPages.length} page${r.problemPages.length !== 1 ? 's' : ''})</span></span>`
+        : r.status === 'error'
+        ? `<span style="color:var(--yellow-col);font-size:12px;">${r.error || 'Unknown error'}</span>`
+        : '<span style="color:#16a34a;">—</span>';
+
+      html += `<tr>
+        <td style="color:var(--gray-300);font-size:12px;">${i + 1}</td>
+        <td><div class="fname" title="${r.name}">${r.name}</div></td>
+        <td style="color:var(--gray-500);">${fmtSize(r.size)}</td>
+        <td>${pageCell}</td>
+        <td>${badge}</td>
+      </tr>`;
+    });
+
+    html += '</tbody></table>';
+    el.innerHTML = html;
+  }
+
+  // filter pills
+  document.querySelectorAll('.f-pill').forEach(pill => {
+    pill.addEventListener('click', function() {
+      document.querySelectorAll('.f-pill').forEach(p => p.classList.remove('active'));
+      this.classList.add('active');
+      renderTable(this.dataset.f);
+    });
+  });
+
+  // ── EXPORT LOG (.txt) ──────────────────────────────────────
+  document.getElementById('exportLogBtn').addEventListener('click', () => {
+    const text = logLines.join('\n');
+    const blob = new Blob([text], { type: 'text/plain' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `image_check_log_${datestamp()}.txt`;
+    a.click();
+  });
+
+  // ── EXPORT CSV ─────────────────────────────────────────────
+  document.getElementById('exportCsvBtn').addEventListener('click', () => {
+    const headers = ['Filename', 'Size', 'Status', 'Problem Pages', 'Page Count', 'Error'];
+    const rows = scanResults.map(r => [
+      r.name, fmtSize(r.size), r.status,
+      r.status === 'issues' ? compressPages(r.problemPages) : '',
+      r.problemPages.length,
+      r.error || ''
+    ]);
+    const csv = [headers, ...rows].map(row => row.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `image_check_${datestamp()}.csv`;
+    a.click();
+  });
+
+  // ── NEW SCAN ───────────────────────────────────────────────
+  document.getElementById('newScanBtn').addEventListener('click', () => {
+    fileList = []; scanResults = []; logLines = [];
+    renderQueue();
+    resultsSection.style.display = 'none';
+    liveLog.innerHTML = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // ── HELPERS ────────────────────────────────────────────────
+  function updateProgress(cur, total, pct, status) {
+    progressLabel.textContent  = `Scanning file ${cur} of ${total}`;
+    progressPct.textContent    = pct + '%';
+    progressFill.style.width   = pct + '%';
+    progressStatus.textContent = status;
+  }
+
+  function addLog(msg, type = 'info') {
+    const line = document.createElement('div');
+    line.className = `log-line ${type}`;
+    line.textContent = msg;
+    liveLog.appendChild(line);
+    liveLog.scrollTop = liveLog.scrollHeight;
+  }
+
+  function fmtSize(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+  }
+
+  function datestamp() {
+    return new Date().toISOString().replace(/[T:]/g, '_').slice(0, 19).replace(/-/g, '');
+  }
+
+  function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+</script>
+</body>
+</html>

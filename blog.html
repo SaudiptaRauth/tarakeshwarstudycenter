@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">Article — StudyPortal</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --white: #ffffff;
+    --off-white: #f7f6f3;
+    --gray-50: #f0efe9;
+    --gray-100: #e4e3db;
+    --gray-300: #b8b6ac;
+    --gray-500: #7a7870;
+    --gray-700: #3d3c37;
+    --gray-900: #1a1916;
+    --accent: #1a5c3e;
+    --accent-light: #eaf3ed;
+    --accent-mid: #2d7a52;
+    --gold: #c9a84c;
+    --gold-light: #fdf6e3;
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --radius: 4px;
+    --radius-lg: 10px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.05);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); background: var(--white); color: var(--gray-900); line-height: 1.7; font-size: 16px; }
+  a { color: inherit; text-decoration: none; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.93); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gray-100);
+    padding: 0 32px; display: flex; align-items: center; gap: 32px; height: 60px;
+  }
+  .nav-logo { font-family: var(--font-display); font-size: 20px; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 24px; align-items: center; flex: 1; }
+  .nav-links a { font-size: 14px; font-weight: 500; color: var(--gray-500); transition: color .2s; }
+  .nav-links a:hover { color: var(--gray-900); }
+  .nav-links a.active { color: var(--accent); }
+  .nav-cta { margin-left: auto; background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; padding: 8px 18px; border-radius: var(--radius); white-space: nowrap; }
+
+  /* PROGRESS BAR */
+  #progressBar {
+    position: fixed; top: 60px; left: 0; height: 3px;
+    background: var(--accent); width: 0%; z-index: 99;
+    transition: width .1s linear;
+  }
+
+  /* HERO */
+  .article-hero {
+    background: var(--gray-900);
+    padding: 56px 32px 52px;
+    position: relative; overflow: hidden;
+  }
+  .article-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.02) 0, rgba(255,255,255,.02) 1px, transparent 0, transparent 50%);
+    background-size: 22px 22px;
+  }
+  .article-hero-inner { max-width: 780px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 12px; border-radius: 99px; margin-bottom: 18px; }
+  .article-hero h1 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 44px); color: #fff; line-height: 1.22; margin-bottom: 18px; }
+  .article-hero p.lead { font-size: 17px; color: rgba(255,255,255,.6); line-height: 1.65; margin-bottom: 24px; max-width: 640px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; border-top: 1px solid rgba(255,255,255,.1); padding-top: 20px; }
+  .author-chip { display: flex; align-items: center; gap: 8px; }
+  .author-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: #fff; }
+  .author-name { font-size: 13px; font-weight: 600; color: #fff; }
+  .author-role { font-size: 11px; color: rgba(255,255,255,.45); }
+  .meta-pill { font-size: 12px; color: rgba(255,255,255,.5); }
+
+  /* BREADCRUMB */
+  .breadcrumb { max-width: 1100px; margin: 0 auto; padding: 14px 32px 0; display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--gray-300); }
+  .breadcrumb a { color: var(--gray-500); transition: color .15s; }
+  .breadcrumb a:hover { color: var(--accent); }
+
+  /* LAYOUT */
+  .article-layout { max-width: 1100px; margin: 0 auto; padding: 40px 32px 80px; display: grid; grid-template-columns: 1fr 280px; gap: 56px; }
+
+  /* ARTICLE BODY */
+  .article-body h2 { font-family: var(--font-display); font-size: 26px; color: var(--gray-900); margin: 36px 0 14px; line-height: 1.3; }
+  .article-body h3 { font-family: var(--font-display); font-size: 20px; color: var(--gray-900); margin: 28px 0 10px; }
+  .article-body p { font-size: 16px; color: var(--gray-700); line-height: 1.8; margin-bottom: 18px; }
+  .article-body ul, .article-body ol { margin: 0 0 18px 22px; }
+  .article-body li { font-size: 16px; color: var(--gray-700); line-height: 1.75; margin-bottom: 8px; }
+  .article-body strong { font-weight: 600; color: var(--gray-900); }
+
+  .callout {
+    background: var(--accent-light); border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    padding: 16px 20px; margin: 24px 0;
+  }
+  .callout p { margin: 0; font-size: 15px; color: var(--accent); }
+  .callout strong { color: var(--accent); }
+
+  .tip-box {
+    background: var(--gold-light); border: 1px solid #e8d48a;
+    border-radius: var(--radius-lg); padding: 16px 20px; margin: 24px 0;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .tip-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .tip-box p { margin: 0; font-size: 14px; color: #7a5e1a; line-height: 1.6; }
+
+  .platform-card {
+    background: var(--off-white); border: 1px solid var(--gray-100);
+    border-radius: var(--radius-lg); padding: 18px 20px; margin-bottom: 14px;
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .platform-num { font-family: var(--font-display); font-size: 28px; color: var(--gray-100); line-height: 1; flex-shrink: 0; width: 32px; }
+  .platform-name { font-size: 15px; font-weight: 600; color: var(--gray-900); margin-bottom: 3px; }
+  .platform-desc { font-size: 13px; color: var(--gray-500); line-height: 1.55; }
+  .platform-tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--accent-light); color: var(--accent); margin-top: 6px; }
+
+  /* SHARE / TAGS */
+  .article-footer { border-top: 1px solid var(--gray-100); padding-top: 28px; margin-top: 40px; }
+  .tags-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .art-tag { font-size: 12px; padding: 4px 12px; border-radius: 99px; border: 1px solid var(--gray-100); color: var(--gray-700); cursor: pointer; transition: all .15s; }
+  .art-tag:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .share-row { display: flex; gap: 10px; align-items: center; }
+  .share-label { font-size: 13px; font-weight: 600; color: var(--gray-500); }
+  .share-btn { font-size: 13px; font-weight: 500; padding: 8px 16px; border-radius: var(--radius); border: 1px solid var(--gray-100); cursor: pointer; background: var(--white); transition: all .15s; }
+  .share-btn:hover { background: var(--off-white); }
+
+  /* RELATED POSTS */
+  .related-section { margin-top: 56px; }
+  .related-section h2 { font-family: var(--font-display); font-size: 22px; margin-bottom: 20px; }
+  .related-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .related-card { border: 1px solid var(--gray-100); border-radius: var(--radius-lg); overflow: hidden; cursor: pointer; transition: box-shadow .2s, transform .2s; }
+  .related-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,.1); transform: translateY(-2px); }
+  .related-img { height: 100px; display: flex; align-items: center; justify-content: center; font-size: 32px; }
+  .related-body { padding: 12px 14px; }
+  .related-cat { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 4px; }
+  .related-body h4 { font-family: var(--font-display); font-size: 14px; line-height: 1.35; color: var(--gray-900); }
+
+  /* SIDEBAR */
+  .sidebar { display: flex; flex-direction: column; gap: 22px; }
+  .sidebar-card { background: var(--white); border: 1px solid var(--gray-100); border-radius: var(--radius-lg); padding: 18px; }
+  .sidebar-card h3 { font-family: var(--font-display); font-size: 16px; margin-bottom: 12px; }
+
+  /* TOC */
+  .toc-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .toc-list li a { font-size: 13px; color: var(--gray-500); padding: 5px 8px; border-radius: var(--radius); display: block; transition: all .15s; border-left: 2px solid transparent; }
+  .toc-list li a:hover, .toc-list li a.active { color: var(--accent); background: var(--accent-light); border-left-color: var(--accent); }
+
+  /* sticky sidebar */
+  .sticky-sidebar { position: sticky; top: 80px; }
+
+  /* back btn */
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 600; color: var(--accent);
+    background: var(--accent-light); padding: 8px 16px;
+    border-radius: var(--radius); margin-bottom: 20px;
+    transition: background .15s, color .15s; cursor: pointer;
+  }
+  .back-btn:hover { background: var(--accent); color: #fff; }
+
+  /* pop items */
+  .pop-item { display: flex; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--gray-50); cursor: pointer; }
+  .pop-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .pop-num { font-family: var(--font-display); font-size: 20px; color: var(--gray-100); line-height: 1; flex-shrink: 0; width: 24px; }
+  .pop-title { font-size: 12px; font-weight: 500; line-height: 1.4; color: var(--gray-700); }
+
+  /* nl */
+  .nl-card { background: var(--accent); border-color: var(--accent); }
+  .nl-card h3 { color: #fff; }
+  .nl-card p { font-size: 12px; color: rgba(255,255,255,.65); margin-bottom: 12px; }
+  .nl-input { width: 100%; padding: 9px 10px; border: none; border-radius: var(--radius); font-family: var(--font-body); font-size: 13px; margin-bottom: 7px; outline: none; }
+  .nl-btn { width: 100%; padding: 9px; background: var(--gold); color: var(--gray-900); border: none; border-radius: var(--radius); font-family: var(--font-body); font-size: 13px; font-weight: 700; cursor: pointer; }
+  .nl-btn:hover { opacity: .88; }
+
+  /* animations */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  .article-hero { animation: fadeUp .5s ease both; }
+  .article-body { animation: fadeUp .5s ease .1s both; }
+
+  @media (max-width: 900px) {
+    .article-layout { grid-template-columns: 1fr; }
+    .related-grid { grid-template-columns: 1fr; }
+    nav { padding: 0 16px; }
+    .nav-links { display: none; }
+    .article-hero { padding: 40px 16px 36px; }
+    .article-layout { padding: 24px 16px 60px; }
+    .breadcrumb { padding: 12px 16px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progressBar"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Study<span>Portal</span></div>
+  <div class="nav-links">
+   <a href="index.html" class="active">Home</a>
+    <a href="blog.html">Blog</a>
+    <a href="Product.html">Products</a>
+    <a href="Resources.html">Resources</a>
+     <a href="error.html">Scholarships</a>
+    <a href="aboutus.html">About Us</a>
+  </div>
+  <a href="#" class="nav-cta">Post a Job — Free</a>
+</nav>
+
+<!-- HERO (filled by JS) -->
+<div class="article-hero" id="articleHero">
+  <div class="article-hero-inner">
+    <span class="hero-badge" id="heroBadge"></span>
+    <h1 id="heroTitle"></h1>
+    <p class="lead" id="heroLead"></p>
+    <div class="hero-meta">
+      <div class="author-chip">
+        <div class="author-avatar" id="authorAvatar"></div>
+        <div><div class="author-name" id="authorName"></div><div class="author-role" id="authorRole"></div></div>
+      </div>
+      <span class="meta-pill" id="metaDate"></span>
+      <span class="meta-pill" id="metaRead"></span>
+      <span class="meta-pill" id="metaViews"></span>
+    </div>
+  </div>
+</div>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="studyjobs-blog.html">Home</a>
+  <span>›</span>
+  <a href="blog.html">Blog</a>
+  <span>›</span>
+  <span id="breadTitle" style="color:var(--gray-900);"></span>
+</div>
+
+<!-- LAYOUT -->
+<div class="article-layout">
+  <main>
+    <div class="article-body" id="articleBody"></div>
+
+    <!-- TAGS + SHARE -->
+    <div class="article-footer" id="articleFooter">
+      <div class="tags-row" id="tagsRow"></div>
+      <div class="share-row">
+        <span class="share-label">Share:</span>
+        <button class="share-btn">🐦 Twitter</button>
+        <button class="share-btn">💼 LinkedIn</button>
+        <button class="share-btn">📋 Copy link</button>
+      </div>
+    </div>
+
+    <!-- RELATED -->
+    <div class="related-section" id="relatedSection">
+      <h2>You might also like</h2>
+      <div class="related-grid" id="relatedGrid"></div>
+    </div>
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sticky-sidebar">
+      <a class="back-btn" href="blog.html">← Back to Blog</a>
+
+      <!-- TOC -->
+      <div class="sidebar-card">
+        <h3>In this article</h3>
+        <ul class="toc-list" id="tocList"></ul>
+      </div>
+
+      <!-- Popular -->
+      <div class="sidebar-card" style="margin-top:18px;">
+        <h3>Popular</h3>
+        <div class="pop-item"><div class="pop-num">01</div><div class="pop-title">How to balance work and studies without burning out</div></div>
+        <div class="pop-item"><div class="pop-num">02</div><div class="pop-title">Free certifications that actually boost your CV</div></div>
+        <div class="pop-item"><div class="pop-num">03</div><div class="pop-title">Best LinkedIn tips for students in 2025</div></div>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="sidebar-card nl-card" style="margin-top:18px;">
+        <h3>Get Weekly Alerts</h3>
+        <p>New articles and free job listings every week.</p>
+        <input class="nl-input" type="email" placeholder="Your email" id="nlEmail">
+        <button class="nl-btn" id="nlBtn">Subscribe Free</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- FOOTER -->
+<footer style="background:var(--gray-900);color:var(--gray-300);padding:40px 32px 24px;">
+  <div style="max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+    <div style="font-family:var(--font-display);font-size:20px;color:#fff;">Study<span style="color:var(--gold)">Portal</span></div>
+    <p style="font-size:12px;color:var(--gray-500)">© 2025 StudyPortal · Free to use · Always free</p>
+  </div>
+</footer>
+
+<script>
+// ── ARTICLE DATA ──────────────────────────────────────────────
+const articles = {
+  cv: {
+    title: "How to Write a CV as a Student With No Experience",
+    lead: "Practical tips to build a strong CV from scratch, even if you're just starting out in the job market.",
+    category: "Career Tips",
+    badgeColor: "#eaf3ed", badgeText: "#1a5c3e",
+    author: "Amara Osei", authorInitials: "AO", authorRole: "Career Coach",
+    date: "Mar 15, 2025", read: "5 min read", views: "3.2k views",
+    tags: ["cv tips", "career", "student jobs", "internship"],
+    heroEmoji: "📚",
+    heroBg: "linear-gradient(135deg, #0d3d28 0%, #1a5c3e 60%, #1a7a4e 100%)",
+    toc: ["Why your CV matters", "The 6 essential sections", "What to put instead of experience", "Skills that stand out", "Pro tips & common mistakes"],
+    body: `
+      <p>As a student with little or no formal work experience, writing a CV can feel overwhelming. But here's the truth: <strong>every professional started exactly where you are.</strong> A well-structured student CV can absolutely land you interviews — if you know what to highlight.</p>
+
+      <h2 id="toc-0">Why your CV matters more than you think</h2>
+      <p>Recruiters spend an average of just 7 seconds scanning a CV before deciding whether to read further. That means your layout, clarity, and relevance all need to work together instantly. The good news? As a student, hiring managers expect a shorter CV — so you're not being judged on what's missing, but on how well you present what you have.</p>
+      <div class="callout"><p><strong>Key insight:</strong> For entry-level roles, soft skills and academic achievements often carry more weight than work history. Lead with those.</p></div>
+
+      <h2 id="toc-1">The 6 essential sections</h2>
+      <p>A student CV should include these six sections, in this order:</p>
+      <ol>
+        <li><strong>Contact Information</strong> — Full name, phone, professional email, LinkedIn (if you have one), and city.</li>
+        <li><strong>Personal Statement</strong> — 3–4 lines summarising who you are, what you're studying, and what kind of role you're looking for.</li>
+        <li><strong>Education</strong> — Your current degree, university, expected graduation year, and key modules relevant to the job.</li>
+        <li><strong>Skills</strong> — Both hard skills (software, languages, tools) and soft skills (communication, teamwork).</li>
+        <li><strong>Experience</strong> — Volunteer work, part-time jobs, society roles, or freelance projects all count.</li>
+        <li><strong>Achievements & Interests</strong> — Awards, competitions, or relevant hobbies that show character.</li>
+      </ol>
+
+      <h2 id="toc-2">What to put instead of experience</h2>
+      <p>No work experience? No problem. These alternatives show initiative and real-world skills:</p>
+      <div class="platform-card">
+        <div class="platform-num">1</div>
+        <div><div class="platform-name">University Projects</div><div class="platform-desc">Group projects, dissertations, or presentations demonstrate research, collaboration, and deadline management.</div><span class="platform-tag">High value</span></div>
+      </div>
+      <div class="platform-card">
+        <div class="platform-num">2</div>
+        <div><div class="platform-name">Volunteer Work</div><div class="platform-desc">Charities, community events, or student union roles show you give back and can handle responsibility.</div><span class="platform-tag">Highly regarded</span></div>
+      </div>
+      <div class="platform-card">
+        <div class="platform-num">3</div>
+        <div><div class="platform-name">Freelance or Side Projects</div><div class="platform-desc">Built a website? Designed a flyer? Tutored a friend? These are real, billable skills that count as experience.</div><span class="platform-tag">Shows initiative</span></div>
+      </div>
+      <div class="platform-card">
+        <div class="platform-num">4</div>
+        <div><div class="platform-name">Online Certifications</div><div class="platform-desc">Coursera, Google, HubSpot, and LinkedIn Learning offer free certificates that fill gaps beautifully.</div><span class="platform-tag">Free options available</span></div>
+      </div>
+
+      <h2 id="toc-3">Skills that stand out to employers</h2>
+      <p>In today's job market, these skills consistently catch the eye of recruiters hiring students:</p>
+      <ul>
+        <li><strong>Digital literacy</strong> — Microsoft Office, Google Workspace, Canva, basic Excel</li>
+        <li><strong>Communication</strong> — written and verbal, especially in professional contexts</li>
+        <li><strong>Time management</strong> — balancing study with other responsibilities</li>
+        <li><strong>Problem solving</strong> — show examples, even from coursework</li>
+        <li><strong>Teamwork</strong> — group projects, sports teams, society memberships</li>
+      </ul>
+      <div class="tip-box">
+        <span class="tip-icon">💡</span>
+        <p><strong>Pro tip:</strong> Mirror the language in the job description. If they say "organised and proactive", use those exact words in your CV — many companies use applicant tracking systems (ATS) that scan for keyword matches.</p>
+      </div>
+
+      <h2 id="toc-4">Pro tips & common mistakes to avoid</h2>
+      <p>Even a great CV can be rejected for avoidable reasons. Watch out for these:</p>
+      <ul>
+        <li>❌ Using an unprofessional email (create a firstname.lastname@gmail.com)</li>
+        <li>❌ Generic personal statements ("I am a hardworking student…") — be specific</li>
+        <li>❌ Spelling and grammar errors — always proofread, then proofread again</li>
+        <li>❌ CV longer than 1 page as a student with no experience</li>
+        <li>❌ Missing a LinkedIn profile — set one up, it takes 20 minutes</li>
+        <li>✅ Use bullet points, not paragraphs, for experience descriptions</li>
+        <li>✅ Use action verbs: "Led", "Created", "Managed", "Achieved"</li>
+        <li>✅ Tailor your CV for every application — one size does not fit all</li>
+      </ul>
+      <div class="callout"><p><strong>Remember:</strong> Your first CV doesn't need to be perfect — it needs to exist. Start writing today, then improve it as you gain more experience.</p></div>
+    `
+  },
+  scholarship: {
+    title: "5 Fully-Funded Scholarships Open for Applications Right Now",
+    lead: "Don't miss these open scholarship windows — application deadlines are closer than you think.",
+    category: "Scholarships",
+    badgeColor: "#fdf6e3", badgeText: "#7a5e1a",
+    author: "Fatima Al-Hassan", authorInitials: "FA", authorRole: "Scholarship Advisor",
+    date: "Mar 12, 2025", read: "4 min read", views: "2.7k views",
+    tags: ["scholarship", "funding", "fully funded", "applications"],
+    heroEmoji: "💡",
+    heroBg: "linear-gradient(135deg, #3d2800 0%, #7a5e1a 60%, #c9a84c 100%)",
+    toc: ["Why apply now", "The Chevening Scholarship", "Commonwealth Masters", "Mastercard Foundation", "DAAD Scholarship", "How to apply successfully"],
+    body: `
+      <p>Scholarships can be life-changing — covering tuition, accommodation, flights, and even a living stipend. But most students miss out simply because they <strong>didn't know the deadline was open.</strong> Here are five fully-funded scholarships accepting applications right now.</p>
+
+      <h2 id="toc-0">Why you should apply now, not later</h2>
+      <p>Most fully-funded scholarships have rolling or annual deadlines. Waiting until you feel "ready" is the single biggest reason students miss them. The truth is: <strong>a good application submitted on time beats a perfect application submitted late.</strong></p>
+      <div class="callout"><p><strong>Deadline alert:</strong> Most of these scholarships close between April and June 2025. Start your application this week.</p></div>
+
+      <h2 id="toc-1">1. Chevening Scholarship (UK)</h2>
+      <div class="platform-card">
+        <div class="platform-num">1</div>
+        <div><div class="platform-name">Chevening Scholarship</div><div class="platform-desc">The UK government's flagship global scholarship. Covers full tuition, flights, living costs, and more for a one-year Master's at any UK university. Open to students from 160+ countries.</div><span class="platform-tag">Fully Funded</span></div>
+      </div>
+      <p>Eligibility: Bachelor's degree, 2+ years work experience, return to home country commitment. <strong>Deadline: Nov 2025 for 2026 intake</strong> — but start your essays now.</p>
+
+      <h2 id="toc-2">2. Commonwealth Masters Scholarships</h2>
+      <div class="platform-card">
+        <div class="platform-num">2</div>
+        <div><div class="platform-name">Commonwealth Masters</div><div class="platform-desc">For citizens of Commonwealth countries to study a Master's in the UK. Covers fees, airfare, thesis grant, and monthly stipend. Priority given to applicants who cannot afford to study abroad otherwise.</div><span class="platform-tag">Fully Funded</span></div>
+      </div>
+
+      <h2 id="toc-3">3. Mastercard Foundation Scholars Program</h2>
+      <div class="platform-card">
+        <div class="platform-num">3</div>
+        <div><div class="platform-name">Mastercard Foundation</div><div class="platform-desc">Partners with 30+ universities globally to fund talented young Africans. Covers tuition, accommodation, travel, and leadership development. No work experience required for undergrad track.</div><span class="platform-tag">Fully Funded</span></div>
+      </div>
+
+      <h2 id="toc-4">4. DAAD Scholarships (Germany)</h2>
+      <div class="platform-card">
+        <div class="platform-num">4</div>
+        <div><div class="platform-name">DAAD Development-Related Scholarships</div><div class="platform-desc">For students from developing countries to pursue a Master's in Germany. Covers full tuition at German universities (often free anyway), plus monthly stipend, travel, and health insurance.</div><span class="platform-tag">Fully Funded</span></div>
+      </div>
+
+      <h2 id="toc-5">How to write a winning scholarship application</h2>
+      <p>Most scholarships reject applicants not because they're unqualified, but because their essays are vague. Here's what works:</p>
+      <ul>
+        <li><strong>Tell a specific story</strong> — not "I want to help my community" but "In 2023 I started a reading club for 12 children in my neighbourhood and saw their grades improve by 40%"</li>
+        <li><strong>Connect your past to your future</strong> — show a clear thread from where you've been to what you plan to do</li>
+        <li><strong>Research the scholarship's values</strong> — use their language and mission in your essay</li>
+        <li><strong>Get 2–3 people to review</strong> your personal statement before submitting</li>
+      </ul>
+      <div class="tip-box">
+        <span class="tip-icon">💡</span>
+        <p><strong>Free resource:</strong> Download our Scholarship Application Tracker (link in sidebar) to manage multiple applications and deadlines in one place.</p>
+      </div>
+    `
+  },
+  remote: {
+    title: "Best Remote Part-Time Jobs That Fit Around Your Class Schedule",
+    lead: "Work from anywhere while staying on top of your studies — here's what actually works in practice.",
+    category: "Remote Work",
+    badgeColor: "#eef2ff", badgeText: "#3b4ab8",
+    author: "James Okafor", authorInitials: "JO", authorRole: "Student Career Writer",
+    date: "Mar 9, 2025", read: "6 min read", views: "3.5k views",
+    tags: ["remote", "part-time", "student jobs", "work from home"],
+    heroEmoji: "🌐",
+    heroBg: "linear-gradient(135deg, #1a1460 0%, #3b4ab8 60%, #6677d9 100%)",
+    toc: ["Why remote works for students", "Top 5 remote job types", "Where to find them", "Avoiding scams", "Balancing work and study"],
+    body: `
+      <p>Remote work has completely changed what's possible for students. You no longer need to choose between earning money and attending lectures. With the right type of role, you can do both — without sacrificing your grades.</p>
+
+      <h2 id="toc-0">Why remote jobs work so well for students</h2>
+      <p>Traditional part-time jobs — retail, hospitality, campus work — require you to show up on someone else's schedule. Remote jobs flip that entirely. Most are <strong>asynchronous</strong>, meaning you complete tasks in your own time, around your lectures and deadlines.</p>
+      <div class="callout"><p><strong>The sweet spot:</strong> Aim for remote roles offering 10–15 hours per week. Research shows students working more than 20 hours see a measurable drop in grades.</p></div>
+
+      <h2 id="toc-1">Top 5 remote job types for students</h2>
+      <div class="platform-card"><div class="platform-num">1</div><div><div class="platform-name">Online Tutoring</div><div class="platform-desc">If you're strong in any subject, you can earn ₦3,000–₦8,000 per hour tutoring younger students. Platforms like Preply, Tutoroo, and local WhatsApp groups are great starting points.</div><span class="platform-tag">High demand</span></div></div>
+      <div class="platform-card"><div class="platform-num">2</div><div><div class="platform-name">Freelance Content Writing</div><div class="platform-desc">Many blogs, startups, and NGOs need writers. Pay ranges widely, but even ₦500–₦1,500 per 500-word article adds up. Build a portfolio of 3 sample articles and start pitching.</div><span class="platform-tag">Flexible hours</span></div></div>
+      <div class="platform-card"><div class="platform-num">3</div><div><div class="platform-name">Virtual Assistant (VA)</div><div class="platform-desc">Handling emails, scheduling, data entry, and research for small business owners. Often 5–10 hours/week. Look on Upwork, Fiverr, or local Facebook business groups.</div><span class="platform-tag">Beginner friendly</span></div></div>
+      <div class="platform-card"><div class="platform-num">4</div><div><div class="platform-name">Social Media Management</div><div class="platform-desc">Local businesses often need help managing Instagram, Twitter, and Facebook. If you're already scrolling, you can get paid to scroll strategically.</div><span class="platform-tag">Growing field</span></div></div>
+      <div class="platform-card"><div class="platform-num">5</div><div><div class="platform-name">Online Survey & Research Panels</div><div class="platform-desc">Not a primary income, but sites like Respondent.io pay $50–$200/hour for participating in research studies. Takes 1–2 hours and requires no special skills.</div><span class="platform-tag">Easy to start</span></div></div>
+
+      <h2 id="toc-2">Where to find legitimate remote jobs</h2>
+      <ul>
+        <li><strong>StudyPortal Jobs</strong> — our own curated, free-to-apply listings</li>
+        <li><strong>LinkedIn</strong> — filter by "Remote" and "Part-time"</li>
+        <li><strong>Upwork / Fiverr</strong> — for freelance and project-based work</li>
+        <li><strong>Remotive.com</strong> — remote-only job board</li>
+        <li><strong>Your university career portal</strong> — often has exclusive listings</li>
+      </ul>
+
+      <h2 id="toc-3">How to spot and avoid remote job scams</h2>
+      <p>Unfortunately, remote job scams targeting students are common. Red flags include:</p>
+      <ul>
+        <li>❌ Asked to pay a "registration fee" before starting</li>
+        <li>❌ Salary that seems impossibly high for the work described</li>
+        <li>❌ No company website or verifiable online presence</li>
+        <li>❌ Asked for your bank details before any contract is signed</li>
+        <li>✅ Legitimate employers never ask you to pay to get a job</li>
+      </ul>
+      <div class="tip-box"><span class="tip-icon">💡</span><p><strong>Rule of thumb:</strong> Search the company name + "scam" or "review" before applying. Check if they have a real LinkedIn page with employees.</p></div>
+
+      <h2 id="toc-4">Balancing remote work with your studies</h2>
+      <p>The biggest mistake students make is taking on too much. Start with one role, max 10 hours per week, and increase only after you've proven to yourself you can handle it during exam season. Use a shared Google Calendar to block your lecture times and assignment deadlines — your work hours live around those, not the other way around.</p>
+    `
+  },
+  research: {
+    title: "How to Land a Research Assistant Role at Your University",
+    lead: "Step-by-step guide to finding and applying for paid research positions on campus.",
+    category: "Research",
+    badgeColor: "#fef2f2", badgeText: "#a32d2b",
+    author: "Dr. Ngozi Eze", authorInitials: "NE", authorRole: "Academic Advisor",
+    date: "Mar 5, 2025", read: "7 min read", views: "1.9k views",
+    tags: ["research", "campus", "academic", "paid position"],
+    heroEmoji: "🔬",
+    heroBg: "linear-gradient(135deg, #3d0a0a 0%, #a32d2b 60%, #c94040 100%)",
+    toc: ["What is an RA role", "Who can apply", "How to find openings", "Writing the application", "The interview process", "Making the most of the role"],
+    body: `
+      <p>A Research Assistant (RA) position is one of the most valuable opportunities available to university students. It pays, it builds your CV, it gives you access to mentors, and — crucially — it can open doors to postgraduate study and academic careers. Yet most students have no idea how to find or apply for one.</p>
+
+      <h2 id="toc-0">What exactly is a Research Assistant role?</h2>
+      <p>An RA supports a faculty member or research team with their academic work. Tasks vary widely depending on the discipline, but commonly include:</p>
+      <ul>
+        <li>Conducting literature reviews and summarising papers</li>
+        <li>Collecting and entering data</li>
+        <li>Running experiments or field surveys</li>
+        <li>Transcribing interviews or coding qualitative data</li>
+        <li>Helping prepare conference papers or grant applications</li>
+      </ul>
+      <div class="callout"><p><strong>Pay range:</strong> Most paid RA roles in Nigerian and African universities offer ₦15,000–₦50,000 per month, depending on hours and funding source. International universities offer significantly more.</p></div>
+
+      <h2 id="toc-1">Who can apply for RA positions?</h2>
+      <p>Contrary to popular belief, you don't need to be a postgraduate student. Many lecturers actively seek <strong>motivated undergraduates</strong>, especially in their second or third year. What matters most is:</p>
+      <ul>
+        <li>Strong grades in the relevant subject area (usually 60%+ or B average)</li>
+        <li>Genuine curiosity about the research topic</li>
+        <li>Reliability and attention to detail</li>
+        <li>Basic computer skills (Excel, Word, sometimes SPSS or R)</li>
+      </ul>
+
+      <h2 id="toc-2">How to find openings (most students skip this step)</h2>
+      <p>RA roles are rarely advertised widely. Here's where to actually look:</p>
+      <div class="platform-card"><div class="platform-num">1</div><div><div class="platform-name">Direct outreach to lecturers</div><div class="platform-desc">Email 5–10 faculty members in your department whose research interests you. A one-page email explaining who you are and asking to help is often all it takes.</div><span class="platform-tag">Most effective</span></div></div>
+      <div class="platform-card"><div class="platform-num">2</div><div><div class="platform-name">Department noticeboard & emails</div><div class="platform-desc">Many positions are announced only within the department. Check physical noticeboards weekly and make sure you're on all department email lists.</div><span class="platform-tag">Easy to miss</span></div></div>
+      <div class="platform-card"><div class="platform-num">3</div><div><div class="platform-name">University careers portal</div><div class="platform-desc">Most universities post funded RA positions through their careers or research office. Log in and set up alerts.</div><span class="platform-tag">Official channel</span></div></div>
+      <div class="platform-card"><div class="platform-num">4</div><div><div class="platform-name">StudyPortal job listings</div><div class="platform-desc">We aggregate paid campus and research positions regularly. Filter by "Research Assistant" in our job board.</div><span class="platform-tag">Free to apply</span></div></div>
+
+      <h2 id="toc-3">Writing a strong RA application</h2>
+      <p>Your application email should be short, specific, and confident. Include:</p>
+      <ul>
+        <li><strong>Who you are</strong> — name, year, degree programme</li>
+        <li><strong>Why their research specifically</strong> — reference one of their recent papers by title</li>
+        <li><strong>What you bring</strong> — relevant skills, grades, any prior experience</li>
+        <li><strong>Availability</strong> — how many hours per week you can commit</li>
+        <li><strong>Attachment</strong> — a one-page CV</li>
+      </ul>
+      <div class="tip-box"><span class="tip-icon">💡</span><p><strong>Golden rule:</strong> Never send a generic email. Mention the lecturer's actual research by name. "I read your 2023 paper on urban food security and was particularly interested in your methodology" is far stronger than "I'm interested in your work."</p></div>
+
+      <h2 id="toc-4">What to expect in the interview</h2>
+      <p>RA interviews are usually informal — often just a 20-minute coffee chat. Common questions include:</p>
+      <ul>
+        <li>What do you know about my research area?</li>
+        <li>What software or tools are you comfortable with?</li>
+        <li>How would you manage this alongside your studies?</li>
+        <li>Are you interested in pursuing postgraduate research yourself?</li>
+      </ul>
+
+      <h2 id="toc-5">Making the most of the role once you have it</h2>
+      <p>An RA role is not just a job — it's a mentorship opportunity. Show up reliably, ask thoughtful questions, and express interest in the broader research direction. The best outcome? Your name on a published paper as a co-author — something very few undergraduates achieve, but which transforms a postgraduate application.</p>
+    `
+  },
+  tips: {
+    title: "Free Online Certifications That Actually Boost Your CV in 2025",
+    lead: "A curated list of completely free courses with certificates that employers genuinely value.",
+    category: "Study Tips",
+    badgeColor: "#f3f0ff", badgeText: "#5b3db8",
+    author: "Blessing Taiwo", authorInitials: "BT", authorRole: "EdTech Writer",
+    date: "Feb 28, 2025", read: "5 min read", views: "2.1k views",
+    tags: ["free courses", "certifications", "study tips", "career"],
+    heroEmoji: "🧠",
+    heroBg: "linear-gradient(135deg, #1a0a3d 0%, #5b3db8 60%, #7b5dd8 100%)",
+    toc: ["Why certifications matter", "Google Career Certificates", "Meta Social Media", "HubSpot Academy", "Coursera Audit", "How to list them on your CV"],
+    body: `
+      <p>Not all certifications are created equal. Some are expensive, some are ignored by employers, and some — completely free — genuinely open doors. This guide focuses only on <strong>free certifications that recruiters actually recognise</strong> in 2025.</p>
+
+      <h2 id="toc-0">Why free certifications still matter</h2>
+      <p>Employers care about demonstrated skills, not the price you paid to learn them. A Google certificate earned for free carries more weight than a paid course from an unknown provider. The key is choosing certifications from <strong>recognised brands with industry credibility.</strong></p>
+
+      <h2 id="toc-1">Google Career Certificates</h2>
+      <div class="platform-card"><div class="platform-num">1</div><div><div class="platform-name">Google Digital Marketing & E-commerce</div><div class="platform-desc">A 6-course programme covering SEO, SEM, email marketing, and analytics. Completely free via Google's Skillshop. Takes 3–6 months at your own pace.</div><span class="platform-tag">Free on Skillshop</span></div></div>
+      <div class="platform-card"><div class="platform-num">2</div><div><div class="platform-name">Google Data Analytics Certificate</div><div class="platform-desc">Covers spreadsheets, SQL, R programming, and data visualisation. Available free on Coursera if you apply for financial aid (always approved for students).</div><span class="platform-tag">Free with aid</span></div></div>
+
+      <h2 id="toc-2">Meta Social Media Marketing</h2>
+      <div class="platform-card"><div class="platform-num">3</div><div><div class="platform-name">Meta Blueprint Certification</div><div class="platform-desc">Meta's own advertising and social media marketing courses. Free to complete; some certifications have a paid exam, but the course completion certificate is valuable on its own.</div><span class="platform-tag">Free courses</span></div></div>
+
+      <h2 id="toc-3">HubSpot Academy</h2>
+      <div class="platform-card"><div class="platform-num">4</div><div><div class="platform-name">HubSpot Free Certifications</div><div class="platform-desc">Over 25 completely free certifications in marketing, sales, customer service, and content. The Inbound Marketing and Content Marketing certificates are particularly respected by employers.</div><span class="platform-tag">100% Free</span></div></div>
+
+      <h2 id="toc-4">Auditing Coursera courses</h2>
+      <p>Most Coursera courses can be <strong>audited for free</strong> — meaning you access all the content without paying. You won't get the certificate unless you pay, but: (1) apply for financial aid and you'll almost certainly get it free, or (2) list the course as "completed" on your CV without the formal certificate.</p>
+      <div class="tip-box"><span class="tip-icon">💡</span><p><strong>Coursera trick:</strong> When prompted to enrol, scroll down and click "Audit this course." You get full access to videos and materials at zero cost.</p></div>
+
+      <h2 id="toc-5">How to list certifications on your CV</h2>
+      <p>Create a dedicated "Certifications" section just below your Education section. Format each entry as:</p>
+      <ul>
+        <li><strong>Certification Name</strong> — Issuing Organisation (Year)</li>
+        <li>Example: <em>Google Data Analytics Certificate — Google / Coursera (2025)</em></li>
+      </ul>
+      <p>List only certifications completed in the last 3 years, and only those relevant to the role you're applying for. Quality over quantity — 3 strong certifications beat 12 irrelevant ones.</p>
+    `
+  },
+  campus: {
+    title: "Top Campus Job Opportunities Most Students Don't Know About",
+    lead: "Beyond the cafeteria — here are hidden on-campus roles that pay well and look great on a CV.",
+    category: "Campus Jobs",
+    badgeColor: "#e8f5e9", badgeText: "#1b5e20",
+    author: "Chidi Nwosu", authorInitials: "CN", authorRole: "Student Affairs Contributor",
+    date: "Feb 22, 2025", read: "4 min read", views: "1.5k views",
+    tags: ["campus", "student jobs", "part-time", "on-campus"],
+    heroEmoji: "🏫",
+    heroBg: "linear-gradient(135deg, #0a2b10 0%, #1b5e20 60%, #2e7d32 100%)",
+    toc: ["Why campus jobs are underrated", "Library assistant", "IT helpdesk", "Lab demonstrator", "Student ambassador", "How to apply"],
+    body: `
+      <p>When students think of campus jobs, they usually imagine serving food in the cafeteria or cleaning lecture halls. But universities actually offer a wide range of <strong>skilled, professional on-campus roles</strong> that are better paid, more flexible, and far more impressive on a CV.</p>
+
+      <h2 id="toc-0">Why campus jobs are underrated</h2>
+      <p>On-campus employers understand student schedules. They won't ask you to work during exam week, they'll adjust your rota around coursework deadlines, and many roles are directly related to your degree. Plus, having a university-affiliated employer on your CV carries instant credibility.</p>
+      <div class="callout"><p><strong>Key advantage:</strong> Many campus roles give you access to professional networks — IT departments, administrative offices, research labs — that you'd never encounter as a regular student.</p></div>
+
+      <h2 id="toc-1">Library Assistant</h2>
+      <div class="platform-card"><div class="platform-num">1</div><div><div class="platform-name">Student Library Assistant</div><div class="platform-desc">Help manage book loans, assist students with research tools, and maintain the catalogue. Quiet, flexible, and you can often study during slower shifts. Usually 8–12 hours/week.</div><span class="platform-tag">Study-friendly</span></div></div>
+
+      <h2 id="toc-2">IT Helpdesk / Tech Support</h2>
+      <div class="platform-card"><div class="platform-num">2</div><div><div class="platform-name">Student IT Support Technician</div><div class="platform-desc">If you're comfortable with computers, this role pays well and builds genuinely marketable skills. You'll troubleshoot hardware/software issues, support staff, and manage equipment loans.</div><span class="platform-tag">High demand</span></div></div>
+
+      <h2 id="toc-3">Lab Demonstrator / Teaching Assistant</h2>
+      <div class="platform-card"><div class="platform-num">3</div><div><div class="platform-name">Undergraduate Lab Demonstrator</div><div class="platform-desc">Help run practical labs for first-year students under lecturer supervision. Excellent pay (often the highest on-campus rate), and demonstrably deepens your own subject knowledge.</div><span class="platform-tag">Best paid</span></div></div>
+
+      <h2 id="toc-4">Student Ambassador / Open Day Rep</h2>
+      <div class="platform-card"><div class="platform-num">4</div><div><div class="platform-name">Student Ambassador</div><div class="platform-desc">Represent your university at open days, school visits, and recruitment fairs. Involves public speaking, campus tours, and supporting prospective students. Excellent for developing communication skills.</div><span class="platform-tag">Flexible</span></div></div>
+
+      <h2 id="toc-5">How to apply for campus jobs</h2>
+      <p>Campus roles are typically advertised through:</p>
+      <ul>
+        <li>Your university's official careers or student jobs portal</li>
+        <li>Department notice boards and email lists</li>
+        <li>Student union job boards</li>
+        <li>Direct emails to department administrators</li>
+      </ul>
+      <div class="tip-box"><span class="tip-icon">💡</span><p><strong>Timing tip:</strong> Apply at the very start of the academic year (September/October) when most campus vacancies open up. Mid-year applications are much more competitive.</p></div>
+      <p>When applying, emphasise that you're a current student — on-campus employers actively prefer to hire from within the student body. Your knowledge of the campus, your availability during term time, and your understanding of the academic calendar are genuine advantages.</p>
+    `
+  }
+};
+
+// ── ROUTING ──────────────────────────────────────────────────
+const params = new URLSearchParams(window.location.search);
+const id = params.get('id') || 'cv';
+const art = articles[id] || articles['cv'];
+
+// ── POPULATE HERO ────────────────────────────────────────────
+document.getElementById('pageTitle').textContent = art.title + ' — StudyPortal';
+document.getElementById('articleHero').style.background = art.heroBg;
+const badge = document.getElementById('heroBadge');
+badge.textContent = art.category;
+badge.style.background = art.badgeColor;
+badge.style.color = art.badgeText;
+document.getElementById('heroTitle').textContent = art.title;
+document.getElementById('heroLead').textContent = art.lead;
+document.getElementById('authorAvatar').textContent = art.authorInitials;
+document.getElementById('authorName').textContent = art.author;
+document.getElementById('authorRole').textContent = art.authorRole;
+document.getElementById('metaDate').textContent = '📅 ' + art.date;
+document.getElementById('metaRead').textContent = '⏱ ' + art.read;
+document.getElementById('metaViews').textContent = '👁 ' + art.views;
+document.getElementById('breadTitle').textContent = art.title.length > 40 ? art.title.slice(0,40)+'…' : art.title;
+
+// ── POPULATE BODY ─────────────────────────────────────────────
+document.getElementById('articleBody').innerHTML = art.body;
+
+// ── TOC ───────────────────────────────────────────────────────
+const tocList = document.getElementById('tocList');
+art.toc.forEach((item, i) => {
+  const li = document.createElement('li');
+  li.innerHTML = `<a href="#toc-${i}">${item}</a>`;
+  tocList.appendChild(li);
+});
+
+// ── TAGS ──────────────────────────────────────────────────────
+const tagsRow = document.getElementById('tagsRow');
+art.tags.forEach(tag => {
+  const span = document.createElement('span');
+  span.className = 'art-tag';
+  span.textContent = tag;
+  tagsRow.appendChild(span);
+});
+
+// ── RELATED POSTS ─────────────────────────────────────────────
+const related = Object.entries(articles).filter(([k]) => k !== id).slice(0, 3);
+const relatedColors = { career: ['#eaf3ed','#1a5c3e'], scholarship: ['#fdf6e3','#7a5e1a'], remote: ['#eef2ff','#3b4ab8'], research: ['#fef2f2','#a32d2b'], tips: ['#f3f0ff','#5b3db8'], campus: ['#e8f5e9','#1b5e20'] };
+const emojis = { cv: '📚', scholarship: '💡', remote: '🌐', research: '🔬', tips: '🧠', campus: '🏫' };
+const relatedGrid = document.getElementById('relatedGrid');
+related.forEach(([k, a]) => {
+  const [bg, col] = relatedColors[k] || ['#eaf3ed','#1a5c3e'];
+  const div = document.createElement('div');
+  div.className = 'related-card';
+  div.innerHTML = `
+    <div class="related-img" style="background:${bg}">${emojis[k]||'📄'}</div>
+    <div class="related-body">
+      <div class="related-cat" style="color:${col}">${a.category}</div>
+      <h4>${a.title}</h4>
+    </div>`;
+  div.addEventListener('click', () => { window.location.href = `article.html?id=${k}`; });
+  relatedGrid.appendChild(div);
+});
+
+// ── PROGRESS BAR ──────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  const doc = document.documentElement;
+  const scrolled = doc.scrollTop;
+  const total = doc.scrollHeight - doc.clientHeight;
+  document.getElementById('progressBar').style.width = (scrolled / total * 100) + '%';
+});
+
+// ── ACTIVE TOC ────────────────────────────────────────────────
+const tocLinks = tocList.querySelectorAll('a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  document.querySelectorAll('[id^="toc-"]').forEach(el => {
+    if (window.scrollY >= el.offsetTop - 120) current = el.id;
+  });
+  tocLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+// ── NEWSLETTER ────────────────────────────────────────────────
+document.getElementById('nlBtn').addEventListener('click', () => {
+  const el = document.getElementById('nlEmail');
+  const btn = document.getElementById('nlBtn');
+  if (el.value.includes('@')) { btn.textContent = '✓ Subscribed!'; el.value = ''; }
+  else { el.style.outline = '2px solid var(--gold)'; el.focus(); }
+});
+
+// ── SHARE BUTTONS ─────────────────────────────────────────────
+document.querySelectorAll('.share-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    if (this.textContent.includes('Copy')) {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        this.textContent = '✓ Copied!';
+        setTimeout(() => this.textContent = '📋 Copy link', 2000);
+      });
+    }
+  });
+});
+</script>
+</body>
+</html>

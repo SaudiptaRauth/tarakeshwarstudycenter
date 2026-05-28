@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Scholarships — Tarakeshwar Study Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & VARIABLES ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --white:      #ffffff;
+  --paper:      #f8f7f4;
+  --cream:      #f0ede6;
+  --rule:       #e5e2d9;
+  --muted:      #9a9890;
+  --soft:       #6b6960;
+  --ink:        #1e1d1a;
+  --green:      #1a5c3e;
+  --green-2:    #2d7a52;
+  --green-lt:   #eaf3ed;
+  --green-xlt:  #f2f9f4;
+  --gold:       #c9a84c;
+  --gold-lt:    #fdf6e3;
+  --coral:      #e8624a;
+  --coral-lt:   #fff1ee;
+  --indigo:     #4f5fca;
+  --indigo-lt:  #eef0fc;
+  --teal:       #0f7c6e;
+  --teal-lt:    #e6f7f5;
+  --font-h:     'Playfair Display', Georgia, serif;
+  --font-b:     'Plus Jakarta Sans', system-ui, sans-serif;
+  --r:  6px;
+  --rl: 14px;
+  --sh: 0 2px 8px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.04);
+  --sh2: 0 8px 32px rgba(0,0,0,.10);
+  --ease: cubic-bezier(.4,0,.2,1);
+}
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font-family: var(--font-b); background: var(--white); color: var(--ink); line-height: 1.6; font-size: 16px; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp   { from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);} }
+@keyframes fadeIn   { from{opacity:0;}to{opacity:1;} }
+@keyframes pulse    { 0%,100%{opacity:1;}50%{opacity:.45;} }
+@keyframes blobMove { 0%,100%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%;}50%{border-radius:30% 60% 70% 40%/50% 60% 30% 60%;} }
+@keyframes shimmer  { 0%{transform:translateX(-100%);}100%{transform:translateX(100%);} }
+@keyframes gradientShift { 0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;} }
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 300;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--rule);
+  padding: 0 clamp(16px,4vw,40px);
+  display: flex; align-items: center; gap: 28px;
+  height: 64px;
+}
+.nav-logo {
+  font-family: var(--font-h); font-size: clamp(14px,2vw,19px);
+  font-weight: 900; color: var(--ink);
+  white-space: nowrap; flex-shrink: 0; letter-spacing: -.01em;
+}
+.nav-logo span { color: var(--green); }
+.nav-links { display: flex; gap: 4px; align-items: center; flex: 1; }
+.nav-links a {
+  font-size: 13px; font-weight: 500; color: var(--soft);
+  padding: 6px 10px; border-radius: var(--r);
+  transition: color .18s, background .18s; white-space: nowrap;
+}
+.nav-links a:hover { color: var(--ink); background: var(--paper); }
+.nav-links a.active { color: var(--green); background: var(--green-lt); }
+.nav-cta {
+  margin-left: auto; flex-shrink: 0;
+  background: var(--green); color: #fff;
+  font-size: 13px; font-weight: 600;
+  padding: 9px 20px; border-radius: var(--r);
+  transition: background .2s, transform .15s, box-shadow .2s;
+  white-space: nowrap;
+}
+.nav-cta:hover { background: var(--green-2); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(26,92,62,.3); }
+.nav-hamburger {
+  display: none; flex-direction: column; justify-content: center; gap: 5px;
+  width: 40px; height: 40px; cursor: pointer; margin-left: auto;
+  background: none; border: none; padding: 6px; flex-shrink: 0; border-radius: var(--r);
+}
+.nav-hamburger:hover { background: var(--paper); }
+.nav-hamburger span { display: block; width: 22px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .3s, opacity .3s; }
+.nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.mobile-menu {
+  display: none; position: fixed; top: 64px; left: 0; right: 0; bottom: 0;
+  background: var(--white); z-index: 299;
+  padding: 20px 20px 40px; flex-direction: column;
+  overflow-y: auto; border-top: 1px solid var(--rule); gap: 4px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-size: 17px; font-weight: 500; color: var(--ink);
+  padding: 14px 16px; border-radius: var(--r);
+  display: flex; align-items: center; gap: 10px; transition: background .15s;
+}
+.mobile-menu a:hover { background: var(--paper); }
+.mobile-menu a.active { color: var(--green); background: var(--green-lt); }
+.mob-icon { font-size: 20px; width: 32px; text-align: center; }
+.mobile-cta { margin-top: 12px; background: var(--green) !important; color: #fff !important; justify-content: center; font-weight: 700 !important; }
+.mobile-cta:hover { background: var(--green-2) !important; }
+
+/* ── HERO HEADER ── */
+.hero-header {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #0a2e1e 0%, #1a5c3e 40%, #0f4a6b 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 12s ease infinite;
+  padding: clamp(56px,8vw,96px) clamp(16px,4vw,40px) clamp(48px,7vw,80px);
+  text-align: center;
+}
+.hero-grid-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.hero-blob-1 {
+  position: absolute; width: 500px; height: 500px;
+  top: -150px; right: -100px; border-radius: 60% 40% 30% 70%/60% 30% 70% 40%;
+  background: rgba(255,255,255,.05);
+  animation: blobMove 14s ease-in-out infinite;
+  pointer-events: none;
+}
+.hero-blob-2 {
+  position: absolute; width: 320px; height: 320px;
+  bottom: -80px; left: -60px; border-radius: 40% 60% 70% 30%/40% 50% 60% 50%;
+  background: rgba(201,168,76,.08);
+  animation: blobMove 10s ease-in-out infinite reverse;
+  pointer-events: none;
+}
+.hero-inner {
+  position: relative; z-index: 2;
+  max-width: 760px; margin: 0 auto;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+  color: #fff; font-size: 12px; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: 7px 16px; border-radius: 99px; margin-bottom: 24px;
+  animation: fadeUp .5s var(--ease) both;
+  backdrop-filter: blur(8px);
+}
+.hero-badge::before { content:''; width:7px; height:7px; border-radius:50%; background:var(--gold); animation: pulse 2s infinite; }
+.hero-header h1 {
+  font-family: var(--font-h); font-weight: 900;
+  font-size: clamp(34px,6vw,68px);
+  color: #fff; line-height: 1.1; letter-spacing: -.02em;
+  margin-bottom: 18px;
+  animation: fadeUp .55s .08s var(--ease) both;
+}
+.hero-header h1 em { font-style: italic; color: var(--gold); }
+.hero-sub {
+  font-size: clamp(15px,2vw,18px); color: rgba(255,255,255,.65);
+  max-width: 580px; margin: 0 auto 36px; line-height: 1.75;
+  animation: fadeUp .55s .16s var(--ease) both;
+}
+.hero-stats-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 0; flex-wrap: wrap;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15);
+  border-radius: var(--rl); overflow: hidden; backdrop-filter: blur(8px);
+  max-width: 560px; margin: 0 auto;
+  animation: fadeUp .55s .24s var(--ease) both;
+}
+.hero-stat-item {
+  flex: 1; min-width: 100px; padding: 18px 10px; text-align: center;
+  border-right: 1px solid rgba(255,255,255,.12);
+}
+.hero-stat-item:last-child { border-right: none; }
+.hero-stat-num { font-family: var(--font-h); font-size: 26px; font-weight: 900; color: #fff; line-height: 1; }
+.hero-stat-lbl { font-size: 11px; color: rgba(255,255,255,.5); margin-top: 4px; letter-spacing: .04em; text-transform: uppercase; }
+
+/* ── FILTER BAR ── */
+.filter-bar-wrap {
+  background: var(--white); border-bottom: 1px solid var(--rule);
+  position: sticky; top: 64px; z-index: 200;
+}
+.filter-bar {
+  max-width: 1200px; margin: 0 auto;
+  padding: 0 clamp(16px,4vw,40px);
+  display: flex; align-items: center; gap: 6px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.filter-bar::-webkit-scrollbar { display: none; }
+.filter-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 600; letter-spacing: .02em;
+  padding: 16px 18px; border: none; background: none;
+  color: var(--muted); cursor: pointer;
+  border-bottom: 2.5px solid transparent;
+  transition: color .2s, border-color .2s;
+  white-space: nowrap; flex-shrink: 0;
+}
+.filter-pill:hover { color: var(--ink); }
+.filter-pill.active { color: var(--green); border-bottom-color: var(--green); }
+.filter-count {
+  font-size: 11px; font-weight: 700;
+  background: var(--green-lt); color: var(--green);
+  padding: 2px 7px; border-radius: 99px; transition: background .2s, color .2s;
+}
+.filter-pill.active .filter-count { background: var(--green); color: #fff; }
+
+/* ── PAGE LAYOUT ── */
+.page-wrap {
+  max-width: 1200px; margin: 0 auto;
+  padding: clamp(40px,5vw,64px) clamp(16px,4vw,40px) 80px;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: clamp(32px,4vw,56px);
+  align-items: start;
+}
+
+/* ── SECTION LABEL ── */
+.scholarships-count {
+  font-size: 12px; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .08em;
+  margin-bottom: 28px;
+  display: flex; align-items: center; gap: 12px;
+}
+.scholarships-count::after { content:''; flex:1; height:1px; background:var(--rule); }
+
+/* ══════════════════════════════════
+   SCHOLARSHIP CARD
+   This is the reusable block.
+   Copy-paste to add a new scholarship.
+══════════════════════════════════ */
+.scholarship-card {
+  background: var(--white);
+  border: 1.5px solid var(--rule);
+  border-radius: var(--rl);
+  overflow: hidden;
+  margin-bottom: 28px;
+  transition: box-shadow .22s var(--ease), transform .22s var(--ease), border-color .22s;
+  position: relative;
+}
+.scholarship-card:hover { box-shadow: var(--sh2); transform: translateY(-3px); }
+.scholarship-card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  background: var(--sc-color, var(--green));
+  border-radius: 0;
+}
+
+/* Image banner at top */
+.sc-image-box {
+  width: 100%; height: clamp(180px, 25vw, 260px);
+  background: var(--sc-bg, linear-gradient(135deg, var(--green) 0%, #0a3322 100%));
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  flex-shrink: 0;
+}
+.sc-image-box::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0,rgba(255,255,255,.04) 1px,transparent 0,transparent 50%);
+  background-size: 20px 20px;
+}
+.sc-image-box::after {
+  content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 50px;
+  background: linear-gradient(to top, var(--white), transparent);
+}
+.sc-emoji { font-size: clamp(56px, 10vw, 80px); z-index: 1; filter: drop-shadow(0 4px 24px rgba(0,0,0,.3)); animation: float 4s ease-in-out infinite; }
+.sc-category-chip {
+  position: absolute; top: 16px; left: 20px; z-index: 2;
+  font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+  padding: 5px 12px; border-radius: 99px;
+  background: var(--sc-chip-bg, rgba(255,255,255,.2));
+  color: var(--sc-chip-color, #fff);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,.25);
+}
+.sc-deadline-chip {
+  position: absolute; top: 16px; right: 20px; z-index: 2;
+  font-size: 11px; font-weight: 700;
+  padding: 5px 12px; border-radius: 99px;
+  background: var(--gold); color: #1e1d1a;
+  display: flex; align-items: center; gap: 5px;
+}
+
+/* Body */
+.sc-body { padding: clamp(20px, 3vw, 32px); }
+
+/* Header row */
+.sc-header { margin-bottom: 16px; }
+.sc-title {
+  font-family: var(--font-h); font-size: clamp(20px,3vw,28px);
+  font-weight: 900; color: var(--ink); line-height: 1.2;
+  margin-bottom: 8px; letter-spacing: -.01em;
+}
+.sc-org {
+  font-size: 14px; color: var(--soft); font-weight: 500;
+  display: flex; align-items: center; gap: 6px;
+}
+
+/* Quick info pills */
+.sc-quick-info {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 20px; padding-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.sc-tag {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12px; font-weight: 600;
+  padding: 5px 12px; border-radius: 99px;
+  border: 1.5px solid var(--rule); color: var(--soft);
+  background: var(--paper);
+}
+.sc-tag.highlight { background: var(--green-lt); color: var(--green); border-color: var(--green-lt); }
+.sc-tag.gold { background: var(--gold-lt); color: #7a5e1a; border-color: var(--gold-lt); }
+.sc-tag.red { background: var(--coral-lt); color: var(--coral); border-color: var(--coral-lt); }
+.sc-tag.blue { background: var(--indigo-lt); color: var(--indigo); border-color: var(--indigo-lt); }
+
+/* Content body — the long description */
+.sc-content {
+  font-size: clamp(14px,1.5vw,15px); color: var(--soft);
+  line-height: 1.85; margin-bottom: 24px;
+}
+.sc-content p { margin-bottom: 14px; }
+.sc-content p:last-child { margin-bottom: 0; }
+.sc-content h3 {
+  font-family: var(--font-h); font-size: clamp(16px,2.2vw,20px);
+  font-weight: 700; color: var(--ink); margin: 22px 0 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+.sc-content h3::before { content:''; width:3px; height:1.1em; background:var(--sc-color, var(--green)); border-radius:2px; flex-shrink:0; }
+.sc-content ul { padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.sc-content ul li {
+  padding: 10px 14px; background: var(--paper); border-radius: var(--r);
+  border-left: 3px solid var(--sc-color, var(--green));
+  font-size: 14px; color: var(--soft); display: flex; align-items: flex-start; gap: 8px;
+}
+.sc-content ul li::before { content: '✓'; color: var(--sc-color, var(--green)); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+/* Eligibility box */
+.sc-eligibility {
+  background: var(--paper); border: 1.5px solid var(--rule);
+  border-radius: var(--r); padding: 18px 20px; margin-bottom: 20px;
+}
+.sc-eligibility-title {
+  font-size: 12px; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .08em;
+  margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+}
+.sc-eligibility-title::before { content: '🎯'; font-size: 14px; }
+.sc-elig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sc-elig-item { display: flex; flex-direction: column; gap: 2px; }
+.sc-elig-key { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.sc-elig-val { font-size: 14px; font-weight: 600; color: var(--ink); }
+
+/* Apply CTA row */
+.sc-cta-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+  padding-top: 20px; border-top: 1px solid var(--rule);
+}
+.sc-apply-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--sc-color, var(--green)); color: #fff;
+  font-size: 14px; font-weight: 700; padding: 13px 28px;
+  border-radius: var(--r); border: none; cursor: pointer;
+  transition: all .2s; box-shadow: 0 4px 16px rgba(0,0,0,.15);
+  white-space: nowrap; flex-shrink: 0;
+}
+.sc-apply-btn:hover { filter: brightness(1.1); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+.sc-deadline-warning {
+  font-size: 13px; font-weight: 600; color: var(--coral);
+  display: flex; align-items: center; gap: 6px;
+}
+.sc-share { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+.sc-share a { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--rule); display: flex; align-items: center; justify-content: center; font-size: 15px; transition: all .18s; }
+.sc-share a:hover { background: var(--green); border-color: var(--green); }
+
+/* divider between scholarship cards */
+.sc-divider {
+  display: flex; align-items: center; gap: 16px;
+  margin: 36px 0; color: var(--muted);
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
+}
+.sc-divider::before, .sc-divider::after { content:''; flex:1; height:1px; background:var(--rule); }
+
+/* ── SIDEBAR ── */
+.sidebar { display: flex; flex-direction: column; gap: 22px; }
+.sidebar-card {
+  background: var(--white); border: 1.5px solid var(--rule);
+  border-radius: var(--rl); padding: 22px;
+  position: relative; overflow: hidden;
+}
+.sidebar-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--green),var(--gold)); }
+.sidebar-card h3 { font-family: var(--font-h); font-size: 17px; font-weight: 700; margin-bottom: 16px; }
+
+/* quick info card */
+.info-row { display: flex; align-items: flex-start; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--cream); }
+.info-row:last-child { border-bottom: none; padding-bottom: 0; }
+.info-icon { font-size: 20px; width: 28px; text-align: center; flex-shrink: 0; margin-top: 2px; }
+.info-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.info-val { font-size: 13px; font-weight: 600; color: var(--ink); margin-top: 2px; }
+
+/* newsletter card */
+.nl-card { background: var(--ink) !important; border: none !important; }
+.nl-card::before { background: linear-gradient(90deg, var(--gold), var(--green)) !important; }
+.nl-card h3 { color: #fff; }
+.nl-card p { font-size: 13px; color: rgba(255,255,255,.5); line-height: 1.55; margin-bottom: 14px; }
+.nl-input-s { width: 100%; padding: 11px 14px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: var(--r); font-family: var(--font-b); font-size: 13px; color: #fff; margin-bottom: 10px; outline: none; transition: border-color .2s; }
+.nl-input-s::placeholder { color: rgba(255,255,255,.3); }
+.nl-input-s:focus { border-color: var(--gold); }
+.nl-btn-s { width: 100%; padding: 11px; background: var(--gold); color: #1e1d1a; border: none; border-radius: var(--r); font-family: var(--font-b); font-size: 12px; font-weight: 800; cursor: pointer; transition: opacity .2s; text-transform: uppercase; letter-spacing: .05em; }
+.nl-btn-s:hover { opacity: .88; }
+
+/* trending scholarships */
+.trending-item { display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; border-bottom: 1px solid var(--cream); cursor: pointer; transition: opacity .2s; }
+.trending-item:last-child { border-bottom: none; padding-bottom: 0; }
+.trending-item:hover { opacity: .75; }
+.trending-num { font-family: var(--font-h); font-size: 22px; font-weight: 900; color: var(--rule); line-height: 1; flex-shrink: 0; width: 26px; text-align: center; }
+.trending-text { font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+.trending-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* tips */
+.tip-item { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--cream); font-size: 13px; color: var(--soft); line-height: 1.5; }
+.tip-item:last-child { border-bottom: none; padding-bottom: 0; }
+.tip-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+/* resource links */
+.res-link { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--cream); font-size: 13px; font-weight: 600; color: var(--soft); cursor: pointer; transition: color .15s, padding-left .18s; }
+.res-link:last-child { border-bottom: none; padding-bottom: 0; }
+.res-link:hover { color: var(--green); padding-left: 4px; }
+.res-link-icon { font-size: 16px; width: 24px; text-align: center; }
+
+/* ── FOOTER ── */
+footer { background: var(--ink); color: rgba(255,255,255,.45); padding: clamp(40px,6vw,64px) clamp(16px,4vw,40px) 28px; }
+.footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: clamp(20px,4vw,48px); padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,.07); margin-bottom: 28px; }
+.footer-brand { font-family: var(--font-h); font-size: 22px; color: #fff; margin-bottom: 12px; font-weight: 900; }
+.footer-brand span { color: var(--gold); }
+.footer-desc { font-size: 13px; line-height: 1.7; max-width: 260px; }
+.footer-col h4 { font-size: 11px; font-weight: 700; color: #fff; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 16px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col li a { font-size: 13px; transition: color .15s; }
+.footer-col li a:hover { color: #fff; }
+.footer-bottom { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.footer-bottom p { font-size: 12px; }
+
+/* scroll reveal */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* float animation for emoji */
+@keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-12px);} }
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — TABLET (max-width: 1024px)
+══════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .page-wrap { grid-template-columns: 1fr; }
+  .sidebar { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — MOBILE (max-width: 768px)
+   Android 16 (1272×2772), iPhone, small tablets
+══════════════════════════════════════════ */
+@media (max-width: 768px) {
+  /* Nav */
+  nav { height: 60px; padding: 0 16px; gap: 0; }
+  .nav-links, .nav-cta { display: none; }
+  .nav-hamburger { display: flex; }
+  .nav-logo { font-size: 14px; }
+  .mobile-menu { top: 60px; }
+  .filter-bar-wrap { top: 60px; }
+
+  /* Hero */
+  .hero-header { padding: 48px 16px 44px; text-align: center; }
+  .hero-header h1 { font-size: clamp(30px, 9vw, 44px); }
+  .hero-sub { font-size: 15px; }
+  .hero-stats-row { max-width: 100%; }
+  .hero-stat-item { padding: 14px 8px; }
+  .hero-stat-num { font-size: 22px; }
+  .hero-stat-lbl { font-size: 10px; }
+
+  /* Filter */
+  .filter-bar { padding: 0 12px; gap: 2px; }
+  .filter-pill { padding: 14px 12px; font-size: 12px; }
+
+  /* Page */
+  .page-wrap { padding: 28px 16px 60px; gap: 32px; }
+
+  /* Scholarship card */
+  .sc-image-box { height: clamp(150px, 40vw, 200px); }
+  .sc-emoji { font-size: 52px; }
+  .sc-category-chip, .sc-deadline-chip { font-size: 10px; padding: 4px 10px; top: 12px; }
+  .sc-category-chip { left: 14px; }
+  .sc-deadline-chip { right: 14px; }
+  .sc-body { padding: 18px 16px; }
+  .sc-title { font-size: clamp(18px, 5.5vw, 24px); }
+  .sc-elig-grid { grid-template-columns: 1fr; gap: 8px; }
+  .sc-cta-row { flex-direction: column; align-items: stretch; }
+  .sc-apply-btn { width: 100%; justify-content: center; padding: 14px; font-size: 15px; }
+  .sc-deadline-warning { justify-content: center; }
+  .sc-share { justify-content: center; }
+
+  /* Sidebar */
+  .sidebar { display: flex; flex-direction: column; gap: 18px; }
+
+  /* Footer */
+  .footer-grid { grid-template-columns: 1fr; gap: 24px; padding-bottom: 24px; }
+  .footer-desc { max-width: 100%; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 6px; }
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — SMALL PHONE (max-width: 400px)
+   iPhone SE etc.
+══════════════════════════════════════════ */
+@media (max-width: 400px) {
+  .nav-logo { font-size: 12px; }
+  .hero-header h1 { font-size: 28px; }
+  .hero-stats-row { flex-direction: column; }
+  .hero-stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .hero-stat-item:last-child { border-bottom: none; }
+  .sc-title { font-size: 18px; }
+  .sc-quick-info { gap: 6px; }
+  .sc-tag { font-size: 11px; padding: 4px 9px; }
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — IPAD (768px–1024px)
+══════════════════════════════════════════ */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .hero-header h1 { font-size: clamp(38px, 6vw, 54px); }
+  .sc-elig-grid { grid-template-columns: 1fr 1fr; }
+  .page-wrap { padding: 40px 32px 80px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">TARAKESHWAR <span>STUDY CENTER</span></div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="blog.html">Blog</a>
+    <a href="Product.html">Products</a>
+    <a href="Resources.html">Resources</a>
+    <a href="scholarships.html" class="active">Scholarships</a>
+    <a href="aboutus.html">About Us</a>
+  </div>
+  <a href="#" class="nav-cta">Post a Job — Free</a>
+  <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html"><span class="mob-icon">🏠</span>Home</a>
+  <a href="blog.html"><span class="mob-icon">📝</span>Blog</a>
+  <a href="Product.html"><span class="mob-icon">📦</span>Products</a>
+  <a href="Resources.html"><span class="mob-icon">📚</span>Resources</a>
+  <a href="scholarships.html" class="active"><span class="mob-icon">🎓</span>Scholarships</a>
+  <a href="aboutus.html"><span class="mob-icon">ℹ️</span>About Us</a>
+  <a href="#" class="mobile-cta">📢 Post a Job — Free</a>
+</div>
+
+<!-- ── HERO HEADER ── -->
+<div class="hero-header">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-blob-1"></div>
+  <div class="hero-blob-2"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">✦ Scholarships for School &amp; College Students</div>
+    <h1>Find Your <em>Perfect</em><br>Scholarship</h1>
+    <p class="hero-sub">Hundreds of verified, free-to-apply scholarships for school and college students across India. No fees, no middlemen — just real opportunities.</p>
+    <div class="hero-stats-row">
+      <div class="hero-stat-item">
+        <div class="hero-stat-num">340+</div>
+        <div class="hero-stat-lbl">Scholarships</div>
+      </div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-num">100%</div>
+        <div class="hero-stat-lbl">Free to Apply</div>
+      </div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-num">₹50L+</div>
+        <div class="hero-stat-lbl">Total Value</div>
+      </div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-num">18k</div>
+        <div class="hero-stat-lbl">Students Helped</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FILTER BAR ── -->
+<div class="filter-bar-wrap">
+  <div class="filter-bar">
+    <button class="filter-pill active">All <span class="filter-count">3</span></button>
+    <button class="filter-pill">School Students</button>
+    <button class="filter-pill">College Students</button>
+    <button class="filter-pill">Merit-Based</button>
+    <button class="filter-pill">Need-Based</button>
+    <button class="filter-pill">Girls Only</button>
+    <button class="filter-pill">STEM</button>
+    <button class="filter-pill">Arts &amp; Humanities</button>
+    <button class="filter-pill">Govt. Scholarships</button>
+  </div>
+</div>
+
+<!-- ── MAIN CONTENT ── -->
+<div class="page-wrap">
+  <main>
+
+    <div class="scholarships-count reveal">Showing 3 Scholarships · Updated March 2025</div>
+
+    <!-- ════════════════════════════════════════════════════════
+         SCHOLARSHIP #1
+         HOW TO ADD A NEW SCHOLARSHIP:
+         1. Copy everything from the opening <div class="scholarship-card">
+            to the closing </div> <!-- END SCHOLARSHIP CARD -->
+         2. Paste it below the last sc-divider
+         3. Change: emoji, title, org, tags, description, eligibility,
+            deadline, amount, and the apply link href
+         Key style variables to customise the colour theme:
+           --sc-color   = left border + button colour
+           --sc-bg      = image banner gradient
+    ════════════════════════════════════════════════════════ -->
+
+    <div class="scholarship-card reveal" style="--sc-color:#1a5c3e; --sc-bg:linear-gradient(135deg,#1a5c3e 0%,#0a3322 100%);">
+      <!-- IMAGE BOX -->
+      <div class="sc-image-box">
+        <span class="sc-category-chip">🏫 School Students</span>
+        <span class="sc-deadline-chip">⏰ Deadline: May 30, 2025</span>
+        <span class="sc-emoji">🎓</span>
+      </div>
+
+      <!-- BODY -->
+      <div class="sc-body">
+        <!-- HEADER -->
+        <div class="sc-header">
+          <h2 class="sc-title">National Merit Scholarship for School Excellence 2025</h2>
+          <div class="sc-org">🏛️ Ministry of Education, Government of India</div>
+        </div>
+
+        <!-- QUICK INFO TAGS -->
+        <div class="sc-quick-info">
+          <span class="sc-tag highlight">💰 ₹12,000/year</span>
+          <span class="sc-tag gold">🎓 Class 9–12</span>
+          <span class="sc-tag blue">📍 All India</span>
+          <span class="sc-tag">🆓 Free to Apply</span>
+          <span class="sc-tag red">🔥 High Demand</span>
+        </div>
+
+        <!-- LONG CONTENT (1000+ words) -->
+        <div class="sc-content">
+          <p>The <strong>National Merit Scholarship for School Excellence 2025</strong> is one of India's most prestigious and widely sought-after scholarship programmes, offered by the Ministry of Education to support academically outstanding students studying in Classes 9 to 12 across all recognised schools in India. This scholarship is designed to encourage students from all socioeconomic backgrounds to pursue their education without financial worry, and to reward those who have demonstrated exceptional academic performance throughout their school years.</p>
+
+          <h3>About the Scholarship</h3>
+          <p>Established over two decades ago, this scholarship has helped hundreds of thousands of students access quality education by providing direct financial support. The award covers tuition assistance, and the amount is disbursed directly into the student's bank account through Direct Benefit Transfer (DBT), ensuring complete transparency and no middlemen involved. The scholarship amount of ₹12,000 per year is paid in two instalments of ₹6,000 each — one at the start of the academic year and one mid-year.</p>
+          <p>What makes this scholarship particularly valuable is that it is renewable. Students who maintain their academic performance (a minimum of 60% marks in annual examinations) can renew the scholarship every year until they complete Class 12. This means a student who receives the scholarship in Class 9 could receive up to ₹48,000 in total support over four years of secondary education.</p>
+
+          <h3>Who Should Apply</h3>
+          <p>This scholarship is ideal for students who have scored 75% or above in their previous academic year's examinations and whose family income does not exceed ₹3,50,000 per annum. The scholarship prioritises students from rural areas, first-generation learners, students with disabilities, and girls from underprivileged backgrounds. Special reservations apply as per Government of India guidelines.</p>
+
+          <h3>Benefits You Will Receive</h3>
+          <ul>
+            <li>Annual financial assistance of ₹12,000 directly to your bank account</li>
+            <li>Access to free online study materials and exam preparation resources</li>
+            <li>Certificate of merit from the Ministry of Education — a valuable addition to your academic portfolio</li>
+            <li>Priority consideration for government hostel facilities in your district</li>
+            <li>Invitation to the annual National Student Excellence Summit</li>
+          </ul>
+
+          <h3>How to Apply — Step by Step</h3>
+          <p>The application process is fully online and free of charge. There are no application fees whatsoever. Follow these steps to apply:</p>
+          <ul>
+            <li>Visit the National Scholarship Portal at scholarships.gov.in and register using your Aadhaar number</li>
+            <li>Fill in your personal details, academic records, and family income information accurately</li>
+            <li>Upload scanned copies of your Class 10 mark sheet (or Class 8 if applying for Class 9), income certificate, caste certificate (if applicable), and bank passbook</li>
+            <li>Have your school principal verify and forward your application online within the stipulated deadline</li>
+            <li>Track your application status on the portal — results are typically announced within 60 days of the deadline</li>
+          </ul>
+
+          <h3>Important Things to Know</h3>
+          <p>Many students miss out on this scholarship simply because they submit incomplete applications or miss the deadline. Make sure every document you upload is clearly scanned and legible. Your income certificate must be issued by a gazetted officer or tehsildar and should not be more than six months old at the time of application. Students who are already receiving another central government scholarship are not eligible to apply for this one simultaneously — you must choose one.</p>
+          <p>The selection is entirely merit-based within the eligible pool. There is no interview or entrance test. Your Class performance, verified by your school, is the primary selection criterion. Around 1,00,000 scholarships are awarded nationally each year, so your chances are strong if you meet the eligibility criteria and submit a complete, accurate application on time.</p>
+          <p>We strongly recommend downloading and reading the official scholarship brochure before applying, as guidelines can change from year to year. Our team at Tarakeshwar Study Center has reviewed the 2025 edition of this scholarship and confirmed that all details listed here are current as of March 2025.</p>
+        </div>
+
+        <!-- ELIGIBILITY BOX -->
+        <div class="sc-eligibility">
+          <div class="sc-eligibility-title">Eligibility at a Glance</div>
+          <div class="sc-elig-grid">
+            <div class="sc-elig-item">
+              <span class="sc-elig-key">Who Can Apply</span>
+              <span class="sc-elig-val">Class 9–12 students</span>
+            </div>
+            <div class="sc-elig-item">
+              <span class="sc-elig-key">Min. Marks Required</span>
+              <span class="sc-elig-val">75% in previous year</span>
+            </div>
+            <div class="sc-elig-item">
+              <span class="sc-elig-key">Family Income Limit</span>
+              <span class="sc-elig-val">Up to ₹3,50,000/year</span>
+            </div>
+            <div class="sc-elig-item">
+              <span class="sc-elig-key">Application Deadline</span>
+              <span class="sc-elig-val">May 30, 2025</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- APPLY CTA ROW -->
+        <div class="sc-cta-row">
+          <a href="https://scholarships.gov.in" target="_blank" class="sc-apply-btn" style="background:#1a5c3e;">
+            🎓 Apply Free Now →
+          </a>
+          <span class="sc-deadline-warning">⚠️ Closes May 30, 2025</span>
+          <div class="sc-share">
+            <span>Share:</span>
+            <a href="#" title="Share on WhatsApp">📱</a>
+            <a href="#" title="Share on Twitter">🐦</a>
+            <a href="#" title="Copy link">🔗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- END SCHOLARSHIP #1 -->
+
+    <div class="sc-divider reveal">Next Scholarship</div>
+
+    <!-- ════════════════════════════════════════════════════════
+         SCHOLARSHIP #2
+    ════════════════════════════════════════════════════════ -->
+    <div class="scholarship-card reveal" style="--sc-color:#4f5fca; --sc-bg:linear-gradient(135deg,#4f5fca 0%,#2a3580 100%);">
+      <div class="sc-image-box">
+        <span class="sc-category-chip">🎓 College Students</span>
+        <span class="sc-deadline-chip">⏰ Deadline: Jun 15, 2025</span>
+        <span class="sc-emoji">📚</span>
+      </div>
+
+      <div class="sc-body">
+        <div class="sc-header">
+          <h2 class="sc-title">Central Sector Scheme of Scholarships for College & University Students</h2>
+          <div class="sc-org">🏛️ Department of Higher Education, Govt. of India</div>
+        </div>
+
+        <div class="sc-quick-info">
+          <span class="sc-tag highlight" style="background:#eef0fc;color:#4f5fca;border-color:#eef0fc;">💰 ₹20,000/year</span>
+          <span class="sc-tag gold">🎓 UG &amp; PG Students</span>
+          <span class="sc-tag blue">📍 All India</span>
+          <span class="sc-tag">🆓 Free to Apply</span>
+          <span class="sc-tag">👧 Girls Welcome</span>
+        </div>
+
+        <div class="sc-content">
+          <p>The <strong>Central Sector Scheme of Scholarships (CSSS)</strong> is a flagship scholarship programme from the Department of Higher Education, Ministry of Education, Government of India. It is specifically designed for meritorious students who have just completed Class 12 and are pursuing full-time undergraduate or postgraduate programmes at recognised colleges and universities across India. This is one of the most generous and accessible scholarship schemes available to college students today.</p>
+
+          <h3>About the Scholarship</h3>
+          <p>The scheme was launched to reduce the dropout rate at the college level by providing financial assistance to students whose families are in the lower-income bracket but who have demonstrated exceptional merit in the Class 12 board examinations. The scholarship amount of ₹20,000 per year for undergraduate students (and ₹22,000 per year for postgraduate students) is provided for a maximum of five years, covering most undergraduate and postgraduate programmes in full.</p>
+          <p>One of the most unique features of this scheme is that it does not restrict students to specific fields of study. Whether you are pursuing a degree in engineering, medicine, arts, commerce, law, social sciences, or vocational studies, you are eligible to apply — as long as you meet the income and merit criteria. The scholarship is disbursed directly to the student's bank account through DBT, with no delays or intermediaries.</p>
+
+          <h3>Why This Scholarship Matters</h3>
+          <p>Higher education costs in India have been rising significantly. Hostel fees, textbooks, transport, and living expenses can quickly add up to amounts that many families simply cannot afford. This scholarship directly addresses that gap. It allows students to focus on their studies and career goals without the constant burden of financial stress. Many past recipients of this scholarship have gone on to achieve remarkable success in civil services, medicine, engineering, research, and entrepreneurship.</p>
+
+          <h3>Key Benefits</h3>
+          <ul>
+            <li>₹20,000 per year for undergraduate students (₹22,000 for PG students)</li>
+            <li>Renewable annually for up to 5 years subject to satisfactory academic progress</li>
+            <li>No bond or service obligation — you are free to pursue any career after graduation</li>
+            <li>Eligible for students in both government and private recognised colleges</li>
+            <li>Access to the NSP (National Scholarship Portal) student dashboard for tracking and renewals</li>
+          </ul>
+
+          <h3>Application Tips</h3>
+          <p>Competition for this scholarship is high, with over 82,000 scholarships awarded annually. To improve your chances, ensure your Class 12 marks are certified and uploaded correctly — even a single digit mismatch can cause your application to be rejected. Double-check your bank account details, as incorrect IFSC codes are one of the most common reasons for disbursement failures. Apply as early as possible; the portal tends to slow down significantly close to the deadline due to high traffic. Always keep a PDF copy of your submitted application for your records.</p>
+          <p>If your college principal's verification is delayed, follow up proactively. Many applications lapse not because of student error but because the institutional verification was not completed in time. Your college's scholarship coordinator can initiate this process, and it is your responsibility as the applicant to ensure it is done before the deadline.</p>
+        </div>
+
+        <div class="sc-eligibility">
+          <div class="sc-eligibility-title">Eligibility at a Glance</div>
+          <div class="sc-elig-grid">
+            <div class="sc-elig-item">
+              <span class="sc-elig-key">Who Can Apply</span>
+              <span class="sc-elig-val">UG / PG College Students</span>
+            </div>
+            <div class="sc-elig-item">
+              <span class="sc-elig-key">Class 12 Score</span>
+              <span class="sc-elig-val">Top 20 percentile of board</span>
+            </div>
+            <div class="sc-elig-item">
+              <span class="sc-elig-key">Family Income Limit</span>
+              <span class="sc-elig-val">Up to ₹4,50,000/year</span>
+            </div>
+            <div class="sc-elig-item">
+              <span class="sc-elig-key">Application Deadline</span>
+              <span class="sc-elig-val">June 15, 2025</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc-cta-row">
+          <a href="https://scholarships.gov.in" target="_blank" class="sc-apply-btn" style="background:#4f5fca;">
+            📚 Apply Free Now →
+          </a>
+          <span class="sc-deadline-warning">⚠️ Closes Jun 15, 2025</span>
+          <div class="sc-share">
+            <span>Share:</span>
+            <a href="#" title="WhatsApp">📱</a>
+            <a href="#" title="Twitter">🐦</a>
+            <a href="#" title="Copy link">🔗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- END SCHOLARSHIP #2 -->
+
+    <div class="sc-divider reveal">Next Scholarship</div>
+
+    <!-- ════════════════════════════════════════════════════════
+         SCHOLARSHIP #3
+    ════════════════════════════════════════════════════════ -->
+    <div class="scholarship-card reveal" style="--sc-color:#c9a84c; --sc-bg:linear-gradient(135deg,#b8891e 0%,#8a5e10 100%);">
+      <div class="sc-image-box">
+        <span class="sc-category-chip">👧 Girls Scholarship</span>
+        <span class="sc-deadline-chip">⏰ Deadline: Jul 31, 2025</span>
+        <span class="sc-emoji">🌟</span>
+      </div>
+
+      <div class="sc-body">
+        <div class="sc-header">
+          <h2 class="sc-title">Begum Hazrat Mahal National Scholarship for Girls 2025</h2>
+          <div class="sc-org">🏛️ Maulana Azad Education Foundation, Govt. of India</div>
+        </div>
+
+        <div class="sc-quick-info">
+          <span class="sc-tag gold">💰 ₹5,000–₹6,000</span>
+          <span class="sc-tag gold">👧 Girls Only</span>
+          <span class="sc-tag blue">🎓 Class 9–12</span>
+          <span class="sc-tag">📍 Minority Communities</span>
+          <span class="sc-tag">🆓 Free to Apply</span>
+        </div>
+
+        <div class="sc-content">
+          <p>The <strong>Begum Hazrat Mahal National Scholarship for Girls</strong> is a dedicated scholarship programme run by the Maulana Azad Education Foundation under the Ministry of Minority Affairs, Government of India. It is specifically designed to support meritorious girl students from minority communities — Muslim, Christian, Sikh, Buddhist, Jain, and Zoroastrian (Parsi) — who are studying in Classes 9 to 12 and who face financial constraints that could otherwise force them to drop out of school.</p>
+
+          <h3>About the Scholarship</h3>
+          <p>Named in honour of Begum Hazrat Mahal, the courageous Begum of Awadh who fought valiantly during the First War of Independence in 1857, this scholarship celebrates the spirit of female resilience and intellectual pursuit. It is one of the few scholarships in India exclusively dedicated to girls from minority communities, and it carries a deep sense of social purpose alongside its financial benefit.</p>
+          <p>The scholarship amount varies by class: ₹5,000 per year for students in Classes 9 and 10, and ₹6,000 per year for students in Classes 11 and 12. The amount is credited in full in a single disbursement at the beginning of the academic year, giving families the flexibility to plan their educational expenses accordingly. Over 1,00,000 scholarships are awarded each year.</p>
+
+          <h3>Why This Scholarship is Important</h3>
+          <p>Despite significant progress in recent decades, female literacy and secondary school completion rates in minority communities continue to lag behind national averages. Financial hardship remains one of the leading reasons girls from these communities drop out before completing their secondary education. This scholarship directly addresses that issue by providing meaningful financial support at a critical stage of a student's academic journey. Studies have shown that girls who complete their secondary education are significantly more likely to delay marriage, pursue higher education, and participate in the workforce — creating a positive ripple effect for their families and communities.</p>
+
+          <h3>Benefits Provided</h3>
+          <ul>
+            <li>₹5,000/year for Class 9–10 students and ₹6,000/year for Class 11–12 students</li>
+            <li>One-time full disbursement at the start of the academic year directly to the bank account</li>
+            <li>Recognition certificate from the Maulana Azad Education Foundation</li>
+            <li>Mentorship opportunities through the Foundation's student support network</li>
+            <li>Priority access to the Foundation's free coaching resources for board examinations</li>
+          </ul>
+
+          <h3>How to Apply</h3>
+          <p>Applications are submitted online through the Maulana Azad Education Foundation's official website. The process is straightforward and completely free. You will need to provide your Class 8 or Class 10 mark sheet (depending on your current class), a minority community certificate issued by a competent authority, your family's income certificate, Aadhaar card, and a passport-size photograph. Your school's head of institution must countersign your application form — this is mandatory and cannot be skipped.</p>
+          <p>One important note: the minority community certificate must specifically state your community (e.g., Muslim, Christian, Sikh, etc.) and must be issued by a Sub-Divisional Magistrate or equivalent officer. Community certificates issued by religious institutions alone are not accepted. Make sure this document is in order before you begin your application, as it is the most critical document in the process.</p>
+          <p>The deadline for this scholarship is July 31, 2025. Given the large number of applicants each year, we strongly recommend applying by the end of June to give yourself time to address any issues that may arise. Our team at Tarakeshwar Study Center is happy to guide you through the application process if you need help — use the contact form on our website to reach us.</p>
+        </div>
+
+        <div class="sc-eligibility">
+          <div class="sc-eligibility-title">Eligibility at a Glance</div>
+          <div class="sc-elig-grid">
+            <div class="sc-elig-item">
+              <span class="sc-elig-key">Who Can Apply</span>
+              <span class="sc-elig-val">Girls from minority communities</span>
+            </div>
+            <div class="sc-elig-item">
+              <span class="sc-elig-key">Class</span>
+              <span class="sc-elig-val">Class 9 to 12</span>
+            </div>
+            <div class="sc-elig-item">
+              <span class="sc-elig-key">Min. Marks Required</span>
+              <span class="sc-elig-val">50% in previous exam</span>
+            </div>
+            <div class="sc-elig-item">
+              <span class="sc-elig-key">Application Deadline</span>
+              <span class="sc-elig-val">July 31, 2025</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc-cta-row">
+          <a href="https://maef.nic.in" target="_blank" class="sc-apply-btn" style="background:#b8891e;">
+            🌟 Apply Free Now →
+          </a>
+          <span class="sc-deadline-warning">⚠️ Closes Jul 31, 2025</span>
+          <div class="sc-share">
+            <span>Share:</span>
+            <a href="#" title="WhatsApp">📱</a>
+            <a href="#" title="Twitter">🐦</a>
+            <a href="#" title="Copy link">🔗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- END SCHOLARSHIP #3 -->
+
+    <!-- ════════════════════════════════════════════════════════
+         ↓↓↓ ADD NEW SCHOLARSHIPS BELOW THIS LINE ↓↓↓
+
+         COPY THIS FULL BLOCK AND PASTE IT HERE,
+         THEN ADD A DIVIDER ABOVE IT LIKE THIS:
+
+         <div class="sc-divider reveal">Next Scholarship</div>
+
+         THEN CHANGE THE CONTENT INSIDE.
+         ════════════════════════════════════════════════════════ -->
+
+    <!--
+    ╔═══════════════════════════════════════════════════════╗
+    ║  COPY-PASTE TEMPLATE FOR SCHOLARSHIP #4+            ║
+    ╚═══════════════════════════════════════════════════════╝
+
+    <div class="sc-divider reveal">Next Scholarship</div>
+
+    <div class="scholarship-card reveal" style="--sc-color:#e8624a; --sc-bg:linear-gradient(135deg,#e8624a 0%,#a03020 100%);">
+      <div class="sc-image-box">
+        <span class="sc-category-chip">🏫 School Students</span>
+        <span class="sc-deadline-chip">⏰ Deadline: Aug 31, 2025</span>
+        <span class="sc-emoji">🔬</span>
+      </div>
+
+      <div class="sc-body">
+        <div class="sc-header">
+          <h2 class="sc-title">Your Scholarship Name Here</h2>
+          <div class="sc-org">🏛️ Name of the Organisation</div>
+        </div>
+
+        <div class="sc-quick-info">
+          <span class="sc-tag highlight">💰 ₹10,000/year</span>
+          <span class="sc-tag gold">🎓 Class 10–12</span>
+          <span class="sc-tag blue">📍 All India</span>
+          <span class="sc-tag">🆓 Free to Apply</span>
+        </div>
+
+        <div class="sc-content">
+          <p>Write your scholarship description here. Explain what this scholarship is about in the first paragraph. Who is offering it? What is its purpose?</p>
+
+          <h3>About the Scholarship</h3>
+          <p>Add more detail about the scholarship here — its history, how many awards, how the money is disbursed, and any special features.</p>
+
+          <h3>Who Should Apply</h3>
+          <p>Describe the ideal candidate for this scholarship.</p>
+
+          <h3>Benefits You Will Receive</h3>
+          <ul>
+            <li>First benefit listed here</li>
+            <li>Second benefit listed here</li>
+            <li>Third benefit listed here</li>
+          </ul>
+
+          <h3>How to Apply</h3>
+          <p>Step-by-step application instructions go here.</p>
+
+          <p>Add any extra notes or tips for applicants here.</p>
+        </div>
+
+        <div class="sc-eligibility">
+          <div class="sc-eligibility-title">Eligibility at a Glance</div>
+          <div class="sc-elig-grid">
+            <div class="sc-elig-item">
+              <span class="sc-elig-key">Who Can Apply</span>
+              <span class="sc-elig-val">Class 10–12 students</span>
+            </div>
+            <div class="sc-elig-item">
+              <span class="sc-elig-key">Min. Marks Required</span>
+              <span class="sc-elig-val">60% in previous year</span>
+            </div>
+            <div class="sc-elig-item">
+              <span class="sc-elig-key">Family Income Limit</span>
+              <span class="sc-elig-val">Up to ₹2,50,000/year</span>
+            </div>
+            <div class="sc-elig-item">
+              <span class="sc-elig-key">Application Deadline</span>
+              <span class="sc-elig-val">Aug 31, 2025</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc-cta-row">
+          <a href="https://your-apply-link-here.com" target="_blank" class="sc-apply-btn" style="background:#e8624a;">
+            🔬 Apply Free Now →
+          </a>
+          <span class="sc-deadline-warning">⚠️ Closes Aug 31, 2025</span>
+          <div class="sc-share">
+            <span>Share:</span>
+            <a href="#" title="WhatsApp">📱</a>
+            <a href="#" title="Twitter">🐦</a>
+            <a href="#" title="Copy link">🔗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    COLOUR THEMES FOR --sc-color and --sc-bg:
+      Green   → --sc-color:#1a5c3e;  --sc-bg:linear-gradient(135deg,#1a5c3e 0%,#0a3322 100%);
+      Indigo  → --sc-color:#4f5fca;  --sc-bg:linear-gradient(135deg,#4f5fca 0%,#2a3580 100%);
+      Gold    → --sc-color:#c9a84c;  --sc-bg:linear-gradient(135deg,#b8891e 0%,#8a5e10 100%);
+      Coral   → --sc-color:#e8624a;  --sc-bg:linear-gradient(135deg,#e8624a 0%,#a03020 100%);
+      Teal    → --sc-color:#0f7c6e;  --sc-bg:linear-gradient(135deg,#0f7c6e 0%,#064a40 100%);
+      Purple  → --sc-color:#7c3aed;  --sc-bg:linear-gradient(135deg,#7c3aed 0%,#4c1d95 100%);
+
+    EMOJI IDEAS: 🎓 📚 💡 🌟 🔬 🎨 🏆 💼 🤝 📖 🌐 ✍️ 🧪 🎭 🌱
+    -->
+
+  </main>
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+
+    <!-- Newsletter -->
+    <div class="sidebar-card nl-card">
+      <h3>🔔 Get Scholarship Alerts</h3>
+      <p>New scholarships added every week. Get them delivered to your inbox before the deadlines close.</p>
+      <input class="nl-input-s" type="email" placeholder="your@email.com" aria-label="Email">
+      <button class="nl-btn-s">Subscribe — It's Free ✦</button>
+    </div>
+
+    <!-- Quick Info -->
+    <div class="sidebar-card">
+      <h3>📋 Before You Apply</h3>
+      <div class="info-row">
+        <span class="info-icon">📄</span>
+        <div><div class="info-label">Documents Needed</div><div class="info-val">Mark sheet, Income cert, Aadhaar, Bank passbook</div></div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">🏦</span>
+        <div><div class="info-label">Bank Account</div><div class="info-val">Must be in student's own name (not parents)</div></div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">🆓</span>
+        <div><div class="info-label">Application Fee</div><div class="info-val">Always zero — report any site asking for fees</div></div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">⏰</span>
+        <div><div class="info-label">Apply Early</div><div class="info-val">Don't wait until the last week — portals get slow</div></div>
+      </div>
+    </div>
+
+    <!-- Trending -->
+    <div class="sidebar-card">
+      <h3>🔥 Most Viewed</h3>
+      <div class="trending-item">
+        <div class="trending-num">1</div>
+        <div><div class="trending-text">National Merit Scholarship 2025</div><div class="trending-meta">8.4k views · Mar 2025</div></div>
+      </div>
+      <div class="trending-item">
+        <div class="trending-num">2</div>
+        <div><div class="trending-text">Central Sector College Scholarship</div><div class="trending-meta">6.1k views · Mar 2025</div></div>
+      </div>
+      <div class="trending-item">
+        <div class="trending-num">3</div>
+        <div><div class="trending-text">Begum Hazrat Mahal Girls Scholarship</div><div class="trending-meta">4.7k views · Mar 2025</div></div>
+      </div>
+    </div>
+
+    <!-- Tips -->
+    <div class="sidebar-card">
+      <h3>💡 Application Tips</h3>
+      <div class="tip-item"><span class="tip-icon">✅</span>Always apply on the official government portal — never through third-party sites charging fees.</div>
+      <div class="tip-item"><span class="tip-icon">📸</span>Scan all documents at 200 DPI minimum. Blurry uploads are the top reason for rejection.</div>
+      <div class="tip-item"><span class="tip-icon">🏦</span>Ensure your bank account is active and linked to Aadhaar before applying.</div>
+      <div class="tip-item"><span class="tip-icon">📬</span>Check your email regularly after applying — queries from the portal come with short deadlines.</div>
+    </div>
+
+    <!-- Resources -->
+    <div class="sidebar-card">
+      <h3>📚 Free Resources</h3>
+      <a href="Resources.html" class="res-link"><span class="res-link-icon">📄</span>CV &amp; SOP Templates</a>
+      <a href="Resources.html" class="res-link"><span class="res-link-icon">📝</span>Scholarship Essay Guide</a>
+      <a href="Resources.html" class="res-link"><span class="res-link-icon">🎤</span>Interview Prep Kit</a>
+      <a href="Resources.html" class="res-link"><span class="res-link-icon">📊</span>Career Roadmap Planner</a>
+      <a href="blog.html" class="res-link"><span class="res-link-icon">📖</span>Read the Blog</a>
+    </div>
+
+  </aside>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">TARAKESHWAR <span>STUDY CENTER</span></div>
+      <p class="footer-desc">A free platform connecting students with study-related jobs, scholarships, and career resources. No fees. No gatekeeping. Ever.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="index.html">Job Listings</a></li>
+        <li><a href="scholarships.html">Scholarships</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="Product.html">Products</a></li>
+        <li><a href="Resources.html">Resources</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="aboutus.html">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Advertise</a></li>
+        <li><a href="#">Submit a Scholarship</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Cookie Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Tarakeshwar Study Center. All rights reserved.</p>
+    <p>Made with ❤️ for students everywhere.</p>
+  </div>
+</footer>
+
+<script>
+/* Hamburger */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
+  hamburger.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+mobileMenu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => {
+  mobileMenu.classList.remove('open');
+  hamburger.classList.remove('open');
+  document.body.style.overflow = '';
+}));
+
+/* Filter pills */
+document.querySelectorAll('.filter-pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+  });
+});
+
+/* Scroll reveal */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.06 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
